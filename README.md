@@ -21,7 +21,7 @@ module, Selectify became available to any Drupal site, regardless of theme,
 making professional-grade form enhancements accessible to the entire Drupal
 community.
 
-**Live Demo:** https://unitedstarsofamerica.com/selectify
+**Live Demo:** https://apex.flashwebcenter.com/projects/selectify/demo
 
 ## Why Choose Selectify?
 
