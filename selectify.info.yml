@@ -1,6 +1,6 @@
 name: 'Selectify'
 type: module
-description: 'Replaces select lists, radio buttons and checkboxes with accessible styled widgets in Views, Field UI, Form API and Webform forms, with five dropdown styles and right-to-left support.'
+description: 'Replaces select lists, radio buttons and checkboxes with accessible styled widgets in Views, Field UI, Form API and Webform forms, with five dropdown styles and right-to-left support. <a href="https://docs.flashwebcenter.com/selectify">Documentation</a>, <a href="https://apex.flashwebcenter.com/projects/selectify/demo">Live demo</a>'
 package: 'User interface'
 core_version_requirement: ^10 || ^11 || ^12
 dependencies:
