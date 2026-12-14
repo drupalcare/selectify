@@ -32,11 +32,21 @@ function _selectify_webform_composite_types(): array {
 /**
  * Loads and caches the Selectify Webform configuration.
  *
+ * The result is kept for the rest of the request in a function static:
+ * drupal_static() is deprecated in drupal:11.5.0, and its replacement (the
+ * memory cache bin) does not exist on Drupal 10, which this module supports.
+ *
+ * @param bool $reset
+ *   TRUE to drop the kept result and read the configuration again.
+ *
  * @return array|false
  *   Configuration array or FALSE if disabled.
  */
-function _selectify_webform_get_config(): array|false {
-  $cache = &drupal_static(__FUNCTION__);
+function _selectify_webform_get_config(bool $reset = FALSE): array|false {
+  static $cache = NULL;
+  if ($reset) {
+    $cache = NULL;
+  }
   if ($cache !== NULL) {
     return $cache;
   }

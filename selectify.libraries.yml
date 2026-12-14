@@ -1,7 +1,7 @@
 selectify-base:
   css:
     component:
-      css/selectify-base.css: { weight: -50 }
+      css/selectify-base.css: {}
   js:
     js/selectify-constants.js: { }
     js/selectify-base.js: { }
@@ -13,7 +13,7 @@ selectify-base:
 selectify-dropdowns:
   css:
     component:
-      css/selectify-dropdowns.css:  { weight: 0 }
+      css/selectify-dropdowns.css: {}
 
 selectify-helper:
   dependencies:
@@ -30,7 +30,7 @@ selectify-helper:
 selectify-dropdown:
   css:
     component:
-      css/selectify-dropdown.css:  { weight: 0 }
+      css/selectify-dropdown.css: {}
   js:
     js/selectify-dropdown.js: {}
   dependencies:
@@ -43,7 +43,7 @@ selectify-dropdown:
 selectify-dropdown-checkbox:
   css:
     component:
-      css/selectify-dropdown-checkbox.css:  { weight: 0 }
+      css/selectify-dropdown-checkbox.css: {}
   js:
     js/selectify-dropdown-checkbox.js: {}
   dependencies:
@@ -57,7 +57,7 @@ selectify-dropdown-checkbox:
 selectify-dropdown-searchable:
   css:
     component:
-      css/selectify-dropdown-searchable.css:  { weight: 0 }
+      css/selectify-dropdown-searchable.css: {}
   js:
     js/selectify-dropdown-searchable.js: {}
   dependencies:
@@ -70,7 +70,7 @@ selectify-dropdown-searchable:
 selectify-dropdown-tags:
   css:
     component:
-      css/selectify-dropdown-tags.css:  { weight: 0 }
+      css/selectify-dropdown-tags.css: {}
   js:
     js/selectify-dropdown-tags.js: {}
   dependencies:
@@ -83,7 +83,7 @@ selectify-dropdown-tags:
 selectify-dual:
   css:
     component:
-      css/selectify-dual.css:  { weight: 0 }
+      css/selectify-dual.css: {}
   js:
     js/selectify-dual.js: {}
   dependencies:
@@ -96,7 +96,7 @@ selectify-dual:
 selectify-radio-checkbox:
   css:
     component:
-      css/selectify-radio-checkbox.css: { weight: 0 }
+      css/selectify-radio-checkbox.css: {}
   js:
     js/selectify-radio-checkbox.js: { }
   dependencies:

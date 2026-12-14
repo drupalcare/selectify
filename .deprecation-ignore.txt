@@ -1,0 +1,12 @@
+# Deprecations this project's tests trigger but cannot fix: they come from
+# Webform, which the selectify_webform tests install. Read by drupal.org CI on
+# core 11.5+ through DRUPAL_DEPRECATION_FILTER_CONFIG in .gitlab-ci.yml; the CI
+# template appends core's own core/.deprecation-ignore.txt to this file.
+# Format: one PCRE per line between % signs. See
+# https://project.pages.drupalcode.org/gitlab_templates/jobs/phpunit/#deprecations
+#
+# Every line is scoped to Webform, so a deprecation in this project's own code
+# still fails the job. Remove a line when Webform ships the fix.
+%^webform_requirements without a #\[LegacyRequirementsHook\] attribute is deprecated%
+%^Using @[A-Za-z]+ annotation for plugin with ID (default:)?webform[a-z_]* is deprecated%
+%^The "Drupal\\webform\\Plugin\\[A-Za-z]+::get(Sorted|Grouped)Definitions\(\)" method will require a new "string \$label_key" argument%

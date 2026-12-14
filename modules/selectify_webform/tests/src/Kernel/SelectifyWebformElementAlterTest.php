@@ -132,7 +132,7 @@ class SelectifyWebformElementAlterTest extends KernelTestBase {
     $context = $this->createMockContext('test_webform');
 
     // Clear static cache.
-    drupal_static_reset('_selectify_webform_get_config');
+    _selectify_webform_get_config(TRUE);
 
     selectify_webform_webform_element_alter($element, $form_state, $context);
 
@@ -155,7 +155,7 @@ class SelectifyWebformElementAlterTest extends KernelTestBase {
     $form_state = new FormState();
     $context = $this->createMockContext('test_webform');
 
-    drupal_static_reset('_selectify_webform_get_config');
+    _selectify_webform_get_config(TRUE);
 
     selectify_webform_webform_element_alter($element, $form_state, $context);
 
