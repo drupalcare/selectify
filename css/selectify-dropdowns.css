@@ -42,12 +42,12 @@
   padding: 0.125em 0.75em;
   padding-inline-end: 8px;
   border: 1px solid var(--selectify-select-border-color, var(--r-border, var(--r-br)));
-  border-radius: .75rem;
-  font-size: .75rem;
+  border-radius: 0.75rem;
+  font-size: 0.75rem;
   font-weight: 525;
   font-variation-settings: initial;
   line-height: 1.2;
-  vertical-align: .125em;
+  vertical-align: 0.125em;
   align-items: center;
   gap: 0.125rem;
 }

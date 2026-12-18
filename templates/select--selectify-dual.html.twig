@@ -11,7 +11,7 @@
  */
 #}
 {% apply spaceless %}
-{% set clean_field_name = field_name|replace({'_': '-', '[]': ''}) %}
+{% set clean_field_name = field_name|replace({_: '-', '[]': ''}) %}
 {% set show_none = true %}
 {% if not is_views %}
   {% if (max_selected > 1) and (not is_required) %}
@@ -53,7 +53,7 @@
         <label for="search-{{ clean_field_name }}-available" class="visually-hidden">
           {{ 'Filter available options'|t }}
         </label>
-        {% include '@selectify/partials/svg/_manage_search.html.twig' %}
+        {{ include('@selectify/partials/svg/_manage_search.html.twig') }}
         <input type="text"
                class="dual-search-filter"
                id="search-{{ clean_field_name }}-available"
@@ -73,7 +73,7 @@
             <span class="option-label{% if option.value == '_none' %} selectify-placeholder-label{% endif %}">{{ option.label }}</span>
             {% if option.value != '_none' %}
             <span class="dual-available-arrow">
-            {% include '@selectify/partials/svg/_arrow_circle_right.html.twig' %}
+            {{ include('@selectify/partials/svg/_arrow_circle_right.html.twig') }}
             </span>
             {% endif %}
           </div>
@@ -97,7 +97,7 @@
         <div class="selectify-selected-one-option dual-item" data-value="{{ selected.value }}">
           <span class="option-label">{{ selected.label }}</span>
           <span class="dual-selected-arrow">
-          {% include '@selectify/partials/svg/_arrow_circle_left.html.twig' %}
+          {{ include('@selectify/partials/svg/_arrow_circle_left.html.twig') }}
           </span>
         </div>
        {% endfor %}
@@ -108,12 +108,12 @@
     <div class="selectify-select-footer dual-footer">
       <button type="button" class="selectify-clear-all dual-clear-all">
         <span class="icon">
-          {% include '@selectify/partials/svg/_clear_all.html.twig' %}
+          {{ include('@selectify/partials/svg/_clear_all.html.twig') }}
         </span>
         <span class="clear-label">{{ 'Clear All'|t }}</span>
       </button>
     </div>
-    {% include '@selectify/partials/_selectify-widget-footer.html.twig' %}
+    {{ include('@selectify/partials/_selectify-widget-footer.html.twig') }}
   </div>
   {% endblock %}
 {% endembed %}

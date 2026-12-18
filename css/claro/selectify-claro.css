@@ -57,7 +57,7 @@ body .selectify-selected-display {
   color: var(--selectify-select-color, var(--input-fg-color));
 }
 
-.views-exposed-form label+.wrapper-selectify {
+.views-exposed-form label + .wrapper-selectify {
   margin-inline-end: 0 !important;
 }
 

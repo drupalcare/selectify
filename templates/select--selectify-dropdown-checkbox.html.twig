@@ -11,7 +11,7 @@
  */
 #}
 {% apply spaceless %}
-{% set clean_field_name = field_name|replace({'_': '-', '[]': ''}) %}
+{% set clean_field_name = field_name|replace({_: '-', '[]': ''}) %}
 {% set show_none = true %}
 {% if not is_views %}
   {% if (max_selected > 1) and (not is_required) %}
@@ -63,7 +63,7 @@
       </div>
       {% endif %}
       <span class="selectify-dorpdown-arrow">
-        {% include '@selectify/partials/svg/_expand_circle_down.html.twig' %}
+        {{ include('@selectify/partials/svg/_expand_circle_down.html.twig') }}
       </span>
     </div>
     <div id="edit-{{ clean_field_name }}-dropdown" class="selectify-available-display" role="listbox" aria-hidden="true"{% if is_multiple %} aria-multiselectable="true"{% endif %}>
@@ -95,14 +95,14 @@
         <div class="selectify-select-footer">
           <button type="button" class="selectify-clear-all">
             <span class="icon">
-              {% include '@selectify/partials/svg/_clear_all.html.twig' %}
+              {{ include('@selectify/partials/svg/_clear_all.html.twig') }}
             </span>
             <span class="clear-label">{{ 'Clear All'|t }}</span>
           </button>
         </div>
       </div>
     </div>
-    {% include '@selectify/partials/_selectify-widget-footer.html.twig' %}
+    {{ include('@selectify/partials/_selectify-widget-footer.html.twig') }}
   </div>
   {% endblock %}
 {% endembed %}

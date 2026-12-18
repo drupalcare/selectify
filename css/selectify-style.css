@@ -44,7 +44,7 @@ body .selectify-select .selectify-selected-one-option {
 
 body .selectify-clear-all,
 body .selectify-select .selectify-available-display,
-body .selectify-select .selectify-selected-display{
+body .selectify-select .selectify-selected-display {
   background: var(--selectify-select-bg, var(--r-background, var(--r-bg)));
 }
 
@@ -85,7 +85,7 @@ body .selectify-select .selectify-available-display {
   box-shadow: var(--selectify-dropdown-shadow, unset);
 }
 
-body .selectify-select .search-input+.selectify-selected-one-option {
+body .selectify-select .search-input + .selectify-selected-one-option {
   border-block-start: 1px solid color-mix(in srgb, color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor)) 40%, transparent);
 }
 

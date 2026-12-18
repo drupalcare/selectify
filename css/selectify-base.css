@@ -60,7 +60,6 @@
   padding: 0 !important;
   border: 0 !important;
   white-space: nowrap !important;
-  clip: rect(0 0 0 0) !important;
   clip-path: inset(50%) !important;
 }
 
@@ -135,7 +134,7 @@
   inline-size: 100%;
 }
 
-.views-exposed-form label+.wrapper-selectify {
+.views-exposed-form label + .wrapper-selectify {
   margin-block-start: 0;
 }
 
@@ -157,7 +156,7 @@
   border-radius: 999px;
   background-color: var(--r-button-background, var(--r-bg-bt, var(--r-background, var(--r-bg, #f8f8f8))));
   color: var(--r-button-text, var(--r-tx-bt, var(--r-text, var(--r-tx, currentColor))));
-  font-size: .75rem;
+  font-size: 0.75rem;
   line-height: 1.2;
   cursor: pointer;
   transition:

@@ -17,17 +17,17 @@
  * - views_attributes: Views-specific attributes (if is_views).
  */
 #}
-{% set wrapper_id = "wrapper-" ~ attributes.id %}
+{% set wrapper_id = 'wrapper-' ~ attributes.id %}
 {# Combine Selectify wrapper classes with existing Drupal classes from attributes #}
 {% set all_classes = [
   'wrapper-selectify',
-  wrapper_id
+  wrapper_id,
 ] %}
 {# Add Views-specific classes only for exposed filters #}
 {% if is_views %}
   {% set all_classes = all_classes|merge([
     'views-exposed-form__item',
-    'views-exposed-form__item--preceding-actions'
+    'views-exposed-form__item--preceding-actions',
   ]) %}
 {% endif %}
 {# Merge with existing Drupal classes from `attributes.class` #}

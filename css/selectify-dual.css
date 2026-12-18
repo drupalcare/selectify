@@ -139,7 +139,6 @@ html[dir="rtl"] .dual-available-option .dual-available-arrow {
   .dual-selected {
     min-inline-size: 220px;
   }
-
 }
 
 @media (width >=75rem) {
@@ -147,7 +146,6 @@ html[dir="rtl"] .dual-available-option .dual-available-arrow {
   .dual-selected {
     min-inline-size: 330px;
   }
-
 }
 
 @media (width <=47.9988rem) {
@@ -169,7 +167,6 @@ html[dir="rtl"] .dual-available-option .dual-available-arrow {
   .dual-selected {
     inline-size: 100%;
   }
-
 }
 
 /* ============================================

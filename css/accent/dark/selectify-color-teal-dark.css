@@ -34,7 +34,6 @@
   --selectify-checkbox-invalid-bg: linear-gradient(180deg, #221a1a 0%, #1f1818 100%);
 }
 
-
 .selectify-select,
 .selectify-select * {
   --selectify-select-bg: #162927;

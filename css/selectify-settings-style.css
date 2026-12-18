@@ -106,7 +106,12 @@ form.selectify-settings-form :focus {
 form.selectify-settings-form code {
   padding: 0.0625rem 0.25rem;
   border-radius: 0.25rem;
-  font: 0.8125rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font:
+    0.8125rem ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
   overflow-wrap: anywhere;
 }
 
@@ -120,10 +125,21 @@ form.selectify-settings-form .selectify-icon {
   mask: var(--sy-icon) center / contain no-repeat;
 }
 
-form.selectify-settings-form .selectify-icon--tune { --sy-icon: url("../icons/tune.svg"); }
-form.selectify-settings-form .selectify-icon--look { --sy-icon: url("../icons/palette.svg"); }
-form.selectify-settings-form .selectify-icon--scope { --sy-icon: url("../icons/web.svg"); }
-form.selectify-settings-form .selectify-icon--widgets { --sy-icon: url("../icons/arrow_drop_down_circle.svg"); }
+form.selectify-settings-form .selectify-icon--tune {
+  --sy-icon: url("../icons/tune.svg");
+}
+
+form.selectify-settings-form .selectify-icon--look {
+  --sy-icon: url("../icons/palette.svg");
+}
+
+form.selectify-settings-form .selectify-icon--scope {
+  --sy-icon: url("../icons/web.svg");
+}
+
+form.selectify-settings-form .selectify-icon--widgets {
+  --sy-icon: url("../icons/arrow_drop_down_circle.svg");
+}
 
 /* ------------------------------------------------------------- header band */
 form.selectify-settings-form .selectify-band {
@@ -536,22 +552,62 @@ form.selectify-settings-form .sy-swatches input:checked + label::after {
   opacity: 1;
 }
 
-form.selectify-settings-form .sy-swatches [data-sy-swatch="blue"] + label { --sw: var(--sy-sw-blue); }
-form.selectify-settings-form .sy-swatches [data-sy-swatch="coral"] + label { --sw: var(--sy-sw-coral); }
-form.selectify-settings-form .sy-swatches [data-sy-swatch="gold"] + label { --sw: var(--sy-sw-gold); }
-form.selectify-settings-form .sy-swatches [data-sy-swatch="indigo"] + label { --sw: var(--sy-sw-indigo); }
-form.selectify-settings-form .sy-swatches [data-sy-swatch="neutral"] + label { --sw: var(--sy-sw-neutral); }
-form.selectify-settings-form .sy-swatches [data-sy-swatch="slate"] + label { --sw: var(--sy-sw-slate); }
-form.selectify-settings-form .sy-swatches [data-sy-swatch="teal"] + label { --sw: var(--sy-sw-teal); }
+form.selectify-settings-form .sy-swatches [data-sy-swatch="blue"] + label {
+  --sw: var(--sy-sw-blue);
+}
+
+form.selectify-settings-form .sy-swatches [data-sy-swatch="coral"] + label {
+  --sw: var(--sy-sw-coral);
+}
+
+form.selectify-settings-form .sy-swatches [data-sy-swatch="gold"] + label {
+  --sw: var(--sy-sw-gold);
+}
+
+form.selectify-settings-form .sy-swatches [data-sy-swatch="indigo"] + label {
+  --sw: var(--sy-sw-indigo);
+}
+
+form.selectify-settings-form .sy-swatches [data-sy-swatch="neutral"] + label {
+  --sw: var(--sy-sw-neutral);
+}
+
+form.selectify-settings-form .sy-swatches [data-sy-swatch="slate"] + label {
+  --sw: var(--sy-sw-slate);
+}
+
+form.selectify-settings-form .sy-swatches [data-sy-swatch="teal"] + label {
+  --sw: var(--sy-sw-teal);
+}
 
 /* The specimen follows the front-end accent the admin has checked. */
-form.selectify-settings-form:has([name="accent_color"][value="blue"]:checked) { --sy-widget: var(--sy-sw-blue); }
-form.selectify-settings-form:has([name="accent_color"][value="coral"]:checked) { --sy-widget: var(--sy-sw-coral); }
-form.selectify-settings-form:has([name="accent_color"][value="gold"]:checked) { --sy-widget: var(--sy-sw-gold); }
-form.selectify-settings-form:has([name="accent_color"][value="indigo"]:checked) { --sy-widget: var(--sy-sw-indigo); }
-form.selectify-settings-form:has([name="accent_color"][value="neutral"]:checked) { --sy-widget: var(--sy-sw-neutral); }
-form.selectify-settings-form:has([name="accent_color"][value="slate"]:checked) { --sy-widget: var(--sy-sw-slate); }
-form.selectify-settings-form:has([name="accent_color"][value="teal"]:checked) { --sy-widget: var(--sy-sw-teal); }
+form.selectify-settings-form:has([name="accent_color"][value="blue"]:checked) {
+  --sy-widget: var(--sy-sw-blue);
+}
+
+form.selectify-settings-form:has([name="accent_color"][value="coral"]:checked) {
+  --sy-widget: var(--sy-sw-coral);
+}
+
+form.selectify-settings-form:has([name="accent_color"][value="gold"]:checked) {
+  --sy-widget: var(--sy-sw-gold);
+}
+
+form.selectify-settings-form:has([name="accent_color"][value="indigo"]:checked) {
+  --sy-widget: var(--sy-sw-indigo);
+}
+
+form.selectify-settings-form:has([name="accent_color"][value="neutral"]:checked) {
+  --sy-widget: var(--sy-sw-neutral);
+}
+
+form.selectify-settings-form:has([name="accent_color"][value="slate"]:checked) {
+  --sy-widget: var(--sy-sw-slate);
+}
+
+form.selectify-settings-form:has([name="accent_color"][value="teal"]:checked) {
+  --sy-widget: var(--sy-sw-teal);
+}
 
 /* ---------------------------------------------------------------- specimen */
 form.selectify-settings-form .sy-specimen {
@@ -786,7 +842,9 @@ form.selectify-settings-form > .form-actions {
 @media (prefers-reduced-motion: no-preference) {
   form.selectify-settings-form :is(.sy-cards, .sy-seg, .sy-swatches) label,
   form.selectify-settings-form details.selectify-section {
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
   }
 }
 
