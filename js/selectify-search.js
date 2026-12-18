@@ -8,20 +8,22 @@
  * Developer: Alaa Haddad https://www.alaahaddad.com
  */
 ((Drupal) => {
-  'use strict';
   Drupal.selectify = Drupal.selectify || {};
 
   /**
    * Normalizes text for diacritics-tolerant, case-insensitive comparison.
    *
    * @param {string} text - The text to normalize.
-   * @returns {string} - The normalized text.
+   * @return {string} - The normalized text.
    */
-  Drupal.selectify.normalizeText = function(text) {
+  Drupal.selectify.normalizeText = function (text) {
     if (typeof text !== 'string') {
       return '';
     }
-    return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    return text
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
   };
 
   /**
@@ -30,49 +32,85 @@
    * @param {HTMLElement} container - The widget container to search within.
    * @param {string} searchTerm - The search term to filter by.
    */
-  Drupal.selectify.filterSearchOptions = function(container, searchTerm) {
+  Drupal.selectify.filterSearchOptions = function (container, searchTerm) {
     const search = typeof searchTerm === 'string' ? searchTerm : '';
     const normalizedSearch = Drupal.selectify.normalizeText(search);
-    let optionsArray = Array.from(container.querySelectorAll('.selectify-available-one-option'));
-    let filteredOptions = optionsArray.filter(option =>
-      Drupal.selectify.normalizeText(option.textContent.trim()).includes(normalizedSearch)
+    const optionsArray = Array.from(
+      container.querySelectorAll('.selectify-available-one-option'),
     );
-    let textOptions = [];
-    let numberOptions = [];
-    let emailOptions = [];
-    let dateOptions = [];
-    let entityOptions = [];
-    let otherOptions = [];
-    filteredOptions.forEach(option => {
+    const filteredOptions = optionsArray.filter((option) =>
+      Drupal.selectify
+        .normalizeText(option.textContent.trim())
+        .includes(normalizedSearch),
+    );
+    const textOptions = [];
+    const numberOptions = [];
+    const emailOptions = [];
+    const dateOptions = [];
+    const entityOptions = [];
+    const otherOptions = [];
+    filteredOptions.forEach((option) => {
       const optionText = option.textContent.trim();
       if (optionText.includes('@') && optionText.includes('.')) {
         emailOptions.push(option);
-      } else if (!isNaN(parseFloat(optionText)) && isFinite(optionText)) {
+      } else if (
+        !Number.isNaN(parseFloat(optionText)) &&
+        Number.isFinite(Number(optionText))
+      ) {
         numberOptions.push(option);
-      } else if (optionText.length >= 10 && optionText[4] === '-' && optionText[7] === '-') {
+      } else if (
+        optionText.length >= 10 &&
+        optionText[4] === '-' &&
+        optionText[7] === '-'
+      ) {
         dateOptions.push(option);
-      } else if (optionText.startsWith("Node:") || optionText.startsWith("User:") || optionText.startsWith("Term:")) {
+      } else if (
+        optionText.startsWith('Node:') ||
+        optionText.startsWith('User:') ||
+        optionText.startsWith('Term:')
+      ) {
         entityOptions.push(option);
       } else {
         textOptions.push(option);
       }
     });
-    textOptions.sort((a, b) => a.textContent.trim().localeCompare(b.textContent.trim()));
-    optionsArray.forEach(option => option.classList.add('s-search-hidden'));
-    const sortedVisible = [...textOptions, ...numberOptions, ...dateOptions, ...emailOptions, ...entityOptions, ...otherOptions];
-    sortedVisible.forEach(option => {
+    textOptions.sort((a, b) =>
+      a.textContent.trim().localeCompare(b.textContent.trim()),
+    );
+    optionsArray.forEach((option) => option.classList.add('s-search-hidden'));
+    const sortedVisible = [
+      ...textOptions,
+      ...numberOptions,
+      ...dateOptions,
+      ...emailOptions,
+      ...entityOptions,
+      ...otherOptions,
+    ];
+    sortedVisible.forEach((option) => {
       option.classList.remove('s-search-hidden');
     });
 
-    const visibleCount = sortedVisible.filter(opt => !opt.classList.contains('s-hidden')).length;
-    const totalCount = optionsArray.filter(opt => !opt.classList.contains('s-hidden')).length;
+    const visibleCount = sortedVisible.filter(
+      (opt) => !opt.classList.contains('s-hidden'),
+    ).length;
+    const totalCount = optionsArray.filter(
+      (opt) => !opt.classList.contains('s-hidden'),
+    ).length;
 
     const noResults = container.querySelector('.selectify-no-results');
     if (noResults) {
-      noResults.classList.toggle('s-search-hidden', visibleCount > 0 || !normalizedSearch);
+      noResults.classList.toggle(
+        's-search-hidden',
+        visibleCount > 0 || !normalizedSearch,
+      );
     }
 
-    Drupal.selectify.announceSearchStatus(container, visibleCount, totalCount, normalizedSearch);
+    Drupal.selectify.announceSearchStatus(
+      container,
+      visibleCount,
+      totalCount,
+      normalizedSearch,
+    );
   };
 
   /**
@@ -83,10 +121,10 @@
    * @param {number} totalCount - Total number of available (non-selected) options.
    * @param {string} searchTerm - The current normalized search term.
    */
-  Drupal.selectify.announceSearchStatus = (function() {
+  Drupal.selectify.announceSearchStatus = (function () {
     let statusTimer = null;
 
-    return function(container, visibleCount, totalCount, searchTerm) {
+    return function (container, visibleCount, totalCount, searchTerm) {
       const statusRegion = container.querySelector('.selectify-search-status');
       if (!statusRegion) return;
 
@@ -100,10 +138,13 @@
         if (!searchTerm) {
           statusRegion.textContent = '';
         } else {
-          statusRegion.textContent = Drupal.t('Showing @visible of @total options', {
-            '@visible': visibleCount,
-            '@total': totalCount
-          });
+          statusRegion.textContent = Drupal.t(
+            'Showing @visible of @total options',
+            {
+              '@visible': visibleCount,
+              '@total': totalCount,
+            },
+          );
         }
       }, debounceDelay);
     };
@@ -115,13 +156,15 @@
    * @param {HTMLElement} container - The container with filterable options.
    * @param {HTMLElement|null} searchInput - The search input element.
    */
-  Drupal.selectify.resetSearchFilter = function(container, searchInput) {
+  Drupal.selectify.resetSearchFilter = function (container, searchInput) {
     if (searchInput) {
       searchInput.value = '';
     }
-    container.querySelectorAll('.selectify-available-one-option.s-search-hidden').forEach(option => {
-      option.classList.remove('s-search-hidden');
-    });
+    container
+      .querySelectorAll('.selectify-available-one-option.s-search-hidden')
+      .forEach((option) => {
+        option.classList.remove('s-search-hidden');
+      });
     const noResults = container.querySelector('.selectify-no-results');
     if (noResults) {
       noResults.classList.add('s-search-hidden');

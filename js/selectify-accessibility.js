@@ -8,7 +8,6 @@
  * Developer: Alaa Haddad https://www.alaahaddad.com
  */
 ((Drupal, once) => {
-  'use strict';
   Drupal.selectify = Drupal.selectify || {};
 
   /**
@@ -19,12 +18,19 @@
    * @param {HTMLElement} selectedDisplay - The display area for selected options.
    * @param {string} type - The type of selectify component.
    */
-  Drupal.selectify.handleKeyboardNavigation = (selectifySelect, dropdownMenu, selectedDisplay, type) => {
+  Drupal.selectify.handleKeyboardNavigation = (
+    selectifySelect,
+    dropdownMenu,
+    selectedDisplay,
+    type,
+  ) => {
     once('selectifyMultiSelectKeyboard', selectifySelect).forEach(() => {
       selectifySelect.addEventListener('keydown', (event) => {
-        const key = event.key;
+        const { key } = event;
         const isOpen = dropdownMenu.classList.contains('toggled');
-        const options = dropdownMenu.querySelectorAll('.selectify-available-one-option');
+        const options = dropdownMenu.querySelectorAll(
+          '.selectify-available-one-option',
+        );
         if ((key === 'Enter' || key === ' ') && !isOpen) {
           event.preventDefault();
           Drupal.selectify.openDropdown(dropdownMenu, selectedDisplay);
@@ -32,10 +38,13 @@
           setTimeout(() => {
             const firstOption = options[0];
             if (firstOption) {
-              options.forEach(opt => opt.setAttribute('tabindex', '-1'));
+              options.forEach((opt) => opt.setAttribute('tabindex', '-1'));
               firstOption.setAttribute('tabindex', '0');
               firstOption.focus();
-              selectifySelect.setAttribute('aria-activedescendant', firstOption.id);
+              selectifySelect.setAttribute(
+                'aria-activedescendant',
+                firstOption.id,
+              );
               Drupal.selectify.updateOptionState(firstOption, true, type);
             }
           }, 50);
@@ -43,50 +52,77 @@
           Drupal.selectify.closeDropdown(dropdownMenu, selectedDisplay);
         } else if ((key === 'Enter' || key === ' ') && isOpen) {
           event.preventDefault();
-          const currentFocused = document.activeElement.closest('.selectify-available-one-option');
+          const currentFocused = document.activeElement.closest(
+            '.selectify-available-one-option',
+          );
           if (currentFocused) {
             currentFocused.click();
           }
         } else if (key === 'ArrowDown' || key === 'ArrowUp') {
           event.preventDefault();
-          const currentFocused = document.activeElement.closest('.selectify-available-one-option');
+          const currentFocused = document.activeElement.closest(
+            '.selectify-available-one-option',
+          );
           let newIndex = -1;
           if (!currentFocused) {
             newIndex = key === 'ArrowDown' ? 0 : options.length - 1;
           } else {
             const currentIndex = Array.from(options).indexOf(currentFocused);
-            newIndex = key === 'ArrowDown' ? currentIndex + 1 : currentIndex - 1;
+            newIndex =
+              key === 'ArrowDown' ? currentIndex + 1 : currentIndex - 1;
           }
           if (newIndex >= 0 && newIndex < options.length) {
             const newFocusedOption = options[newIndex];
-            options.forEach(opt => opt.setAttribute('tabindex', '-1'));
+            options.forEach((opt) => opt.setAttribute('tabindex', '-1'));
             newFocusedOption.setAttribute('tabindex', '0');
             newFocusedOption.focus();
-            selectifySelect.setAttribute('aria-activedescendant', newFocusedOption.id);
+            selectifySelect.setAttribute(
+              'aria-activedescendant',
+              newFocusedOption.id,
+            );
             options.forEach((option, index) => {
-              Drupal.selectify.updateOptionState(option, index === newIndex, type);
+              Drupal.selectify.updateOptionState(
+                option,
+                index === newIndex,
+                type,
+              );
             });
           }
         } else if (key === 'Tab' && isOpen) {
           event.preventDefault();
           const focusableElements = dropdownMenu.querySelectorAll(
-            'input:not([aria-hidden="true"]), button:not([aria-hidden="true"]), .selectify-available-one-option[tabindex="0"]'
+            'input:not([aria-hidden="true"]), button:not([aria-hidden="true"]), .selectify-available-one-option[tabindex="0"]',
           );
           if (focusableElements.length === 0) return;
 
-          const currentIndex = Array.from(focusableElements).indexOf(document.activeElement);
+          const currentIndex = Array.from(focusableElements).indexOf(
+            document.activeElement,
+          );
           let nextIndex;
 
           if (event.shiftKey) {
-            nextIndex = currentIndex <= 0 ? focusableElements.length - 1 : currentIndex - 1;
+            nextIndex =
+              currentIndex <= 0
+                ? focusableElements.length - 1
+                : currentIndex - 1;
           } else {
-            nextIndex = currentIndex >= focusableElements.length - 1 ? 0 : currentIndex + 1;
+            nextIndex =
+              currentIndex >= focusableElements.length - 1
+                ? 0
+                : currentIndex + 1;
           }
 
           focusableElements[nextIndex].focus();
 
-          if (focusableElements[nextIndex].classList.contains('selectify-available-one-option')) {
-            selectifySelect.setAttribute('aria-activedescendant', focusableElements[nextIndex].id);
+          if (
+            focusableElements[nextIndex].classList.contains(
+              'selectify-available-one-option',
+            )
+          ) {
+            selectifySelect.setAttribute(
+              'aria-activedescendant',
+              focusableElements[nextIndex].id,
+            );
           }
         }
       });
@@ -105,13 +141,17 @@
       return;
     }
 
-    const value = optionElement.dataset.value;
+    const { value } = optionElement.dataset;
     if (!value) return;
 
-    const isNoneOrAll = (value === '_none' || value === 'All');
-    const isExposedFilter = optionElement.closest('.views-exposed-form') !== null;
+    const isNoneOrAll = value === '_none' || value === 'All';
+    const isExposedFilter =
+      optionElement.closest('.views-exposed-form') !== null;
 
-    if (document.activeElement === optionElement || optionElement.contains(document.activeElement)) {
+    if (
+      document.activeElement === optionElement ||
+      optionElement.contains(document.activeElement)
+    ) {
       const selectWidget = optionElement.closest('.selectify-select');
       if (selectWidget && optionElement.id) {
         selectWidget.setAttribute('aria-activedescendant', optionElement.id);
@@ -147,7 +187,7 @@
    * Ensures aria-labelledby is added when a <label> exists before .wrapper-selectify.
    */
   Drupal.selectify.injectAriaLabelledBy = function () {
-    document.querySelectorAll('.selectify-select').forEach(widget => {
+    document.querySelectorAll('.selectify-select').forEach((widget) => {
       const wrapper = widget.closest('.wrapper-selectify');
       if (!wrapper) return;
 
@@ -160,7 +200,7 @@
         if (forAttr) {
           labelId = `${forAttr}-label`;
         } else {
-          labelId = 'selectify-label-' + Math.random().toString(36).substring(2, 10);
+          labelId = `selectify-label-${Math.random().toString(36).substring(2, 10)}`;
         }
         label.setAttribute('id', labelId);
       }

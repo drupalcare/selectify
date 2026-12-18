@@ -4,13 +4,11 @@
  */
 
 (function (Drupal, drupalSettings, once) {
-  'use strict';
-
   /**
    * Detect Gin color scheme changes.
    */
   Drupal.behaviors.selectifyGinIntegration = {
-    attach: function (context, settings) {
+    attach(context, settings) {
       if (!settings.selectify || !settings.selectify.gin) {
         return;
       }
@@ -19,25 +17,29 @@
       const ginAccentColor = settings.selectify.gin.accentColor;
 
       // Watch for color scheme changes — only create one observer.
-      once('selectifyGinObserver', 'html', context).forEach(function(html) {
-        const observer = new MutationObserver(function(mutations) {
-          mutations.forEach(function(mutation) {
+      once('selectifyGinObserver', 'html', context).forEach(function (html) {
+        const observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (mutation) {
             if (mutation.attributeName === 'data-gin-color-scheme') {
-              const newScheme = document.documentElement.getAttribute('data-gin-color-scheme');
+              const newScheme = document.documentElement.getAttribute(
+                'data-gin-color-scheme',
+              );
 
-              document.dispatchEvent(new CustomEvent('selectifyGinColorSchemeChange', {
-                detail: {
-                  colorScheme: newScheme,
-                  accentColor: ginAccentColor
-                }
-              }));
+              document.dispatchEvent(
+                new CustomEvent('selectifyGinColorSchemeChange', {
+                  detail: {
+                    colorScheme: newScheme,
+                    accentColor: ginAccentColor,
+                  },
+                }),
+              );
             }
           });
         });
 
         observer.observe(document.documentElement, {
           attributes: true,
-          attributeFilter: ['data-gin-color-scheme']
+          attributeFilter: ['data-gin-color-scheme'],
         });
 
         // Store reference for cleanup on detach.
@@ -45,15 +47,15 @@
       });
 
       // Add body class based on initial color scheme
-      once('selectifyGinScheme', 'body', context).forEach(function(body) {
-        body.classList.add('selectify-gin-' + ginColorScheme);
+      once('selectifyGinScheme', 'body', context).forEach(function (body) {
+        body.classList.add(`selectify-gin-${ginColorScheme}`);
         if (ginAccentColor) {
-          body.classList.add('selectify-gin-accent-' + ginAccentColor);
+          body.classList.add(`selectify-gin-accent-${ginAccentColor}`);
         }
       });
     },
 
-    detach: function (context, settings, trigger) {
+    detach(context, settings, trigger) {
       if (trigger !== 'unload') {
         return;
       }
@@ -62,19 +64,22 @@
         html._selectifyGinObserver.disconnect();
         html._selectifyGinObserver = null;
       }
-    }
+    },
   };
 
   /**
    * Listen for Gin color scheme changes.
    */
-  document.addEventListener('selectifyGinColorSchemeChange', function(event) {
+  document.addEventListener('selectifyGinColorSchemeChange', function (event) {
     const newScheme = event.detail.colorScheme;
-    const accentColor = event.detail.accentColor;
+    const { accentColor } = event.detail;
 
     // Update body classes
-    document.body.classList.remove('selectify-gin-dark', 'selectify-gin-light', 'selectify-gin-auto');
-    document.body.classList.add('selectify-gin-' + newScheme);
+    document.body.classList.remove(
+      'selectify-gin-dark',
+      'selectify-gin-light',
+      'selectify-gin-auto',
+    );
+    document.body.classList.add(`selectify-gin-${newScheme}`);
   });
-
 })(Drupal, drupalSettings, once);

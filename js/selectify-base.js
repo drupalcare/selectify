@@ -7,7 +7,6 @@
  * Developer: Alaa Haddad https://www.alaahaddad.com.
  */
 ((Drupal, drupalSettings, once) => {
-  'use strict';
   /**
    * selectify helper functions.
    *
@@ -20,7 +19,7 @@
     paddingTop: '0',
     paddingBottom: '0',
     marginTop: '0',
-    marginBottom: '0'
+    marginBottom: '0',
   };
   /**
    * Removes animation-related inline styles from an element.
@@ -28,8 +27,21 @@
    * @param {HTMLElement} target - The element to clean up.
    */
   const removeStyles = (target) => {
-    const stylesToRemove = ['height', 'paddingTop', 'paddingBottom', 'marginTop', 'marginBottom', 'overflow', 'transitionDuration', 'transitionProperty', 'transitionTimingFunction', 'boxSizing'];
-    stylesToRemove.forEach(st => { target.style[st] = ''; });
+    const stylesToRemove = [
+      'height',
+      'paddingTop',
+      'paddingBottom',
+      'marginTop',
+      'marginBottom',
+      'overflow',
+      'transitionDuration',
+      'transitionProperty',
+      'transitionTimingFunction',
+      'boxSizing',
+    ];
+    stylesToRemove.forEach((st) => {
+      target.style[st] = '';
+    });
   };
   Drupal.selectify.removeStyles = removeStyles;
   /**
@@ -47,7 +59,7 @@
     target.style.transitionTimingFunction = 'ease-in-out';
     target.style.boxSizing = 'border-box';
     target.style.height = `${target.offsetHeight}px`;
-    target.offsetHeight; // Trigger reflow
+    target.getBoundingClientRect(); // Trigger reflow
     target.classList.remove('toggled');
     target.setAttribute('aria-hidden', 'true');
     const combobox = target.closest('[role="combobox"]');
@@ -58,7 +70,7 @@
       const focusDelay = constants.FOCUS_DELAY || 100;
       setTimeout(() => trigger.focus(), animDuration);
     }
-    Object.keys(cssStyles).forEach(style => {
+    Object.keys(cssStyles).forEach((style) => {
       target.style[style] = cssStyles[style];
     });
     setTimeout(() => {
@@ -74,21 +86,21 @@
    * @param {string} [menuDisplay='block'] - CSS display value for the menu.
    * @param {number} [duration] - Animation duration in milliseconds.
    */
-  const slideDown = (target, menuDisplay = 'block', duration) => {
+  const slideDown = (target, menuDisplay, duration) => {
     const constants = Drupal.selectify?.constants || {};
     const animDuration = duration || constants.ANIMATION_DURATION || 300;
     const trigger = target.previousElementSibling;
     target.style.removeProperty('display');
-    let currentDisplay = window.getComputedStyle(target).display;
+    const currentDisplay = window.getComputedStyle(target).display;
     if (currentDisplay === 'none') {
-      target.style.display = menuDisplay;
+      target.style.display = menuDisplay === undefined ? 'block' : menuDisplay;
     }
     let height = target.offsetHeight;
     height = Math.round(height);
-    Object.keys(cssStyles).forEach(style => {
+    Object.keys(cssStyles).forEach((style) => {
       target.style[style] = cssStyles[style];
     });
-    target.offsetHeight; // Trigger reflow
+    target.getBoundingClientRect(); // Trigger reflow
     target.style.boxSizing = 'border-box';
     target.style.transitionProperty = 'height, margin, padding';
     target.style.transitionDuration = `${animDuration}ms`;
@@ -100,11 +112,20 @@
     if (combobox) {
       combobox.setAttribute('aria-expanded', 'true');
     }
-    ['paddingTop', 'paddingBottom', 'marginTop', 'marginBottom'].forEach(property => {
-      target.style[property] = '';
-    });
+    ['paddingTop', 'paddingBottom', 'marginTop', 'marginBottom'].forEach(
+      (property) => {
+        target.style[property] = '';
+      },
+    );
     setTimeout(() => {
-      ['height', 'overflow', 'transitionDuration', 'transitionProperty', 'transitionTimingFunction', 'boxSizing'].forEach(property => {
+      [
+        'height',
+        'overflow',
+        'transitionDuration',
+        'transitionProperty',
+        'transitionTimingFunction',
+        'boxSizing',
+      ].forEach((property) => {
         target.style[property] = '';
       });
     }, animDuration);

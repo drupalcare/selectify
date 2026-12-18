@@ -7,10 +7,9 @@
  * Developer: Alaa Haddad https://www.alaahaddad.com.
  */
 ((Drupal, drupalSettings) => {
-  'use strict';
   // Ensure Drupal.selectify namespace exists
   Drupal.selectify = Drupal.selectify || {};
-  
+
   /**
    * Debug logging helper (only logs if debug mode is enabled).
    *
@@ -44,26 +43,47 @@
    * @param {string} [options.dropdownPanelSelector] - Selector for the dropdown/available panel to set id and aria-controls (e.g. '.selectify-available-display' or '.dual-available').
    * @param {string} [options.itemSelector='.selectify-available-one-option'] - Selector for selectable options (handleSelectionLimit).
    */
-  Drupal.selectify.bootstrapWidget = (selectifySelect, widgetName, type, options) => {
+  Drupal.selectify.bootstrapWidget = (
+    selectifySelect,
+    widgetName,
+    type,
+    options,
+  ) => {
     const targetId = selectifySelect.getAttribute('data-target-id');
     if (!targetId) {
-      Drupal.selectify.reportInitFailure(widgetName, 'missing data-target-id attribute');
+      Drupal.selectify.reportInitFailure(
+        widgetName,
+        'missing data-target-id attribute',
+      );
       return;
     }
     const nativeSelect = document.getElementById(targetId);
     if (!nativeSelect || nativeSelect.tagName !== 'SELECT') {
-      Drupal.selectify.reportInitFailure(widgetName, `native select element not found: ${targetId}`);
+      Drupal.selectify.reportInitFailure(
+        widgetName,
+        `native select element not found: ${targetId}`,
+      );
       return;
     }
     if (options.initFn) {
       options.initFn(selectifySelect, nativeSelect);
     }
     let maxSelections = selectifySelect.getAttribute('data-max-selections');
-    maxSelections = maxSelections === 'null' ? null : parseInt(maxSelections, 10);
-    const itemSelector = options.itemSelector || '.selectify-available-one-option';
-    Drupal.selectify.handleSelectionLimit(type, selectifySelect, nativeSelect, maxSelections, itemSelector);
+    maxSelections =
+      maxSelections === 'null' ? null : parseInt(maxSelections, 10);
+    const itemSelector =
+      options.itemSelector || '.selectify-available-one-option';
+    Drupal.selectify.handleSelectionLimit(
+      type,
+      selectifySelect,
+      nativeSelect,
+      maxSelections,
+      itemSelector,
+    );
     if (options.dropdownPanelSelector) {
-      const panel = selectifySelect.querySelector(options.dropdownPanelSelector);
+      const panel = selectifySelect.querySelector(
+        options.dropdownPanelSelector,
+      );
       if (panel) {
         panel.setAttribute('id', `${targetId}-dropdown`);
         selectifySelect.setAttribute('aria-controls', `${targetId}-dropdown`);
@@ -85,11 +105,22 @@
    * @param {function(HTMLElement, HTMLElement, HTMLSelectElement)} [options.onDeselectAll] - (dropdownMenu, selectedDisplay, nativeSelect) widget-specific DOM reset when deselecting all.
    * @param {function(HTMLElement): (HTMLElement|null)} [options.focusTarget] - (selectifySelect) return element to focus after clear (e.g. selected display or dual available list).
    */
-  Drupal.selectify.executeClear = (type, selectifySelect, nativeSelect, selectedDisplay, clearAllButton, dropdownMenu, options) => {
-    const targetValues = Drupal.selectify.getClearTargetValues(nativeSelect, selectifySelect);
+  Drupal.selectify.executeClear = (
+    type,
+    selectifySelect,
+    nativeSelect,
+    selectedDisplay,
+    clearAllButton,
+    dropdownMenu,
+    options,
+  ) => {
+    const targetValues = Drupal.selectify.getClearTargetValues(
+      nativeSelect,
+      selectifySelect,
+    );
     if (targetValues.length > 0) {
       nativeSelect.querySelectorAll('option').forEach((opt) => {
-        opt.selected = (opt.value === 'All');
+        opt.selected = opt.value === 'All';
       });
       Drupal.selectify.syncHiddenSelect(nativeSelect, targetValues);
     } else {
@@ -101,7 +132,12 @@
       }
       Drupal.selectify.syncHiddenSelect(nativeSelect, []);
     }
-    Drupal.selectify.updateSelectedDisplay(type, nativeSelect, selectedDisplay, clearAllButton);
+    Drupal.selectify.updateSelectedDisplay(
+      type,
+      nativeSelect,
+      selectedDisplay,
+      clearAllButton,
+    );
     setTimeout(() => {
       nativeSelect.dispatchEvent(new Event('change', { bubbles: true }));
       nativeSelect.dispatchEvent(new Event('input', { bubbles: true }));
@@ -125,18 +161,29 @@
    * @param {number|null} maxSelections - The maximum number of selections allowed.
    * @param {string} itemSelector - The CSS selector for selectable options.
    */
-  Drupal.selectify.handleSelectionLimit = function(type, selectifySelect, nativeSelect, maxSelections, itemSelector) {
+  Drupal.selectify.handleSelectionLimit = function (
+    type,
+    selectifySelect,
+    nativeSelect,
+    maxSelections,
+    itemSelector,
+  ) {
     if (!Number.isInteger(maxSelections) || maxSelections <= 0) {
       return;
     }
     if (!nativeSelect) {
       return;
     }
-    let selectedDisplay = type === 'dual' ?
-      selectifySelect.querySelector('.selectify-selected-display-dual') :
-      selectifySelect.querySelector('.selectify-selected-display');
-    const clearAllButton = selectifySelect.querySelector('.selectify-clear-all');
-    const maxSelectionMessage = selectifySelect.querySelector('.selectify-max-selection-message');
+    const selectedDisplay =
+      type === 'dual'
+        ? selectifySelect.querySelector('.selectify-selected-display-dual')
+        : selectifySelect.querySelector('.selectify-selected-display');
+    const clearAllButton = selectifySelect.querySelector(
+      '.selectify-clear-all',
+    );
+    const maxSelectionMessage = selectifySelect.querySelector(
+      '.selectify-max-selection-message',
+    );
     const items = selectifySelect.querySelectorAll(itemSelector);
     let selectedCount = 0;
 
@@ -153,12 +200,14 @@
       }
     }
     if (type === 'checkbox') {
-      const items = selectifySelect.querySelectorAll('.selectify-available-one-option input[type="checkbox"]');
-      once('selectifyCheckboxLimit', items).forEach((item) => {
-        item.addEventListener('change', function() {
+      const checkboxItems = selectifySelect.querySelectorAll(
+        '.selectify-available-one-option input[type="checkbox"]',
+      );
+      once('selectifyCheckboxLimit', checkboxItems).forEach((item) => {
+        item.addEventListener('change', function () {
           // For maxSelections=1, uncheck all other checkboxes when checking a new one (click-to-switch, like other widgets)
           if (maxSelections === 1 && this.checked) {
-            items.forEach(i => {
+            checkboxItems.forEach((i) => {
               if (i !== this && i.checked) {
                 i.checked = false;
                 const parent = i.closest('.selectify-available-one-option');
@@ -169,21 +218,26 @@
             });
           }
 
-          let selectedItems = [...items].filter(i => i.checked);
-          let selectedCount = selectedItems.length;
+          const selectedItems = [...checkboxItems].filter((i) => i.checked);
+          let checkedCount = selectedItems.length;
           // Prevent selection if max is reached (except for maxSelections=1 where we replace)
-          if (this.checked && selectedCount > maxSelections && maxSelections !== 1) {
+          if (
+            this.checked &&
+            checkedCount > maxSelections &&
+            maxSelections !== 1
+          ) {
             this.checked = false;
-            selectedCount--;
+            checkedCount--;
             return;
           }
-          const selectedValues = selectedItems.map(i => i.value);
+          const selectedValues = selectedItems.map((i) => i.value);
           // **Disable unchecked checkboxes only when max selection is reached (and multi-select). For single (maxSelections=1), never disable so user can click another to switch.**
           let shouldShowMessage = false;
-          items.forEach(i => {
+          checkboxItems.forEach((i) => {
             if (!i.checked) {
               const wasEnabled = !i.disabled;
-              const isDisabled = maxSelections > 1 && selectedCount >= maxSelections;
+              const isDisabled =
+                maxSelections > 1 && checkedCount >= maxSelections;
               i.disabled = isDisabled;
 
               // Show message when first disabling (transition from enabled to disabled)
@@ -194,14 +248,21 @@
               // Add aria-disabled and title for screen reader context
               if (isDisabled) {
                 i.setAttribute('aria-disabled', 'true');
-                const parentOption = i.closest('.selectify-available-one-option');
+                const parentOption = i.closest(
+                  '.selectify-available-one-option',
+                );
                 if (parentOption) {
                   parentOption.setAttribute('aria-disabled', 'true');
-                  parentOption.setAttribute('title', Drupal.t('Maximum selections reached'));
+                  parentOption.setAttribute(
+                    'title',
+                    Drupal.t('Maximum selections reached'),
+                  );
                 }
               } else {
                 i.removeAttribute('aria-disabled');
-                const parentOption = i.closest('.selectify-available-one-option');
+                const parentOption = i.closest(
+                  '.selectify-available-one-option',
+                );
                 if (parentOption) {
                   parentOption.removeAttribute('aria-disabled');
                   parentOption.removeAttribute('title');
@@ -216,30 +277,43 @@
           }
           // Sync hidden select field & update display
           Drupal.selectify.syncHiddenSelect(nativeSelect, selectedValues);
-          Drupal.selectify.updateSelectedDisplay(type, nativeSelect, selectedDisplay, clearAllButton);
+          Drupal.selectify.updateSelectedDisplay(
+            type,
+            nativeSelect,
+            selectedDisplay,
+            clearAllButton,
+          );
         });
       });
-      } else {
+    } else {
       once('selectifyOptionLimit', items).forEach((item) => {
-        item.addEventListener('click', function(event) {
+        item.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          let selectedItems = [...items].filter(i => i.classList.contains('s-selected'));
+          const selectedItems = [...items].filter((i) =>
+            i.classList.contains('s-selected'),
+          );
           selectedCount = selectedItems.length;
-         if (!item.classList.contains('s-selected') && selectedCount >= maxSelections && maxSelections !== 1) {
+          if (
+            !item.classList.contains('s-selected') &&
+            selectedCount >= maxSelections &&
+            maxSelections !== 1
+          ) {
             showMaxSelectionMessage();
             return;
           }
           // Determine the value and toggle the hidden select's state directly.
-          const value = item.getAttribute('data-value') || item.textContent.trim();
+          const value =
+            item.getAttribute('data-value') || item.textContent.trim();
           const option = nativeSelect.querySelector(`option[value="${value}"]`);
           if (option) {
             // Check if field is single-value by looking at data-multiple attribute
-            const isMultiple = nativeSelect.getAttribute('data-multiple') === 'true';
+            const isMultiple =
+              nativeSelect.getAttribute('data-multiple') === 'true';
 
             // For single-value fields (maxSelections=1), deselect all other options first
             if (maxSelections === 1 && !isMultiple) {
-              nativeSelect.querySelectorAll('option').forEach(opt => {
+              nativeSelect.querySelectorAll('option').forEach((opt) => {
                 if (opt !== option) {
                   opt.selected = false;
                 }
@@ -252,18 +326,27 @@
           }
           // After toggling, recalculate selected values (fresh from native select).
           const selectedValues = Array.from(nativeSelect.options)
-            .filter(opt => opt.selected)
-            .map(opt => opt.value);
+            .filter((opt) => opt.selected)
+            .map((opt) => opt.value);
           Drupal.selectify.syncHiddenSelect(nativeSelect, selectedValues);
-          Drupal.selectify.updateSelectedDisplay(type, nativeSelect, selectedDisplay, clearAllButton);
+          Drupal.selectify.updateSelectedDisplay(
+            type,
+            nativeSelect,
+            selectedDisplay,
+            clearAllButton,
+          );
           // Ensure the select field updates before dispatching the event.
           setTimeout(() => {
-            nativeSelect.dispatchEvent(new Event('change', {
-              bubbles: true
-            }));
-            nativeSelect.dispatchEvent(new Event('input', {
-              bubbles: true
-            }));
+            nativeSelect.dispatchEvent(
+              new Event('change', {
+                bubbles: true,
+              }),
+            );
+            nativeSelect.dispatchEvent(
+              new Event('input', {
+                bubbles: true,
+              }),
+            );
           }, 0);
         });
       });
@@ -279,11 +362,13 @@
     if (!dropdown) return;
 
     // Close all other open dropdowns except the one being opened.
-    document.querySelectorAll('.selectify-available-display.toggled').forEach(otherDropdown => {
-      if (otherDropdown !== dropdown) {
-        Drupal.selectify.closeDropdown(otherDropdown);
-      }
-    });
+    document
+      .querySelectorAll('.selectify-available-display.toggled')
+      .forEach((otherDropdown) => {
+        if (otherDropdown !== dropdown) {
+          Drupal.selectify.closeDropdown(otherDropdown);
+        }
+      });
 
     if (typeof Drupal.selectify.slideDown === 'function') {
       Drupal.selectify.slideDown(dropdown);
@@ -337,29 +422,33 @@
   Drupal.selectify.syncHiddenSelect = (nativeSelect, selectedValues) => {
     if (!nativeSelect) return;
     const noneOption = nativeSelect.querySelector('option[value="_none"]');
-    nativeSelect.querySelectorAll("option").forEach(option => {
+    nativeSelect.querySelectorAll('option').forEach((option) => {
       if (option.value === '_none') {
         // Only handle _none if it exists (don't invent it).
         if (noneOption) {
-          option.selected = (selectedValues.length === 0);
-          option.toggleAttribute("selected", option.selected);
-          option.classList.toggle("s-selected", option.selected);
+          option.selected = selectedValues.length === 0;
+          option.toggleAttribute('selected', option.selected);
+          option.classList.toggle('s-selected', option.selected);
         }
       } else {
         option.selected = selectedValues.includes(option.value);
-        option.toggleAttribute("selected", option.selected);
-        option.classList.toggle("s-selected", option.selected);
+        option.toggleAttribute('selected', option.selected);
+        option.classList.toggle('s-selected', option.selected);
       }
       if (!option.classList.length) {
-        option.removeAttribute("class");
+        option.removeAttribute('class');
       }
     });
-    nativeSelect.dispatchEvent(new Event("change", {
-      bubbles: true
-    }));
-    nativeSelect.dispatchEvent(new Event("input", {
-      bubbles: true
-    }));
+    nativeSelect.dispatchEvent(
+      new Event('change', {
+        bubbles: true,
+      }),
+    );
+    nativeSelect.dispatchEvent(
+      new Event('input', {
+        bubbles: true,
+      }),
+    );
   };
   /**
    * Adjusts dropdown height dynamically based on available space.
@@ -401,15 +490,24 @@
    * @param {HTMLElement} selectedDisplay - The display area for selected options.
    * @param {HTMLElement} clearAllButton - The button to clear all selected options.
    */
-Drupal.selectify.toggleMultiSelectOption = function(type, nativeSelect, optionElement, selectedDisplay, clearAllButton) {
+  Drupal.selectify.toggleMultiSelectOption = function (
+    type,
+    nativeSelect,
+    optionElement,
+    selectedDisplay,
+    clearAllButton,
+  ) {
     if (!type || !nativeSelect || !optionElement || !selectedDisplay) {
       return;
     }
-    const targetElement = optionElement.closest('.selectify-available-one-option');
+    const targetElement = optionElement.closest(
+      '.selectify-available-one-option',
+    );
     if (!targetElement) return;
-    const value = targetElement.dataset.value;
+    const { value } = targetElement.dataset;
     const option = nativeSelect.querySelector(`option[value="${value}"]`);
-    const isExposedFilter = nativeSelect.closest('.views-exposed-form') !== null;
+    const isExposedFilter =
+      nativeSelect.closest('.views-exposed-form') !== null;
     if (!option) {
       return; // Safety check — invalid option should do nothing.
     }
@@ -420,16 +518,23 @@ Drupal.selectify.toggleMultiSelectOption = function(type, nativeSelect, optionEl
         return;
       }
       // Regular fields — treat _none like "clear all."
-      nativeSelect.querySelectorAll('option').forEach(opt => opt.selected = (opt.value === '_none'));
+      nativeSelect.querySelectorAll('option').forEach((opt) => {
+        opt.selected = opt.value === '_none';
+      });
       Drupal.selectify.syncHiddenSelect(nativeSelect, ['_none']);
-      Drupal.selectify.updateSelectedDisplay(type, nativeSelect, selectedDisplay, clearAllButton);
+      Drupal.selectify.updateSelectedDisplay(
+        type,
+        nativeSelect,
+        selectedDisplay,
+        clearAllButton,
+      );
       return;
     }
     // For single-value fields (maxSelections=1 or !multiple), deselect all other options first
     const isMultiple = nativeSelect.hasAttribute('multiple');
     if (!isMultiple) {
       // Deselect all other options
-      nativeSelect.querySelectorAll('option').forEach(opt => {
+      nativeSelect.querySelectorAll('option').forEach((opt) => {
         if (opt !== option) {
           opt.selected = false;
         }
@@ -445,10 +550,15 @@ Drupal.selectify.toggleMultiSelectOption = function(type, nativeSelect, optionEl
       noneOption.selected = false;
     }
     const selectedValues = Array.from(nativeSelect.options)
-      .filter(opt => opt.selected)
-      .map(opt => opt.value);
+      .filter((opt) => opt.selected)
+      .map((opt) => opt.value);
     Drupal.selectify.syncHiddenSelect(nativeSelect, selectedValues);
-    Drupal.selectify.updateSelectedDisplay(type, nativeSelect, selectedDisplay, clearAllButton);
+    Drupal.selectify.updateSelectedDisplay(
+      type,
+      nativeSelect,
+      selectedDisplay,
+      clearAllButton,
+    );
   };
   /**
    * Removes a selected tag.
@@ -459,50 +569,71 @@ Drupal.selectify.toggleMultiSelectOption = function(type, nativeSelect, optionEl
    * @param {HTMLElement} selectedDisplay - The display area for selected options.
    * @param {HTMLElement} clearAllButton - The button to clear all selected options.
    */
-  Drupal.selectify.removeTag = (type, nativeSelect, tagElement, selectedDisplay, clearAllButton) => {
+  Drupal.selectify.removeTag = (
+    type,
+    nativeSelect,
+    tagElement,
+    selectedDisplay,
+    clearAllButton,
+  ) => {
     if (!tagElement || !nativeSelect || !selectedDisplay) return;
 
-    const value = tagElement.dataset.value;
+    const { value } = tagElement.dataset;
     if (!value) return;
     const option = nativeSelect.querySelector(`option[value="${value}"]`);
     if (option) {
       option.selected = false;
     }
     const wrapper = selectedDisplay.closest('.selectify-select');
-    const dropdownMenu = wrapper ? wrapper.querySelector('.selectify-available-display') : null;
+    const dropdownMenu = wrapper
+      ? wrapper.querySelector('.selectify-available-display')
+      : null;
     if (!dropdownMenu) return;
-    const optionElement = dropdownMenu.querySelector(`.selectify-available-one-option[data-value="${value}"]`);
+    const optionElement = dropdownMenu.querySelector(
+      `.selectify-available-one-option[data-value="${value}"]`,
+    );
     if (optionElement) {
       optionElement.classList.remove('s-selected', 's-hidden'); // Remove both classes correctly
     }
     // Sync the hidden select field.
     const selectedValues = Array.from(nativeSelect.options)
-      .filter(opt => opt.selected)
-      .map(opt => opt.value);
+      .filter((opt) => opt.selected)
+      .map((opt) => opt.value);
     // **Reinsert _none if no selections are left (only if field is not required)**
-    if (selectedValues.length === 0 && nativeSelect.hasAttribute("data-has-none")) {
+    if (
+      selectedValues.length === 0 &&
+      nativeSelect.hasAttribute('data-has-none')
+    ) {
       const noneOption = nativeSelect.querySelector('option[value="_none"]');
       if (noneOption) {
         noneOption.selected = true;
       }
     }
     Drupal.selectify.syncHiddenSelect(nativeSelect, selectedValues);
-    Drupal.selectify.updateSelectedDisplay(type, nativeSelect, selectedDisplay, clearAllButton);
+    Drupal.selectify.updateSelectedDisplay(
+      type,
+      nativeSelect,
+      selectedDisplay,
+      clearAllButton,
+    );
     tagElement.remove();
   };
   /**
    * Retrieves selected values from a hidden `<select>`.
    *
    * @param {HTMLElement} nativeSelect - The hidden <select> element.
-   * @returns {string[]} - An array of selected option values.
+   * @return {string[]} - An array of selected option values.
    */
   Drupal.selectify.getSelectedValues = (nativeSelect) => {
     let selectedValues = Array.from(nativeSelect.options)
-      .filter(option => option.selected)
-      .map(option => option.value)
-      .filter(value => value !== '_none');
+      .filter((option) => option.selected)
+      .map((option) => option.value)
+      .filter((value) => value !== '_none');
     // **Ensure _none is reinserted when no other values are selected**
-    if (selectedValues.length === 0 && nativeSelect.dataset.hasNone === "true") {
+    if (
+      selectedValues.length === 0 &&
+      nativeSelect.dataset.hasNone === 'true'
+    ) {
       const noneOption = nativeSelect.querySelector('option[value="_none"]');
       if (noneOption) {
         noneOption.selected = true;
@@ -516,14 +647,17 @@ Drupal.selectify.toggleMultiSelectOption = function(type, nativeSelect, optionEl
    *
    * @param {HTMLSelectElement} nativeSelect - The hidden <select> element.
    * @param {HTMLElement} selectWidget - The Selectify widget wrapper (for data-multiple).
-   * @returns {string[]} [] to deselect all, or ['All'] to select the "All" option.
+   * @return {string[]} [] to deselect all, or ['All'] to select the "All" option.
    */
   Drupal.selectify.getClearTargetValues = (nativeSelect, selectWidget) => {
-    const isMultiple = selectWidget && selectWidget.getAttribute('data-multiple') === 'true';
+    const isMultiple =
+      selectWidget && selectWidget.getAttribute('data-multiple') === 'true';
     if (isMultiple) {
       return [];
     }
-    const hasAll = Array.from(nativeSelect.options).some(opt => opt.value === 'All');
+    const hasAll = Array.from(nativeSelect.options).some(
+      (opt) => opt.value === 'All',
+    );
     return hasAll ? ['All'] : [];
   };
   /**
@@ -531,10 +665,15 @@ Drupal.selectify.toggleMultiSelectOption = function(type, nativeSelect, optionEl
    * Bound at module level (IIFE), so it only runs once per page load.
    */
   document.addEventListener('click', (event) => {
-    if (!event.target.closest('.selectify-available-display') && !event.target.closest('.selectify-selected-display')) {
-      document.querySelectorAll('.selectify-available-display.toggled').forEach(dropdown => {
-        Drupal.selectify.closeDropdown(dropdown);
-      });
+    if (
+      !event.target.closest('.selectify-available-display') &&
+      !event.target.closest('.selectify-selected-display')
+    ) {
+      document
+        .querySelectorAll('.selectify-available-display.toggled')
+        .forEach((dropdown) => {
+          Drupal.selectify.closeDropdown(dropdown);
+        });
     }
   });
 })(Drupal, drupalSettings);

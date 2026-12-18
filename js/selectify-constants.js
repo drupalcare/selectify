@@ -11,8 +11,6 @@
  * Developer: Alaa Haddad https://www.alaahaddad.com.
  */
 ((Drupal) => {
-  'use strict';
-
   /**
    * Selectify timing constants.
    *
