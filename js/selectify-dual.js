@@ -124,7 +124,7 @@
       const constants = Drupal.selectify?.constants || {};
       const debounceDelay = constants.SEARCH_DEBOUNCE || 150;
       let searchTimer = null;
-      searchInput.addEventListener('input', function () {
+      searchInput.addEventListener('input', function debounceSearchInput() {
         const searchTerm = this.value;
         if (searchTimer) {
           clearTimeout(searchTimer);

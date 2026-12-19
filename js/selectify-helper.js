@@ -166,7 +166,7 @@
    * @param {number|null} maxSelections - The maximum number of selections allowed.
    * @param {string} itemSelector - The CSS selector for selectable options.
    */
-  Drupal.selectify.handleSelectionLimit = function (
+  Drupal.selectify.handleSelectionLimit = function limitSelections(
     type,
     selectifySelect,
     nativeSelect,
@@ -209,7 +209,7 @@
         '.selectify-available-one-option input[type="checkbox"]',
       );
       once('selectifyCheckboxLimit', checkboxItems).forEach((item) => {
-        item.addEventListener('change', function () {
+        item.addEventListener('change', function enforceCheckboxLimit() {
           // For maxSelections=1, uncheck all other checkboxes when checking a new one (click-to-switch, like other widgets)
           if (maxSelections === 1 && this.checked) {
             checkboxItems.forEach((i) => {
@@ -292,7 +292,7 @@
       });
     } else {
       once('selectifyOptionLimit', items).forEach((item) => {
-        item.addEventListener('click', function (event) {
+        item.addEventListener('click', function enforceOptionLimit(event) {
           event.preventDefault();
           event.stopPropagation();
           const selectedItems = [...items].filter((i) =>
@@ -495,7 +495,7 @@
    * @param {HTMLElement} selectedDisplay - The display area for selected options.
    * @param {HTMLElement} clearAllButton - The button to clear all selected options.
    */
-  Drupal.selectify.toggleMultiSelectOption = function (
+  Drupal.selectify.toggleMultiSelectOption = function toggleMultiOption(
     type,
     nativeSelect,
     optionElement,

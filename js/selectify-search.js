@@ -19,7 +19,7 @@
    * @param {string} text - The text to normalize.
    * @return {string} - The normalized text.
    */
-  Drupal.selectify.normalizeText = function (text) {
+  Drupal.selectify.normalizeText = function normalizeSearchText(text) {
     if (typeof text !== 'string') {
       return '';
     }
@@ -35,7 +35,10 @@
    * @param {HTMLElement} container - The widget container to search within.
    * @param {string} searchTerm - The search term to filter by.
    */
-  Drupal.selectify.filterSearchOptions = function (container, searchTerm) {
+  Drupal.selectify.filterSearchOptions = function filterOptions(
+    container,
+    searchTerm,
+  ) {
     const search = typeof searchTerm === 'string' ? searchTerm : '';
     const normalizedSearch = Drupal.selectify.normalizeText(search);
     const optionsArray = Array.from(
@@ -124,34 +127,42 @@
    * @param {number} totalCount - Total number of available (non-selected) options.
    * @param {string} searchTerm - The current normalized search term.
    */
-  Drupal.selectify.announceSearchStatus = (function () {
-    let statusTimer = null;
+  Drupal.selectify.announceSearchStatus =
+    (function createSearchStatusAnnouncer() {
+      let statusTimer = null;
 
-    return function (container, visibleCount, totalCount, searchTerm) {
-      const statusRegion = container.querySelector('.selectify-search-status');
-      if (!statusRegion) return;
+      return function announceStatus(
+        container,
+        visibleCount,
+        totalCount,
+        searchTerm,
+      ) {
+        const statusRegion = container.querySelector(
+          '.selectify-search-status',
+        );
+        if (!statusRegion) return;
 
-      if (statusTimer) {
-        clearTimeout(statusTimer);
-      }
-
-      const constants = Drupal.selectify?.constants || {};
-      const debounceDelay = constants.ANNOUNCEMENT_DEBOUNCE || 500;
-      statusTimer = setTimeout(() => {
-        if (!searchTerm) {
-          statusRegion.textContent = '';
-        } else {
-          statusRegion.textContent = Drupal.t(
-            'Showing @visible of @total options',
-            {
-              '@visible': visibleCount,
-              '@total': totalCount,
-            },
-          );
+        if (statusTimer) {
+          clearTimeout(statusTimer);
         }
-      }, debounceDelay);
-    };
-  })();
+
+        const constants = Drupal.selectify?.constants || {};
+        const debounceDelay = constants.ANNOUNCEMENT_DEBOUNCE || 500;
+        statusTimer = setTimeout(() => {
+          if (!searchTerm) {
+            statusRegion.textContent = '';
+          } else {
+            statusRegion.textContent = Drupal.t(
+              'Showing @visible of @total options',
+              {
+                '@visible': visibleCount,
+                '@total': totalCount,
+              },
+            );
+          }
+        }, debounceDelay);
+      };
+    })();
 
   /**
    * Resets the search filter by clearing the input and removing s-search-hidden.
@@ -159,7 +170,10 @@
    * @param {HTMLElement} container - The container with filterable options.
    * @param {HTMLElement|null} searchInput - The search input element.
    */
-  Drupal.selectify.resetSearchFilter = function (container, searchInput) {
+  Drupal.selectify.resetSearchFilter = function resetFilter(
+    container,
+    searchInput,
+  ) {
     if (searchInput) {
       searchInput.value = '';
     }

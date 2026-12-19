@@ -135,20 +135,23 @@
 
     // Add event delegation for remove tag buttons
     once('selectifyRemoveTagDelegation', selectedDisplay).forEach(() => {
-      selectedDisplay.addEventListener('click', function (event) {
-        const removeButton = event.target.closest('.remove-tag');
-        if (removeButton) {
-          event.preventDefault();
-          event.stopPropagation();
-          Drupal.selectify.removeTag(
-            type,
-            nativeSelect,
-            removeButton.parentElement,
-            selectedDisplay,
-            clearAllButton,
-          );
-        }
-      });
+      selectedDisplay.addEventListener(
+        'click',
+        function removeTagOnClick(event) {
+          const removeButton = event.target.closest('.remove-tag');
+          if (removeButton) {
+            event.preventDefault();
+            event.stopPropagation();
+            Drupal.selectify.removeTag(
+              type,
+              nativeSelect,
+              removeButton.parentElement,
+              selectedDisplay,
+              clearAllButton,
+            );
+          }
+        },
+      );
     });
     // Enable keyboard navigation.
     Drupal.selectify.handleKeyboardNavigation(

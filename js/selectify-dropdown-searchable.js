@@ -70,7 +70,7 @@
       const constants = Drupal.selectify?.constants || {};
       const debounceDelay = constants.SEARCH_DEBOUNCE || 150;
       let searchTimer = null;
-      searchInput.addEventListener('input', function () {
+      searchInput.addEventListener('input', function debounceSearchInput() {
         const searchTerm = this.value;
         if (searchTimer) {
           clearTimeout(searchTimer);
@@ -159,20 +159,23 @@
 
     // Add event delegation for remove tag buttons (ONE listener for all)
     once('selectifyRemoveTagDelegation', selectedDisplay).forEach(() => {
-      selectedDisplay.addEventListener('click', function (event) {
-        const removeButton = event.target.closest('.remove-tag');
-        if (removeButton) {
-          event.preventDefault();
-          event.stopPropagation();
-          Drupal.selectify.removeTag(
-            type,
-            nativeSelect,
-            removeButton.parentElement,
-            selectedDisplay,
-            clearAllButton,
-          );
-        }
-      });
+      selectedDisplay.addEventListener(
+        'click',
+        function removeTagOnClick(event) {
+          const removeButton = event.target.closest('.remove-tag');
+          if (removeButton) {
+            event.preventDefault();
+            event.stopPropagation();
+            Drupal.selectify.removeTag(
+              type,
+              nativeSelect,
+              removeButton.parentElement,
+              selectedDisplay,
+              clearAllButton,
+            );
+          }
+        },
+      );
     });
     // Enable keyboard navigation.
     Drupal.selectify.handleKeyboardNavigation(

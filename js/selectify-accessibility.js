@@ -191,7 +191,7 @@
   /**
    * Ensures aria-labelledby is added when a <label> exists before .wrapper-selectify.
    */
-  Drupal.selectify.injectAriaLabelledBy = function () {
+  Drupal.selectify.injectAriaLabelledBy = function addAriaLabelledBy() {
     document.querySelectorAll('.selectify-select').forEach((widget) => {
       const wrapper = widget.closest('.wrapper-selectify');
       if (!wrapper) return;

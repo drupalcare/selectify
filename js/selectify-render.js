@@ -125,28 +125,29 @@
    * @param {HTMLElement} selectWidget - The main Selectify widget element.
    * @param {number} count - Number of selected items.
    */
-  Drupal.selectify.announceSelectionChange = (function () {
-    let announcementTimer = null;
+  Drupal.selectify.announceSelectionChange =
+    (function createSelectionAnnouncer() {
+      let announcementTimer = null;
 
-    return function (selectWidget, count) {
-      const liveRegion = selectWidget.querySelector(
-        '[role="status"][aria-live="polite"]',
-      );
-      if (!liveRegion) return;
+      return function announceSelection(selectWidget, count) {
+        const liveRegion = selectWidget.querySelector(
+          '[role="status"][aria-live="polite"]',
+        );
+        if (!liveRegion) return;
 
-      if (announcementTimer) {
-        clearTimeout(announcementTimer);
-      }
+        if (announcementTimer) {
+          clearTimeout(announcementTimer);
+        }
 
-      const constants = Drupal.selectify?.constants || {};
-      const debounceDelay = constants.ANNOUNCEMENT_DEBOUNCE || 500;
-      announcementTimer = setTimeout(() => {
-        liveRegion.textContent = Drupal.t('@count selected', {
-          '@count': count,
-        });
-      }, debounceDelay);
-    };
-  })();
+        const constants = Drupal.selectify?.constants || {};
+        const debounceDelay = constants.ANNOUNCEMENT_DEBOUNCE || 500;
+        announcementTimer = setTimeout(() => {
+          liveRegion.textContent = Drupal.t('@count selected', {
+            '@count': count,
+          });
+        }, debounceDelay);
+      };
+    })();
 
   /**
    * Renders the selected values inside the multi-select header (dropdown).

@@ -142,7 +142,7 @@
    *   The radio button to make toggleable.
    */
   function enableToggleableRadio(radio) {
-    radio.addEventListener('click', function (event) {
+    radio.addEventListener('click', function toggleRadioOnClick(event) {
       const { name } = this;
       const radiosInGroup = document.querySelectorAll(
         `input[type="radio"][name="${name}"]`,
