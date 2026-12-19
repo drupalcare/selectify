@@ -23,6 +23,7 @@
    */
   const debugLog = (message, ...args) => {
     if (drupalSettings?.selectify?.debug) {
+      // eslint-disable-next-line no-console
       console.warn('[Selectify]', message, ...args);
     }
   };
