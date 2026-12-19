@@ -1,6 +1,13 @@
 /**
  * @file
  * Selectify integration with Gin admin theme.
+ *
+ * @param {Object} Drupal
+ *   The Drupal global object.
+ * @param {Object} drupalSettings
+ *   Settings passed from the server to the page.
+ * @param {Function} once
+ *   Core's once() helper, so each element is set up one time.
  */
 
 (function (Drupal, drupalSettings, once) {

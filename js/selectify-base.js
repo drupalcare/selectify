@@ -5,6 +5,13 @@
  * Filename: selectify-base.js
  * Website: https://www.flashwebcenter.com
  * Developer: Alaa Haddad https://www.alaahaddad.com.
+ *
+ * @param {Object} Drupal
+ *   The Drupal global object.
+ * @param {Object} drupalSettings
+ *   Settings passed from the server to the page.
+ * @param {Function} once
+ *   Core's once() helper, so each element is set up one time.
  */
 ((Drupal, drupalSettings, once) => {
   /**

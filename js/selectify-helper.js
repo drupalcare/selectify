@@ -5,6 +5,11 @@
  * Filename: selectify-helper.js
  * Website: https://www.flashwebcenter.com
  * Developer: Alaa Haddad https://www.alaahaddad.com.
+ *
+ * @param {Object} Drupal
+ *   The Drupal global object.
+ * @param {Object} drupalSettings
+ *   Settings passed from the server to the page.
  */
 ((Drupal, drupalSettings) => {
   // Ensure Drupal.selectify namespace exists
