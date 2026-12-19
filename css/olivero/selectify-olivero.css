@@ -2,7 +2,7 @@
  * Selectify styles for Olivero theme
  */
 
-/* The widget sits on the page like Olivero's own fields: no grey box. */
+/* The widget sits on the page like Olivero's own fields: no gray box. */
 .wrapper-selectify {
   border: 0;
   border-radius: var(--details-border-size-radius);

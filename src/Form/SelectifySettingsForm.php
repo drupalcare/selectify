@@ -1356,7 +1356,7 @@ class SelectifySettingsForm extends ConfigFormBase {
       if ($selector !== '' && ($widget === 'none' || $widget === '')) {
         $form_state->setErrorByName(
           "css_selector_rules][$delta][widget",
-          $this->t('CSS selector rule @num: please select a widget for selector <code>@selector</code>.', [
+          $this->t('CSS selector rule @num: select a widget for selector <code>@selector</code>.', [
             '@num' => $delta + 1,
             '@selector' => $selector,
           ])

@@ -409,7 +409,7 @@ class SelectifyHelper implements SelectifyHelperInterface {
       'layout_builder_*',
 
       // -----------------------------------------------------------------
-      // Configuration synchronisation — critical admin operations.
+      // Configuration synchronization — critical admin operations.
       // -----------------------------------------------------------------
       'config_single_import_form',
       'config_single_export_form',
