@@ -70,7 +70,8 @@
       combobox.setAttribute('aria-expanded', 'false');
     }
     if (trigger) {
-      const focusDelay = constants.FOCUS_DELAY || 100;
+      // Focus returns after the close animation, so the page has its final
+      // colors when focus lands (contrast checkers read the end state).
       setTimeout(() => trigger.focus(), animDuration);
     }
     Object.keys(cssStyles).forEach((style) => {
