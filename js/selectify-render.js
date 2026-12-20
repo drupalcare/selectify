@@ -71,7 +71,6 @@
       );
     }
     if (type === 'checkbox') {
-      const placeholder = selectedDisplay.querySelector('.placeholder-text');
       const arrowIcon = selectedDisplay.querySelector(
         '.selectify-dorpdown-arrow',
       );

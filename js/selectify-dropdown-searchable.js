@@ -33,9 +33,6 @@
     const clearAllButton = selectifySelect.querySelector(
       '.selectify-clear-all',
     );
-    const dropdownArrow = selectifySelect.querySelector(
-      '.selectify-dorpdown-arrow',
-    );
     const searchInput = selectifySelect.querySelector('.multi-search-input');
     if (!nativeSelect || nativeSelect.tagName !== 'SELECT') {
       return;

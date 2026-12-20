@@ -87,7 +87,6 @@
     'selectifyGinColorSchemeChange',
     function updateGinSchemeClasses(event) {
       const newScheme = event.detail.colorScheme;
-      const { accentColor } = event.detail;
 
       // Update body classes
       document.body.classList.remove(

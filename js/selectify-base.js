@@ -93,7 +93,6 @@
   const slideDown = (target, menuDisplay, duration) => {
     const constants = Drupal.selectify?.constants || {};
     const animDuration = duration || constants.ANIMATION_DURATION || 300;
-    const trigger = target.previousElementSibling;
     target.style.removeProperty('display');
     const currentDisplay = window.getComputedStyle(target).display;
     if (currentDisplay === 'none') {
