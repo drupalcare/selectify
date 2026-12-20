@@ -10,10 +10,8 @@
  *   The Drupal global object.
  * @param {Function} once
  *   Core's once() helper, so each element is set up one time.
- * @param {Object} drupalSettings
- *   Settings passed from the server to the page.
  */
-((Drupal, once, drupalSettings) => {
+((Drupal, once) => {
   const type = 'searchable';
 
   /**

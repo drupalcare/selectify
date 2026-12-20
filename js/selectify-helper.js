@@ -233,7 +233,7 @@
             maxSelections !== 1
           ) {
             this.checked = false;
-            checkedCount--;
+            checkedCount -= 1;
             return;
           }
           const selectedValues = selectedItems.map((i) => i.value);

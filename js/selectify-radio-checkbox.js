@@ -142,7 +142,7 @@
    *   The radio button to make toggleable.
    */
   function enableToggleableRadio(radio) {
-    radio.addEventListener('click', function toggleRadioOnClick(event) {
+    radio.addEventListener('click', function toggleRadioOnClick() {
       const { name } = this;
       const radiosInGroup = document.querySelectorAll(
         `input[type="radio"][name="${name}"]`,
@@ -178,7 +178,7 @@
    * Drupal behavior to enhance checkboxes and radio buttons.
    */
   Drupal.behaviors.selectifyRadioCheckbox = {
-    attach: (context, settings) => {
+    attach: (context) => {
       const checkboxes = once(
         'selectifyCheckbox',
         'input[type="checkbox"].selectify-checkbox',
