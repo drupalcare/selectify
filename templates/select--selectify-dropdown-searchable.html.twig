@@ -40,8 +40,8 @@
     {% endif %}
 
      {% if is_views %}
-       data-drupal-selector="{{ views_attributes['data-drupal-selector'] }}"
-       class="{{ views_attributes['class'] }}"
+       {# The element already carries class and data-drupal-selector; a second
+          copy is invalid HTML and browsers kept only the first. #}
        {% if views_attributes['aria-invalid'] in ['true', 'false', 'grammar', 'spelling'] %}
          aria-invalid="{{ views_attributes['aria-invalid'] }}"
        {% endif %}

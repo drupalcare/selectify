@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Views exposed filters: the dropdown, tags, checkbox and searchable widgets no longer print `class` and `data-drupal-selector` twice on the widget, which is invalid HTML. Browsers already used only the first copy, so nothing changes on the page.
+
 ## [2.1.1] — 2026-11-27
 
 Covers everything since 2.1.0, the last published release.
