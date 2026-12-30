@@ -74,6 +74,23 @@ class SelectifyViewsMaxSelectionsTest extends KernelTestBase {
   }
 
   /**
+   * Every widget prints the limit, its message and no space between tags.
+   */
+  public function testEveryWidgetPrintsLimit(): void {
+    foreach (array_keys($this->container->get('selectify.helper')->getWidgetClasses()) as $widget) {
+      $this->config('selectify.settings')
+        ->set('global_selectify_widget', $widget)
+        ->set('global_max_selections', 3)
+        ->save();
+      $form = $this->preprocess();
+      $html = (string) $this->container->get('renderer')->renderInIsolation($form['roles']);
+      $this->assertStringContainsString('data-max-selections="3"', $html, $widget);
+      $this->assertStringContainsString('You can only select up to 3 options.', $html, $widget);
+      $this->assertDoesNotMatchRegularExpression('/<div class="options-inner">\s/', $html, $widget);
+    }
+  }
+
+  /**
    * The site-wide limit reaches every filter that allows many values.
    */
   public function testSiteWideLimit(): void {

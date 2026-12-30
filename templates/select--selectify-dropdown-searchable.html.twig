@@ -10,7 +10,7 @@
  * @see template_preprocess_select()
  */
 #}
-{% apply spaceless %}
+{% apply selectify_spaceless %}
 {% set clean_field_name = field_name|replace({_: '-', '[]': ''}) %}
 {% set show_none = true %}
 {% if not is_views %}

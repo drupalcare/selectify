@@ -18,6 +18,10 @@ class SelectifyTwigExtension extends AbstractExtension {
   public function getFilters(): array {
     return [
       new TwigFilter('selectify_clean_id', $this->cleanId(...)),
+      new TwigFilter('selectify_spaceless', $this->spaceless(...), [
+        'pre_escape' => 'html',
+        'is_safe' => ['html'],
+      ]),
     ];
   }
 
@@ -38,6 +42,21 @@ class SelectifyTwigExtension extends AbstractExtension {
     $cleaned = preg_replace('/[^a-zA-Z0-9_-]/', '-', $string);
 
     return $cleaned ?? '';
+  }
+
+  /**
+   * Removes the whitespace between HTML tags.
+   *
+   * Replaces Twig's own "spaceless" filter, deprecated since Twig 3.12.
+   *
+   * @param string|null $content
+   *   The rendered HTML.
+   *
+   * @return string
+   *   The HTML without whitespace between tags.
+   */
+  public function spaceless(?string $content): string {
+    return trim(preg_replace('/>\s+</', '><', $content ?? '') ?? '');
   }
 
 }
