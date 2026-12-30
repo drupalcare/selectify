@@ -1,0 +1,71 @@
+/**
+ * Selectify colors for Drupal core's Default Admin theme (11.5+).
+ *
+ * Loaded when the admin accent is Neutral or colors are off: the widgets then
+ * use the theme's tokens, so they follow its accent color and its light, dark
+ * and high contrast modes. A site that picked another Selectify accent keeps it.
+ */
+
+body .selectify-select,
+body .selectify-select * {
+  --selectify-select-bg: var(--admin-color-bg-input);
+  --selectify-select-hover-bg: var(--admin-color-bg-input);
+  --selectify-select-border-color: var(--admin-color-border-input);
+  --selectify-select-focus-border: var(--admin-color-primary);
+  --selectify-select-focus-border-color: var(--admin-color-primary);
+  --selectify-select-color: var(--admin-color-text);
+  --selectify-select-disabled-bg: var(--admin-color-bg-disabled);
+  --selectify-select-arrow-color: var(--admin-color-text-soft);
+  --selectify-option-hover-bg: var(--admin-color-primary-soft);
+  --selectify-option-active-bg: var(--admin-color-primary-soft-active);
+}
+
+body .selectify-select.selectify-select-dropdowns .selectify-selected-display {
+  border-color: var(--admin-color-border-input);
+  background: var(--admin-color-bg-input);
+  color: var(--admin-color-text);
+}
+
+body .selectify-select.selectify-select-dropdowns .selectify-selected-display:hover {
+  border-color: var(--admin-color-text);
+  box-shadow: inset 0 0 0 1px var(--admin-color-text);
+}
+
+body .selectify-select.selectify-select-dropdowns.selectify-opened .selectify-selected-display {
+  border-color: var(--admin-color-primary);
+  box-shadow: none;
+}
+
+body .selectify-select.selectify-select-dropdowns .selectify-available-display {
+  border-color: var(--admin-color-primary);
+  background: var(--admin-color-bg-input);
+}
+
+body .selectify-select.selectify-select-dual-list .dual-available,
+body .selectify-select.selectify-select-dual-list .dual-selected {
+  border-color: var(--admin-color-border-input);
+  background: var(--admin-color-bg-input);
+}
+
+body .selectify-radio,
+body .selectify-checkbox {
+  --selectify-checkbox-border-color: var(--admin-color-border-input);
+  --selectify-checkbox-bg: var(--admin-color-bg-input);
+  --selectify-checkbox-check-circle: var(--admin-color-border-input);
+  --selectify-checkbox-checked-border-color: var(--admin-color-primary);
+  --selectify-checkbox-checked-bg: var(--admin-color-bg-input);
+  --selectify-checkbox-checked-circle: var(--admin-color-primary);
+  --selectify-checkbox-disabled-border-color: var(--admin-color-border-disabled);
+  --selectify-checkbox-disabled-bg: var(--admin-color-bg-disabled);
+  --selectify-checkbox-disabled-circle: var(--admin-color-text-disabled);
+  --selectify-checkbox-hover-border-color: var(--admin-color-text);
+  --selectify-checkbox-hover-bg: var(--admin-color-bg-input);
+  --selectify-checkbox-active-border-color: var(--admin-color-primary);
+  --selectify-checkbox-active-bg: var(--admin-color-primary-soft);
+  --selectify-checkbox-indeterminate-border-color: var(--admin-color-primary);
+  --selectify-checkbox-indeterminate-bg: var(--admin-color-bg-input);
+  --selectify-checkbox-indeterminate-bar: var(--admin-color-primary);
+  --selectify-checkbox-invalid-border-color: var(--admin-color-error);
+  --selectify-checkbox-invalid-bg: var(--admin-color-bg-input);
+  --selectify-checkbox-focus: var(--admin-color-focus);
+}

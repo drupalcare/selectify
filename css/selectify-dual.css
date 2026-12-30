@@ -201,17 +201,27 @@ html[dir="rtl"] body .selectify-select.selectify-select-dual-list .dual-selected
 }
 
 /* Search. */
+
+/* Icon and input share one grid cell, so the icon is centered at any height. */
 body .selectify-select.selectify-select-dual-list .dual-search-input {
+  display: grid;
   padding-block-end: 6px;
+}
+
+body .selectify-select.selectify-select-dual-list .dual-search-input > input,
+body .selectify-select.selectify-select-dual-list .dual-search-input > .manage-search {
+  grid-area: 1 / 1;
 }
 
 body .selectify-select.selectify-select-dual-list .dual-search-input input {
   min-block-size: var(--selectify-ui-search-height, 2.5em);
 }
 
-body .selectify-select.selectify-select-dual-list .dual-search-input .manage-search {
-  inset-block-start: 9px;
-  inset-inline-start: 8px;
+body .selectify-select.selectify-select-dual-list .dual-search-input > .manage-search {
+  position: relative;
+  z-index: 1;
+  inset: auto;
+  margin-inline-start: 8px;
   opacity: 1;
 }
 

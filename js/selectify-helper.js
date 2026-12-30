@@ -74,6 +74,20 @@
     if (options.initFn) {
       options.initFn(selectifySelect, nativeSelect);
     }
+    // The label belongs to the hidden select. Left alone, a click on it goes
+    // there and the browser can open its own list next to the widget.
+    Array.from(nativeSelect.labels || []).forEach((label) => {
+      label.addEventListener('click', (event) => {
+        if (event.target.closest('a, button')) {
+          return;
+        }
+        event.preventDefault();
+        const focusTarget =
+          selectifySelect.querySelector('.dual-search-filter') ||
+          selectifySelect;
+        focusTarget.focus();
+      });
+    });
     let maxSelections = selectifySelect.getAttribute('data-max-selections');
     maxSelections =
       maxSelections === 'null' ? null : parseInt(maxSelections, 10);
@@ -192,6 +206,7 @@
     );
     const items = selectifySelect.querySelectorAll(itemSelector);
     let selectedCount = 0;
+    let messageTimer = null;
 
     function showMaxSelectionMessage() {
       if (maxSelectionMessage) {
@@ -199,7 +214,8 @@
         const dismissDelay = constants.MESSAGE_AUTO_DISMISS || 3000;
         maxSelectionMessage.classList.remove('hide');
         maxSelectionMessage.classList.add('show');
-        setTimeout(() => {
+        clearTimeout(messageTimer);
+        messageTimer = setTimeout(() => {
           maxSelectionMessage.classList.remove('show');
           maxSelectionMessage.classList.add('hide');
         }, dismissDelay);
@@ -209,6 +225,44 @@
       const checkboxItems = selectifySelect.querySelectorAll(
         '.selectify-available-one-option input[type="checkbox"]',
       );
+      /**
+       * Disables the unchecked boxes at the limit, and enables them below it.
+       *
+       * A single-value field never disables, so another option can replace
+       * the current one.
+       */
+      const applyLimitState = () => {
+        const checkedCount = [...checkboxItems].filter((i) => i.checked).length;
+        const atLimit = maxSelections > 1 && checkedCount >= maxSelections;
+        checkboxItems.forEach((i) => {
+          const isDisabled = atLimit && !i.checked;
+          const parentOption = i.closest('.selectify-available-one-option');
+          i.disabled = isDisabled;
+          if (isDisabled) {
+            i.setAttribute('aria-disabled', 'true');
+            parentOption?.setAttribute('aria-disabled', 'true');
+            parentOption?.setAttribute(
+              'title',
+              Drupal.t('Maximum selections reached'),
+            );
+          } else {
+            i.removeAttribute('aria-disabled');
+            parentOption?.removeAttribute('aria-disabled');
+            parentOption?.removeAttribute('title');
+          }
+        });
+      };
+      // A disabled checkbox does not react, so its row explains why.
+      once('selectifyCheckboxLimitRow', items).forEach((row) => {
+        row.addEventListener('click', () => {
+          if (row.getAttribute('aria-disabled') === 'true') {
+            showMaxSelectionMessage();
+          }
+        });
+      });
+      // Saved values can already be at the limit, and Clear All lifts it.
+      applyLimitState();
+      nativeSelect.addEventListener('change', applyLimitState);
       once('selectifyCheckboxLimit', checkboxItems).forEach((item) => {
         item.addEventListener('change', function enforceCheckboxLimit() {
           // For maxSelections=1, uncheck all other checkboxes when checking a new one (click-to-switch, like other widgets)
@@ -219,13 +273,14 @@
                 const parent = i.closest('.selectify-available-one-option');
                 if (parent) {
                   parent.classList.remove('s-selected');
+                  parent.setAttribute('aria-selected', 'false');
                 }
               }
             });
           }
 
           const selectedItems = [...checkboxItems].filter((i) => i.checked);
-          let checkedCount = selectedItems.length;
+          const checkedCount = selectedItems.length;
           // Prevent selection if max is reached (except for maxSelections=1 where we replace)
           if (
             this.checked &&
@@ -233,54 +288,11 @@
             maxSelections !== 1
           ) {
             this.checked = false;
-            checkedCount -= 1;
+            showMaxSelectionMessage();
             return;
           }
           const selectedValues = selectedItems.map((i) => i.value);
-          // **Disable unchecked checkboxes only when max selection is reached (and multi-select). For single (maxSelections=1), never disable so user can click another to switch.**
-          let shouldShowMessage = false;
-          checkboxItems.forEach((i) => {
-            if (!i.checked) {
-              const wasEnabled = !i.disabled;
-              const isDisabled =
-                maxSelections > 1 && checkedCount >= maxSelections;
-              i.disabled = isDisabled;
-
-              // Show message when first disabling (transition from enabled to disabled)
-              if (wasEnabled && isDisabled && maxSelections > 1) {
-                shouldShowMessage = true;
-              }
-
-              // Add aria-disabled and title for screen reader context
-              if (isDisabled) {
-                i.setAttribute('aria-disabled', 'true');
-                const parentOption = i.closest(
-                  '.selectify-available-one-option',
-                );
-                if (parentOption) {
-                  parentOption.setAttribute('aria-disabled', 'true');
-                  parentOption.setAttribute(
-                    'title',
-                    Drupal.t('Maximum selections reached'),
-                  );
-                }
-              } else {
-                i.removeAttribute('aria-disabled');
-                const parentOption = i.closest(
-                  '.selectify-available-one-option',
-                );
-                if (parentOption) {
-                  parentOption.removeAttribute('aria-disabled');
-                  parentOption.removeAttribute('title');
-                }
-              }
-            }
-          });
-
-          // Show message when reaching max limit (only for maxSelections > 1)
-          if (shouldShowMessage) {
-            showMaxSelectionMessage();
-          }
+          applyLimitState();
           // Sync hidden select field & update display
           Drupal.selectify.syncHiddenSelect(nativeSelect, selectedValues);
           Drupal.selectify.updateSelectedDisplay(

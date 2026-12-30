@@ -1,0 +1,144 @@
+/**
+ * Selectify sizes and shape for Drupal core's Default Admin theme (11.5+).
+ *
+ * Every size is read from the theme's own tokens (core/themes/default_admin/
+ * css/_variables), so a Selectify field is exactly as tall as the text field
+ * next to it. Colors live in selectify-default-admin-colors.css.
+ */
+
+:root {
+  /* The field height of .form-element in css/components/form--text.css. */
+  --selectify-ui-field-height: calc(var(--input-line-height) + 2 * var(--input-padding-vertical));
+  --selectify-ui-search-height: var(--selectify-ui-field-height);
+  --selectify-ui-font-size: var(--admin-font-size-s);
+  --selectify-ui-single-size: var(--input-font-size);
+  --selectify-ui-value-weight: var(--admin-font-weight-normal);
+  --selectify-ui-row-height: calc(var(--admin-space-xl) + var(--admin-space-2xs));
+  --selectify-ui-row-height-dual: calc(var(--admin-space-xl) + var(--admin-space-2xs));
+  --selectify-ui-row-height-check: calc(var(--admin-space-xl) + var(--admin-space-2xs));
+  --selectify-ui-radius: var(--admin-radius-s);
+  --selectify-ui-gap: var(--admin-space-xs);
+  --selectify-ui-pad-inline: var(--admin-space-xs);
+}
+
+/* Field: a tag is 28px, so this padding keeps one row of tags at field height. */
+body .selectify-select.selectify-select-dropdowns .selectify-selected-display {
+  padding-block: calc((var(--selectify-ui-field-height) - 28px) / 2 - 1px);
+  padding-inline: var(--input-padding-horizontal);
+  border-radius: var(--admin-radius-m);
+  box-shadow: none;
+  font-size: var(--input-font-size);
+  line-height: var(--input-line-height);
+}
+
+body .selectify-select.selectify-select-dropdowns .selectify-selected-options {
+  margin-inline: 0;
+}
+
+/* One line of text needs the full line height, or descenders are cut. */
+body .selectify-select.selectify-select-dropdowns:not([data-multiple="true"]) .selectify-selected-one-option {
+  line-height: var(--input-line-height);
+}
+
+/* Arrow: the plain chevron of the theme's own select, not a circle. */
+body .selectify-select.selectify-select-dropdowns .selectify-dorpdown-arrow svg {
+  display: none;
+}
+
+body .selectify-select.selectify-select-dropdowns .selectify-dorpdown-arrow::before {
+  background: var(--selectify-select-arrow-color, currentColor);
+  transition: transform 160ms ease;
+  content: "";
+  inline-size: 14px;
+  block-size: 9px;
+  mask: url("../../icons/chevron_down.svg") center / contain no-repeat;
+}
+
+body .selectify-select.selectify-select-dropdowns.selectify-opened .selectify-dorpdown-arrow::before {
+  transform: rotate(180deg);
+}
+
+/* Menu: the theme's raised surface shape. */
+body .selectify-select.selectify-select-dropdowns .selectify-available-display,
+body .selectify-select.selectify-select-dropdowns.opens-up .selectify-available-display {
+  border-radius: var(--admin-radius-m);
+  box-shadow: var(--admin-shadow-2);
+}
+
+body .selectify-select.selectify-select-dropdowns.selectify-opened .selectify-selected-display {
+  box-shadow: none;
+}
+
+body .selectify-select .search-input input {
+  border-radius: var(--admin-radius-s);
+}
+
+/* Focus: the theme's ring. */
+body .selectify-select.selectify-select-dropdowns:focus-visible .selectify-selected-display {
+  outline: var(--focus-outline);
+  outline-offset: var(--outline-offset);
+  box-shadow: none;
+}
+
+/* The theme rings every focused element 4px outside its box, which the list
+   clips. Rows draw it inside, and only for keyboard focus. */
+body .selectify-select .selectify-available-one-option:focus,
+body .selectify-select .dual-item:focus {
+  outline: none;
+}
+
+body .selectify-select.selectify-select-dropdowns .selectify-available-one-option:focus-visible,
+body .selectify-select.selectify-select-dual-list .dual-item:focus-visible {
+  outline: 2px solid var(--admin-color-focus);
+  outline-offset: -2px;
+}
+
+/* Dual list. */
+body .selectify-select.selectify-select-dual-list {
+  padding: 0;
+}
+
+body .selectify-select.selectify-select-dual-list .dual-available,
+body .selectify-select.selectify-select-dual-list .dual-selected {
+  border-radius: var(--admin-radius-m);
+}
+
+.field--widget-selectify-dual .wrapper-selectify {
+  inline-size: 100%;
+}
+
+/* Radios and checkboxes: the theme shifts its own controls with a negative
+   margin, an offset and a transform, and clips single checkboxes to a circle,
+   which cuts the Selectify focus ring. */
+.form-type--boolean:has(> input.selectify-checkbox),
+.form-type--boolean:has(> input.selectify-radio) {
+  margin-inline-start: 0;
+}
+
+.form-type--boolean:has(> input.selectify-checkbox) > .form-item__label,
+.form-type--boolean:has(> input.selectify-radio) > .form-item__label {
+  margin-block: 0;
+}
+
+input.selectify-checkbox.form-boolean[type="checkbox"],
+input.selectify-radio.form-boolean[type="radio"] {
+  float: none;
+  transform: none !important;
+  clip-path: none !important;
+  inset-block-start: auto !important;
+}
+
+/* The theme caps the width of a description, so it would fit beside a short
+   label. Without the cap it takes its own row. */
+.form-type--boolean:has(> input.selectify-checkbox) > .form-item__description,
+.form-type--boolean:has(> input.selectify-radio) > .form-item__description {
+  flex-basis: 100%;
+  max-inline-size: 100%;
+}
+
+@media (forced-colors: active) {
+  body .selectify-select.selectify-select-dropdowns .selectify-dorpdown-arrow::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

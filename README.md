@@ -651,6 +651,7 @@ Each widget automatically receives CSS classes for theme-specific styling:
 ### Built-in Theme Support
 
 Integration with popular Drupal themes:
+- **Default Admin** – Drupal core admin theme (11.5 and later), light and dark mode
 - **Claro** – Drupal core admin theme styling
 - **Gin** – Modern admin theme with auto/light/dark mode support
 - **Olivero** – Drupal core frontend theme optimizations

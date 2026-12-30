@@ -319,6 +319,17 @@ class SelectifyHooks implements ContainerInjectionInterface {
     if ($helper->isBaseTheme('claro')) {
       $attachments['#attached']['library'][] = 'selectify/selectify-claro';
     }
+    // Default Admin theme integration (core's admin theme since Drupal 11.5).
+    // It has no base theme, so neither the Gin nor the Claro check matches it,
+    // and a site without the theme never gets here.
+    if ($helper->isBaseTheme('default_admin')) {
+      $attachments['#attached']['library'][] = 'selectify/selectify-default-admin';
+      $adminAccent = $selectifyConfig->get('admin_accent_color') ?: 'neutral';
+      $adminMode = $selectifyConfig->get('admin_accent_color_mode') ?: 'light';
+      if (in_array($adminAccent, ['neutral', 'none'], TRUE) || $adminMode === 'none') {
+        $attachments['#attached']['library'][] = 'selectify/selectify-default-admin-colors';
+      }
+    }
     // Olivero theme integration.
     if ($helper->isBaseTheme('olivero')) {
       $attachments['#attached']['library'][] = 'selectify/selectify-olivero';

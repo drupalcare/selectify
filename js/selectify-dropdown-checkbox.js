@@ -62,6 +62,19 @@
     if (!selectedDisplay || !dropdownMenu || options.length === 0) {
       return;
     }
+    /**
+     * Sets every checkbox and its row from the hidden select.
+     */
+    function syncCheckboxes() {
+      const selectedValues = Drupal.selectify.getSelectedValues(nativeSelect);
+      options.forEach((checkbox) => {
+        checkbox.checked = selectedValues.includes(checkbox.value);
+        setRowState(
+          checkbox.closest('.selectify-available-one-option'),
+          checkbox.checked,
+        );
+      });
+    }
     // Handle dropdown toggle on click.
     selectedDisplay.addEventListener('click', (event) => {
       event.preventDefault();
@@ -71,6 +84,17 @@
       } else {
         Drupal.selectify.adjustDropdownHeight(selectifySelect, dropdownMenu);
         Drupal.selectify.openDropdown(dropdownMenu, selectedDisplay);
+      }
+    });
+    // The checkbox and its label do not fill the row, and the keyboard code
+    // selects by clicking the row. Pass a click on the row to its checkbox.
+    dropdownMenu.addEventListener('click', (event) => {
+      if (!event.target.matches('.selectify-available-one-option')) {
+        return;
+      }
+      const checkbox = event.target.querySelector('input[type="checkbox"]');
+      if (checkbox) {
+        checkbox.click();
       }
     });
     // Handle checkbox selection within the dropdown.
@@ -131,16 +155,13 @@
                   opt.checked = false;
                   opt.disabled = false;
                 });
-                options.forEach((opt) => {
-                  setRowState(
-                    opt.closest('.selectify-available-one-option'),
-                    false,
-                  );
-                });
               },
               focusTarget: () => selectedDisplay,
             },
           );
+          // A single-value filter clears to "- Any -" and skips
+          // onDeselectAll, so read the result back for both cases.
+          syncCheckboxes();
         });
       });
     }
@@ -157,14 +178,7 @@
       selectedDisplay,
       clearAllButton,
     );
-    const selectedValues = Drupal.selectify.getSelectedValues(nativeSelect);
-    options.forEach((checkbox) => {
-      checkbox.checked = selectedValues.includes(checkbox.value);
-      setRowState(
-        checkbox.closest('.selectify-available-one-option'),
-        checkbox.checked,
-      );
-    });
+    syncCheckboxes();
   }
 
   Drupal.behaviors.selectifySelectCheckbox = {

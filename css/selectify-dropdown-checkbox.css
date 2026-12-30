@@ -15,6 +15,12 @@ body .selectify-dropdown-checkbox-widget .selectify-available-one-option.s-selec
   font-weight: 600;
 }
 
+/* A disabled checkbox swallows clicks. Let them reach the row, which shows the
+   limit message. */
+body .selectify-dropdown-checkbox-widget .selectify-available-one-option[aria-disabled="true"] input[type="checkbox"] {
+  pointer-events: none;
+}
+
 /* Disabled options (e.g. max selections reached): not-allowed on whole row */
 body .selectify-dropdown-checkbox-widget .selectify-available-one-option input[type="checkbox"]:disabled,
 body .selectify-dropdown-checkbox-widget .selectify-available-one-option[aria-disabled="true"] {

@@ -435,17 +435,31 @@ body .selectify-select.selectify-select-dropdowns .search-input input {
   margin: 0;
 }
 
-body .selectify-select.selectify-select-dropdowns .search-input .manage-search {
-  inset-block-start: 10px;
-  inset-inline-start: 10px;
+/* Icon and input share one grid cell, so the icon is centered at any height. */
+body .selectify-select.selectify-select-dropdowns .search-input {
+  display: grid;
+  align-items: center;
+}
+
+body .selectify-select.selectify-select-dropdowns .search-input > input,
+body .selectify-select.selectify-select-dropdowns .search-input > .manage-search {
+  grid-area: 1 / 1;
+}
+
+body .selectify-select.selectify-select-dropdowns .search-input > .manage-search {
+  position: relative;
+  z-index: 1;
+  inset: auto;
   inline-size: 20px;
   block-size: 20px;
+  margin-inline-start: 10px;
   opacity: 1;
 }
 
 /* Footer: sticky at the bottom of the sheet on a hairline. */
 body .selectify-select.selectify-select-dropdowns .options-inner .selectify-select-footer {
   inset-block-end: -4px;
+  z-index: 1;
   margin-block-start: 4px;
   padding-block: 6px 2px;
   border-block-start: 1px solid color-mix(in srgb, color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor)) 40%, transparent);

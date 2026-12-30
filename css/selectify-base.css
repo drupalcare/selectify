@@ -409,7 +409,7 @@ body .selectify-select .selectify-clear-all span.icon svg {
   block-size: 16px;
 }
 
-/* No results: centered, muted, with a search_off glyph. */
+/* No results: centered, muted text. */
 body .selectify-select .selectify-no-results {
   display: flex;
   min-block-size: 40px;
@@ -419,16 +419,6 @@ body .selectify-select .selectify-no-results {
   font-style: normal;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-}
-
-body .selectify-select .selectify-no-results::before {
-  background: currentcolor;
-  flex: none;
-  content: "";
-  inline-size: 20px;
-  block-size: 20px;
-  mask: url("../icons/search_off.svg") center / contain no-repeat;
 }
 
 /* Max-selection notice: same radius family as the fields, an info glyph;
@@ -503,7 +493,6 @@ body .skip-to-selected.visually-hidden-focusable:focus {
   }
 
   body .selectify-select .selectify-selected-display::before,
-  body .selectify-select .selectify-no-results::before,
   body .selectify-max-selection-message::before {
     background: CanvasText;
     forced-color-adjust: none;

@@ -10,10 +10,15 @@ selectify-base:
     - core/drupalSettings
     - core/once
 
+# The dependency is required: selectify-base.css resets .selectify-select with
+# "all: unset", so it must load first. Drupal 11.5+ orders libraries only by
+# their declared dependencies.
 selectify-dropdowns:
   css:
     component:
       css/selectify-dropdowns.css: {}
+  dependencies:
+    - selectify/selectify-base
 
 selectify-helper:
   dependencies:
@@ -234,6 +239,22 @@ selectify-claro:
       css/claro/selectify-claro.css: {}
   dependencies:
     - selectify/selectify-base
+
+# Drupal core's Default Admin theme (11.5+). Colors are separate: they load only
+# when the site did not pick its own Selectify accent for admin pages.
+selectify-default-admin:
+  css:
+    theme:
+      css/default-admin/selectify-default-admin.css: {}
+  dependencies:
+    - selectify/selectify-base
+
+selectify-default-admin-colors:
+  css:
+    theme:
+      css/default-admin/selectify-default-admin-colors.css: {}
+  dependencies:
+    - selectify/selectify-default-admin
 
 selectify-olivero:
   css:
