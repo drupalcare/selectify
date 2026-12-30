@@ -2,6 +2,7 @@
 
 namespace Drupal\selectify\Hook;
 
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
@@ -391,6 +392,8 @@ class SelectifyHooks implements ContainerInjectionInterface {
     $form =& $variables['form'];
     /** @var \Drupal\selectify\Service\SelectifyHelper $helper */
     $helper = $this->helper;
+    // A cached page must follow a change of the Selectify settings.
+    $form['#cache']['tags'] = Cache::mergeTags($form['#cache']['tags'] ?? [], ['config:selectify.settings']);
     if ($helper->isPageDisabled()) {
       return;
     }
@@ -412,10 +415,13 @@ class SelectifyHooks implements ContainerInjectionInterface {
     $global_widget = $config['global_widget'];
     $widget_map = $config['widget_map'];
     $clean_form_id = $helper->normalizeFormId($form);
-    // Determine widget to apply.
+    // Determine widget to apply, and how many values each filter accepts.
     $widget_to_apply = NULL;
+    $limits = [];
+    $default_limit = 0;
     if ($apply_site_wide) {
       $widget_to_apply = $global_widget;
+      $default_limit = $config['global_max_selections'];
     }
     else {
       foreach ($widget_map as $widget_data) {
@@ -423,6 +429,7 @@ class SelectifyHooks implements ContainerInjectionInterface {
         $normalized_id = str_replace('_', '-', $stored_id);
         if (!empty($normalized_id) && $normalized_id === $clean_form_id) {
           $widget_to_apply = $widget_data['widget'];
+          $limits = array_column($widget_data['max_selections'] ?? [], 'max', 'identifier');
           break;
         }
       }
@@ -444,9 +451,13 @@ class SelectifyHooks implements ContainerInjectionInterface {
       $helper->applyWidgetToForm($form, $widget_to_apply);
     }
     // Add single/multi class to each select wrapper.
-    foreach ($form as &$element) {
+    foreach ($form as $key => &$element) {
       if (is_array($element) && isset($element['#type']) && $element['#type'] === 'select') {
         $is_multiple = isset($element['#multiple']) && $element['#multiple'] === TRUE;
+        $limit = (int) ($limits[$key] ?? $default_limit);
+        if ($is_multiple && $limit > 1) {
+          $element['#attributes']['data-max-selections'] = (string) $limit;
+        }
         $element['#wrapper_attributes']['class'][] = $is_multiple ? 'selectify-multi' : 'selectify-single';
       }
     }

@@ -181,7 +181,7 @@ function _selectify_preprocess_widget(array &$variables) {
   if ($is_views) {
     $variables['unique_id'] = $raw_attributes['id'] ?? '';
     $variables['is_multiple'] = ($raw_attributes['multiple'] ?? '') === 'multiple';
-    $variables['max_selected'] = $variables['is_multiple'] ? NULL : 1;
+    $variables['max_selected'] = $variables['is_multiple'] ? ($raw_attributes['data-max-selections'] ?? NULL) : 1;
     $variables['field_name'] = $raw_attributes['name'] ?? '';
     $variables['views_attributes'] = [
       'data-drupal-selector' => $raw_attributes['data-drupal-selector'] ?? '',

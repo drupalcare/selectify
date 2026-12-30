@@ -137,6 +137,7 @@ class SelectifyHelper implements SelectifyHelperInterface {
       'widget_map' => $config->get('widget_for_filters') ?? [],
       'apply_site_wide' => $config->get('apply_site_wide'),
       'global_widget' => $config->get('global_selectify_widget'),
+      'global_max_selections' => (int) $config->get('global_max_selections'),
     ];
   }
 

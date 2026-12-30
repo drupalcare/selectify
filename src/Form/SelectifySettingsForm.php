@@ -1039,6 +1039,21 @@ class SelectifySettingsForm extends ConfigFormBase {
       ],
     ];
 
+    $form['views_filters']['global_max_selections'] = [
+      '#type' => 'number',
+      '#title' => $this->t('Maximum choices'),
+      '#description' => $this->t('How many options a visitor can choose in a filter that allows many values. Leave empty for no limit.'),
+      '#default_value' => $config->get('global_max_selections') ?: NULL,
+      '#min' => 2,
+      '#step' => 1,
+      '#states' => [
+        'visible' => [
+          ':input[name="disable_views_widgets"]' => ['checked' => FALSE],
+          ':input[name="apply_site_wide"]' => ['checked' => TRUE],
+        ],
+      ],
+    ];
+
     // Per-view widget configuration.
     $form['views_filters']['per_view_configuration'] = [
       '#type' => 'container',
@@ -1087,6 +1102,7 @@ class SelectifySettingsForm extends ConfigFormBase {
             $this->t('Display ID'),
             $this->t('Exposed Form ID'),
             $this->t('Selectify Widget'),
+            $this->t('Maximum choices'),
           ],
           '#tree' => TRUE,
         ];
@@ -1133,6 +1149,11 @@ class SelectifySettingsForm extends ConfigFormBase {
               ],
               '#wrapper_attributes' => ['class' => ['form-item--table-cell']],
             ],
+            'max_selections' => $this->buildMaxSelectionsCell(
+              $display_data['multiple_filters'] ?? [],
+              $stored_filters[$unique_key]['max_selections'] ?? [],
+              ['selectify_widgets', $view_machine_name, 'filters_table', $unique_key, 'max_selections'],
+            ),
           ];
         }
       }
@@ -1145,6 +1166,39 @@ class SelectifySettingsForm extends ConfigFormBase {
     }
 
     return parent::buildForm($form, $form_state);
+  }
+
+  /**
+   * Builds one number field for each filter that allows many values.
+   *
+   * @param array $filters
+   *   The filter labels, keyed by filter identifier.
+   * @param array $stored
+   *   The saved limits, each with an 'identifier' and a 'max'.
+   * @param array $parents
+   *   The form value parents of the cell.
+   *
+   * @return array
+   *   The table cell.
+   */
+  protected function buildMaxSelectionsCell(array $filters, array $stored, array $parents): array {
+    if (!$filters) {
+      return ['#markup' => $this->t('One value only')];
+    }
+    $limits = array_column($stored, 'max', 'identifier');
+    $cell = [];
+    foreach ($filters as $identifier => $label) {
+      $cell[$identifier] = [
+        '#type' => 'number',
+        '#title' => $label,
+        '#default_value' => $limits[$identifier] ?? NULL,
+        '#min' => 2,
+        '#step' => 1,
+        '#placeholder' => $this->t('No limit'),
+        '#parents' => [...$parents, $identifier],
+      ];
+    }
+    return $cell;
   }
 
   /**
@@ -1443,6 +1497,7 @@ class SelectifySettingsForm extends ConfigFormBase {
       $config->set('disable_views_widgets', TRUE)
         ->clear('apply_site_wide')
         ->clear('global_selectify_widget')
+        ->set('global_max_selections', 0)
         ->clear('widget_for_filters');
 
       $this->messenger->addMessage($this->t('Selectify has been disabled for all Views filters. All related settings have been cleared.'), 'warning');
@@ -1452,6 +1507,7 @@ class SelectifySettingsForm extends ConfigFormBase {
       $config->set('apply_site_wide', TRUE)
         ->set('disable_views_widgets', FALSE)
         ->set('global_selectify_widget', $global_widget)
+        ->set('global_max_selections', (int) $form_state->getValue('global_max_selections', 0))
         ->clear('widget_for_filters');
 
       $this->messenger->addMessage($this->t('Global Selectify widget applied site-wide to all Views exposed filters.'), 'status');
@@ -1462,6 +1518,7 @@ class SelectifySettingsForm extends ConfigFormBase {
 
       $config->set('apply_site_wide', FALSE)
         ->set('disable_views_widgets', FALSE)
+        ->set('global_max_selections', 0)
         ->set('widget_for_filters', $stored_widgets)
         ->clear('global_selectify_widget');
 
@@ -1572,7 +1629,12 @@ class SelectifySettingsForm extends ConfigFormBase {
         }
 
         foreach ($view_content['filters_table'] as $unique_key => $values) {
-          if (!is_array($values) || empty($values['widget']) || $values['widget'] === 'none') {
+          if (!is_array($values)) {
+            continue;
+          }
+          if (empty($values['widget']) || $values['widget'] === 'none') {
+            // "None" removes a widget that was saved before.
+            unset($stored_widgets[$unique_key]);
             continue;
           }
           $exposed_form_id = $values['exposed_form_id'] ?? '';
@@ -1590,6 +1652,17 @@ class SelectifySettingsForm extends ConfigFormBase {
             'widget' => $values['widget'],
             'exposed_form_id' => $exposed_form_id,
           ];
+          // Identifiers can hold a dot, which is not allowed in a config key,
+          // so each limit is a list item.
+          $limits = [];
+          foreach ((array) ($values['max_selections'] ?? []) as $identifier => $max) {
+            if ((int) $max > 1) {
+              $limits[] = ['identifier' => (string) $identifier, 'max' => (int) $max];
+            }
+          }
+          if ($limits) {
+            $stored_widgets[$unique_key]['max_selections'] = $limits;
+          }
         }
       }
     }
@@ -1639,6 +1712,7 @@ class SelectifySettingsForm extends ConfigFormBase {
         $display_type = $display['display_plugin'] ?? 'unknown';
         $exposed_form_id = "views-exposed-form-{$view_machine_name}-{$display_id}";
         $has_select_filter = FALSE;
+        $multiple_filters = [];
 
         // Get display title.
         $display_title = $display['display_title'] ?? $this->t('Untitled Display');
@@ -1664,7 +1738,11 @@ class SelectifySettingsForm extends ConfigFormBase {
               // Include filters that use select-based widgets.
               if (in_array($widget, ['select', 'radios'], TRUE)) {
                 $has_select_filter = TRUE;
-                break;
+                // A grouped filter has its own identifier and setting.
+                $expose = !empty($filter['is_grouped']) ? ($filter['group_info'] ?? []) : $filter['expose'];
+                if (!empty($expose['multiple']) && !empty($expose['identifier'])) {
+                  $multiple_filters[$expose['identifier']] = ($expose['label'] ?? '') ?: $expose['identifier'];
+                }
               }
             }
           }
@@ -1682,6 +1760,7 @@ class SelectifySettingsForm extends ConfigFormBase {
             'display_title' => $display_title,
             'display_type' => $display_type,
             'exposed_form_id' => $exposed_form_id,
+            'multiple_filters' => $multiple_filters,
           ];
         }
       }

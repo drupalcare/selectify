@@ -13,6 +13,7 @@ admin_accent_color: neutral
 admin_accent_color_mode: light
 apply_site_wide: true
 global_selectify_widget: selectify_dropdown
+global_max_selections: 0
 disable_views_widgets: false
 disabled_pages: admin/appearance/settings/gin
 enable_form_api_selects: false

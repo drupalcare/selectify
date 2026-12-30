@@ -127,6 +127,12 @@ selectify.settings:
             - selectify_searchable
             - selectify_checkbox
             - selectify_dual
+    global_max_selections:
+      type: integer
+      label: 'Maximum choices for Views filters that allow many values (0 for no limit)'
+      constraints:
+        Range:
+          min: 0
     enable_form_api_selects:
       type: boolean
       label: 'Enable Selectify for Form API select elements'
@@ -188,3 +194,19 @@ selectify.settings:
           exposed_form_id:
             type: string
             label: 'Exposed Form ID'
+          max_selections:
+            type: sequence
+            label: 'Maximum choices per filter'
+            sequence:
+              type: mapping
+              label: 'Filter limit'
+              mapping:
+                identifier:
+                  type: string
+                  label: 'Filter identifier'
+                max:
+                  type: integer
+                  label: 'Maximum choices'
+                  constraints:
+                    Range:
+                      min: 2

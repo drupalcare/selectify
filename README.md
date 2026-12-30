@@ -194,6 +194,7 @@ all widgets:
 
 **Limit Enforcement:**
 - Automatically reads `max_selected` from field configuration
+- Views exposed filters – Set under Views Select Filters, as "Maximum choices"
 - Single-Select Behavior (max=1) – Special handling that replaces selection
   instead of preventing it
 - Multi-Select Limits (max>1) – Prevents over-selection with clear user
@@ -297,6 +298,8 @@ Three configuration modes:
   - Table listing all displays with exposed filters
   - Columns: Display Title, Display Type, Display ID, Exposed Form ID
   - Individual widget selection per display
+  - Maximum choices for each filter that allows many values (empty for no
+    limit); site-wide mode has one number for all of them
   - Clear visibility of current assignments
   - Preserves settings between form submissions
 

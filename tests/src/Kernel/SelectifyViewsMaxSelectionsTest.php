@@ -1,0 +1,182 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\Tests\selectify\Kernel;
+
+use Drupal\Core\Form\FormState;
+use Drupal\KernelTests\KernelTestBase;
+use Drupal\selectify\Form\SelectifySettingsForm;
+use Drupal\selectify\Hook\SelectifyHooks;
+use Drupal\views\Entity\View;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+
+/**
+ * Tests the maximum number of choices in Views exposed filters.
+ *
+ * @group selectify
+ */
+#[Group('selectify')]
+#[RunTestsInSeparateProcesses]
+class SelectifyViewsMaxSelectionsTest extends KernelTestBase {
+
+  /**
+   * {@inheritdoc}
+   */
+  protected static $modules = [
+    'system',
+    'user',
+    'field',
+    'views',
+    'path_alias',
+    'selectify',
+  ];
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUp(): void {
+    parent::setUp();
+    $this->installEntitySchema('path_alias');
+    $this->installConfig(['system', 'selectify']);
+    $this->config('selectify.settings')->set('disabled_pages', '')->save();
+    $this->container->get('theme_installer')->install(['stark']);
+    $this->config('system.theme')->set('default', 'stark')->save();
+  }
+
+  /**
+   * A per-filter limit reaches that filter only.
+   */
+  public function testPerFilterLimit(): void {
+    $this->config('selectify.settings')
+      ->set('apply_site_wide', FALSE)
+      ->set('widget_for_filters', [
+        'people:page_1' => [
+          'widget' => 'selectify_tags',
+          'exposed_form_id' => 'views-exposed-form-people-page_1',
+          'max_selections' => [['identifier' => 'roles', 'max' => 3]],
+        ],
+      ])
+      ->save();
+
+    $form = $this->preprocess();
+    $this->assertSame('3', $form['roles']['#attributes']['data-max-selections']);
+    $this->assertArrayNotHasKey('data-max-selections', $form['other']['#attributes']);
+    $this->assertArrayNotHasKey('data-max-selections', $form['single']['#attributes']);
+
+    // The limit and its message reach the page.
+    $html = (string) $this->container->get('renderer')->renderInIsolation($form['roles']);
+    $this->assertStringContainsString('data-max-selections="3"', $html);
+    $this->assertStringContainsString('You can only select up to 3 options.', $html);
+    $html = (string) $this->container->get('renderer')->renderInIsolation($form['other']);
+    $this->assertStringNotContainsString('You can only select up to', $html);
+  }
+
+  /**
+   * The site-wide limit reaches every filter that allows many values.
+   */
+  public function testSiteWideLimit(): void {
+    $form = $this->preprocess();
+    $this->assertArrayNotHasKey('data-max-selections', $form['roles']['#attributes']);
+
+    $this->config('selectify.settings')->set('global_max_selections', 4)->save();
+    $form = $this->preprocess();
+    $this->assertSame('4', $form['roles']['#attributes']['data-max-selections']);
+    $this->assertSame('4', $form['other']['#attributes']['data-max-selections']);
+    $this->assertArrayNotHasKey('data-max-selections', $form['single']['#attributes']);
+  }
+
+  /**
+   * The settings form saves a limit, and "None" removes the widget again.
+   */
+  public function testSettingsForm(): void {
+    // A checkbox left out of a programmed submit keeps its saved value.
+    $this->config('selectify.settings')->set('apply_site_wide', FALSE)->save();
+    View::create([
+      'id' => 'people',
+      'label' => 'People',
+      'base_table' => 'users_field_data',
+      'display' => [
+        'default' => [
+          'id' => 'default',
+          'display_title' => 'Default',
+          'display_plugin' => 'default',
+          'position' => 0,
+          'display_options' => [
+            'filters' => [
+              'roles_target_id' => [
+                'id' => 'roles_target_id',
+                'table' => 'user__roles',
+                'field' => 'roles_target_id',
+                'plugin_id' => 'user_roles',
+                'exposed' => TRUE,
+                'expose' => [
+                  'identifier' => 'roles.any',
+                  'label' => 'Roles',
+                  'multiple' => TRUE,
+                ],
+              ],
+            ],
+          ],
+        ],
+      ],
+    ])->save();
+
+    $this->submit(['widget' => 'selectify_tags', 'max_selections' => ['roles.any' => '3']]);
+    $this->assertSame(
+      [['identifier' => 'roles.any', 'max' => 3]],
+      $this->config('selectify.settings')->get('widget_for_filters')['people:default']['max_selections'],
+    );
+
+    // An empty number means no limit.
+    $this->submit(['widget' => 'selectify_tags', 'max_selections' => ['roles.any' => '']]);
+    $this->assertArrayNotHasKey('max_selections', $this->config('selectify.settings')->get('widget_for_filters')['people:default']);
+
+    $this->submit(['widget' => 'none', 'max_selections' => ['roles.any' => '3']]);
+    $this->assertSame([], $this->config('selectify.settings')->get('widget_for_filters'));
+  }
+
+  /**
+   * Submits the settings form in per-view mode.
+   *
+   * @param array $row
+   *   The submitted values of the "people" default display.
+   */
+  protected function submit(array $row): void {
+    $form_state = new FormState();
+    $form_state->setValues([
+      'selectify_widgets' => ['people' => ['filters_table' => ['people:default' => $row]]],
+    ]);
+    $this->container->get('form_builder')->submitForm(SelectifySettingsForm::class, $form_state);
+    $this->assertSame([], $form_state->getErrors());
+  }
+
+  /**
+   * Runs the exposed form preprocess on a form with three filters.
+   *
+   * @return array
+   *   The form after the preprocess.
+   */
+  protected function preprocess(): array {
+    // The helper keeps its configuration for the request, so start clean.
+    $this->container->get('kernel')->rebuildContainer();
+    $this->container = $this->container->get('kernel')->getContainer();
+    $select = ['#type' => 'select', '#options' => ['a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D', 'e' => 'E']];
+    // The form builder adds the attribute on a real form.
+    $many = ['#multiple' => TRUE, '#attributes' => ['multiple' => 'multiple']];
+    $variables = [
+      'form' => [
+        '#id' => 'views-exposed-form-people-page-1',
+        'roles' => $select + $many + ['#id' => 'edit-roles', '#name' => 'roles[]'],
+        'other' => $select + $many + ['#id' => 'edit-other', '#name' => 'other[]'],
+        'single' => $select + ['#id' => 'edit-single', '#name' => 'single'],
+      ],
+    ];
+    $this->container->get('class_resolver')
+      ->getInstanceFromDefinition(SelectifyHooks::class)
+      ->preprocessViewsExposedForm($variables);
+    return $variables['form'];
+  }
+
+}

@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Support for Default Admin, the administration theme added to Drupal core in 11.5. Selectify fields take the height, corners, chevron and focus ring of the theme's own fields. With the Neutral accent they also use the theme's colors, including its dark mode. Another Selectify accent, if one is chosen, stays.
+- Views exposed filters: a "Maximum choices" setting for filters that allow many values, per filter or one number site-wide. Visitors see the same "You can only select up to" message as on content forms. Empty means no limit, so existing sites do not change.
 
 ### Fixed
 
@@ -18,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Dropdown with checkbox: a click anywhere in an option's row, and Enter or Space on it, now ticks the option. Only the text and the checkbox responded before.
 - Dropdown with checkbox: the toggles no longer show through the Clear All bar while the list scrolls.
 - Dropdown with checkbox, limited number of values: the "You can only select up to" message shows when someone tries to pick one more, as in the other widgets. It showed on the last allowed choice, and then not at all. The limit also applies as soon as a saved form opens, and Clear All lifts it fully.
+- Settings: setting a view display back to "None" is saved. The old widget stayed before.
 - The search icon is centered in the search field at every field height.
 - When a search finds nothing, the message is text only. The second, crossed search icon is gone.
 - Views exposed filters: the dropdown, tags, checkbox and searchable widgets no longer print `class` and `data-drupal-selector` twice on the widget, which is invalid HTML. Browsers already used only the first copy, so nothing changes on the page.
