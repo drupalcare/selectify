@@ -47,6 +47,19 @@
     });
   };
   Drupal.selectify.removeStyles = removeStyles;
+  const timers = new WeakMap();
+  /**
+   * Stops a slide that is still running, so its end cannot undo the next one.
+   *
+   * @param {HTMLElement} target - The dropdown element.
+   */
+  const stopSlide = (target) => {
+    if (timers.has(target)) {
+      clearTimeout(timers.get(target));
+      timers.delete(target);
+      removeStyles(target);
+    }
+  };
   /**
    * Slides up (closes) a dropdown element with animation.
    *
@@ -56,6 +69,7 @@
   const slideUp = (target, duration) => {
     const constants = Drupal.selectify?.constants || {};
     const animDuration = duration || constants.ANIMATION_DURATION || 300;
+    stopSlide(target);
     target.style.transitionProperty = 'height, margin, padding';
     target.style.transitionDuration = `${animDuration}ms`;
     target.style.transitionTimingFunction = 'ease-in-out';
@@ -71,10 +85,14 @@
     Object.keys(cssStyles).forEach((style) => {
       target.style[style] = cssStyles[style];
     });
-    setTimeout(() => {
-      target.style.display = 'none';
-      removeStyles(target);
-    }, animDuration);
+    timers.set(
+      target,
+      setTimeout(() => {
+        timers.delete(target);
+        target.style.display = 'none';
+        removeStyles(target);
+      }, animDuration),
+    );
   };
   Drupal.selectify.slideUp = slideUp;
   /**
@@ -87,6 +105,7 @@
   const slideDown = (target, menuDisplay, duration) => {
     const constants = Drupal.selectify?.constants || {};
     const animDuration = duration || constants.ANIMATION_DURATION || 300;
+    stopSlide(target);
     target.style.removeProperty('display');
     const currentDisplay = window.getComputedStyle(target).display;
     if (currentDisplay === 'none') {
@@ -114,18 +133,22 @@
         target.style[property] = '';
       },
     );
-    setTimeout(() => {
-      [
-        'height',
-        'overflow',
-        'transitionDuration',
-        'transitionProperty',
-        'transitionTimingFunction',
-        'boxSizing',
-      ].forEach((property) => {
-        target.style[property] = '';
-      });
-    }, animDuration);
+    timers.set(
+      target,
+      setTimeout(() => {
+        timers.delete(target);
+        [
+          'height',
+          'overflow',
+          'transitionDuration',
+          'transitionProperty',
+          'transitionTimingFunction',
+          'boxSizing',
+        ].forEach((property) => {
+          target.style[property] = '';
+        });
+      }, animDuration),
+    );
   };
   Drupal.selectify.slideDown = slideDown;
 })(Drupal, drupalSettings, once);

@@ -113,7 +113,6 @@
                   .forEach((opt) =>
                     opt.classList.remove('s-selected', 's-hidden'),
                   );
-                Drupal.selectify.resetSearchFilter(menu, searchInput);
               },
               focusTarget: () => selectifySelect,
             },

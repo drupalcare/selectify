@@ -201,6 +201,13 @@
           cycleFocus(event.shiftKey);
         }
       });
+      // A browser that ticks a checkbox when Space is released would undo the
+      // choice that the key press made.
+      selectifySelect.addEventListener('keyup', (event) => {
+        if (event.key === ' ' && event.target.closest(optionSelector)) {
+          event.preventDefault();
+        }
+      });
     });
   };
 

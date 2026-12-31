@@ -6,10 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.1.2] — 2026-12-31
+
 ### Added
 
 - Support for Default Admin, the administration theme added to Drupal core in 11.5. Selectify fields take the height, corners, chevron and focus ring of the theme's own fields. With the Neutral accent they also use the theme's colors, including its dark mode. Another Selectify accent, if one is chosen, stays.
-- Views exposed filters: a "Maximum choices" setting for filters that allow many values, per filter or one number site-wide. Visitors see the same "You can only select up to" message as on content forms. Empty means no limit, so existing sites do not change.
+- Views exposed filters: a "Maximum choices" setting for filters that allow many values, per filter or one number site-wide. Visitors see the same "You can only select up to" message as on content forms. Empty means no limit, so existing sites do not change. The limit works in the browser; it does not check values typed into the page address.
 
 ### Fixed
 
@@ -22,6 +24,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Dropdown with checkbox: the toggles no longer show through the Clear All bar while the list scrolls.
 - Dropdown with checkbox, limited number of values: the "You can only select up to" message shows when someone tries to pick one more, as in the other widgets. It showed on the last allowed choice, and then not at all. The limit also applies as soon as a saved form opens, and Clear All lifts it fully.
 - The widget templates no longer use the Twig `spaceless` filter, which is deprecated since Twig 3.12. The HTML does not change.
+- Dropdown with search and Dual list, one value, in a Views filter: Clear All also clears the search text, so every option shows again.
+- A list opened again right after it closed no longer disappears.
+- Pages with a Views exposed form follow a change of the Selectify settings without a manual cache clear.
 - Settings: setting a view display back to "None" is saved. The old widget stayed before.
 - Keyboard: the search fields accept a space, so "New York" can be found.
 - Keyboard: the arrow keys move through the options that a search leaves in the list. They stopped at hidden options before.

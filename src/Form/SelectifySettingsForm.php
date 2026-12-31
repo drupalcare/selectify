@@ -1053,7 +1053,7 @@ class SelectifySettingsForm extends ConfigFormBase {
     $form['views_filters']['global_max_selections'] = [
       '#type' => 'number',
       '#title' => $this->t('Maximum choices'),
-      '#description' => $this->t('How many options a visitor can choose in a filter that allows many values. Leave empty for no limit.'),
+      '#description' => $this->t('How many options a visitor can choose in a filter that allows many values. Leave empty for no limit. The limit works in the browser; it does not check values typed into the page address.'),
       '#default_value' => $config->get('global_max_selections') ?: NULL,
       '#min' => 2,
       '#step' => 1,
@@ -1199,10 +1199,13 @@ class SelectifySettingsForm extends ConfigFormBase {
    */
   protected function buildMaxSelectionsCell(array $filters, array $stored, array $parents): array {
     if (!$filters) {
-      return ['#markup' => $this->t('One value only')];
+      return ['#markup' => $this->t('No filter to limit')];
     }
     $limits = array_column($stored, 'max', 'identifier');
     $cell = [];
+    // The limit belongs to the widget, so it needs one.
+    $row = array_slice($parents, 0, -1);
+    $widget = array_shift($row) . '[' . implode('][', $row) . '][widget]';
     foreach ($filters as $identifier => $label) {
       $cell[$identifier] = [
         '#type' => 'number',
@@ -1212,6 +1215,11 @@ class SelectifySettingsForm extends ConfigFormBase {
         '#step' => 1,
         '#placeholder' => $this->t('No limit'),
         '#parents' => [...$parents, $identifier],
+        '#states' => [
+          'invisible' => [
+            ':input[name="' . $widget . '"]' => ['value' => 'none'],
+          ],
+        ],
       ];
     }
     return $cell;
@@ -1765,7 +1773,13 @@ class SelectifySettingsForm extends ConfigFormBase {
                 $has_select_filter = TRUE;
                 // A grouped filter has its own identifier and setting.
                 $expose = !empty($filter['is_grouped']) ? ($filter['group_info'] ?? []) : $filter['expose'];
-                if (!empty($expose['multiple']) && !empty($expose['identifier'])) {
+                // Core prints a short grouped filter as checkboxes, and puts a
+                // filter that also exposes its operator in a wrapper. Neither
+                // gets a Selectify widget, so a limit would do nothing there.
+                $has_widget = !empty($filter['is_grouped'])
+                  ? count(array_filter(array_column($expose['group_items'] ?? [], 'title'))) >= 5
+                  : empty($expose['use_operator']) || empty($expose['operator_id']);
+                if ($has_widget && !empty($expose['multiple']) && !empty($expose['identifier'])) {
                   $multiple_filters[$expose['identifier']] = ($expose['label'] ?? '') ?: $expose['identifier'];
                 }
               }

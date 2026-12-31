@@ -226,7 +226,6 @@
                 menu
                   .querySelectorAll('.selectify-available-one-option.s-hidden')
                   .forEach((opt) => opt.classList.remove('s-hidden'));
-                Drupal.selectify.resetSearchFilter(menu, searchInput);
               },
               focusTarget: () => selectifySelect,
             },

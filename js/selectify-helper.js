@@ -160,6 +160,10 @@
       }
       Drupal.selectify.syncHiddenSelect(nativeSelect, []);
     }
+    const searchInput = selectifySelect.querySelector('.search-input input');
+    if (dropdownMenu && searchInput) {
+      Drupal.selectify.resetSearchFilter(dropdownMenu, searchInput);
+    }
     Drupal.selectify.updateSelectedDisplay(
       type,
       nativeSelect,
@@ -418,6 +422,13 @@
   Drupal.selectify.closeDropdown = (dropdown) => {
     if (!dropdown) return;
 
+    // Move focus out before the list is hidden, or it drops to the page body.
+    // Leave it alone when the visitor has already moved on to something else.
+    const parentSelect = dropdown.closest('.selectify-select');
+    if (parentSelect && dropdown.contains(document.activeElement)) {
+      parentSelect.focus({ preventScroll: true });
+    }
+
     if (typeof Drupal.selectify.slideUp === 'function') {
       Drupal.selectify.slideUp(dropdown);
     }
@@ -426,13 +437,7 @@
     if (combobox) {
       combobox.setAttribute('aria-expanded', 'false');
     }
-    const parentSelect = dropdown.closest('.selectify-select');
     if (parentSelect) {
-      // Hiding the list would drop focus to the page body. Leave focus alone
-      // when the visitor has already moved on to something else.
-      if (dropdown.contains(document.activeElement)) {
-        parentSelect.focus({ preventScroll: true });
-      }
       parentSelect.classList.remove('selectify-opened');
       // Remove direction classes from parent only
       parentSelect.classList.remove('opens-up', 'opens-down');

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\selectify\Kernel;
 
 use Drupal\Core\Form\FormState;
+use Drupal\Core\Render\Element;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\selectify\Form\SelectifySettingsForm;
 use Drupal\selectify\Hook\SelectifyHooks;
@@ -152,6 +153,80 @@ class SelectifyViewsMaxSelectionsTest extends KernelTestBase {
 
     $this->submit(['widget' => 'none', 'max_selections' => ['roles.any' => '3']]);
     $this->assertSame([], $this->config('selectify.settings')->get('widget_for_filters'));
+  }
+
+  /**
+   * A limit is offered only for filters that get a Selectify widget.
+   */
+  public function testLimitNeedsWidget(): void {
+    $this->config('selectify.settings')->set('apply_site_wide', FALSE)->save();
+    $filter = [
+      'id' => 'roles_target_id',
+      'table' => 'user__roles',
+      'field' => 'roles_target_id',
+      'plugin_id' => 'user_roles',
+      'exposed' => TRUE,
+    ];
+    $expose = ['identifier' => 'plain', 'label' => 'Plain', 'multiple' => TRUE];
+    $items = array_fill(1, 4, ['title' => 'Group', 'operator' => 'or', 'value' => []]);
+    $group = [
+      'identifier' => 'short',
+      'label' => 'Short',
+      'multiple' => TRUE,
+      'widget' => 'select',
+      'default_group_multiple' => [],
+    ];
+    View::create([
+      'id' => 'people',
+      'label' => 'People',
+      'base_table' => 'users_field_data',
+      'display' => [
+        'default' => [
+          'id' => 'default',
+          'display_title' => 'Default',
+          'display_plugin' => 'default',
+          'position' => 0,
+          'display_options' => [
+            'filters' => [
+              'plain' => ['id' => 'plain', 'expose' => $expose] + $filter,
+              'operator' => [
+                'id' => 'operator',
+                'expose' => ['identifier' => 'operator', 'use_operator' => TRUE, 'operator_id' => 'op'] + $expose,
+              ] + $filter,
+              'short' => [
+                'id' => 'short',
+                'is_grouped' => TRUE,
+                'expose' => ['identifier' => 'short_expose'] + $expose,
+                'group_info' => $group + ['group_items' => $items],
+              ] + $filter,
+              'long' => [
+                'id' => 'long',
+                'is_grouped' => TRUE,
+                'expose' => ['identifier' => 'long_expose'] + $expose,
+                'group_info' => ['identifier' => 'long', 'group_items' => $items + [5 => $items[1]]] + $group,
+              ] + $filter,
+            ],
+          ],
+        ],
+      ],
+    ])->save();
+
+    $form = $this->container->get('form_builder')->getForm(SelectifySettingsForm::class);
+    $offered = [];
+    $collect = static function (array $elements) use (&$collect, &$offered): void {
+      foreach (Element::children($elements) as $key) {
+        $name = $elements[$key]['#name'] ?? '';
+        if (is_string($name) && str_contains($name, '[max_selections][')) {
+          $offered[] = $name;
+        }
+        $collect($elements[$key]);
+      }
+    };
+    $collect($form);
+    $this->assertSame([
+      'selectify_widgets[people][filters_table][people:default][max_selections][plain]',
+      'selectify_widgets[people][filters_table][people:default][max_selections][long]',
+    ], $offered);
   }
 
   /**

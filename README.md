@@ -194,7 +194,10 @@ all widgets:
 
 **Limit Enforcement:**
 - Automatically reads `max_selected` from field configuration
-- Views exposed filters – Set under Views Select Filters, as "Maximum choices"
+- Views exposed filters – Set under Views Select Filters, as "Maximum choices".
+  The limit works in the browser; it does not check values typed into the page
+  address. Filters that also expose their operator, and grouped filters with
+  fewer than five groups, have no Selectify widget and no limit
 - Single-Select Behavior (max=1) – Special handling that replaces selection
   instead of preventing it
 - Multi-Select Limits (max>1) – Prevents over-selection with clear user
