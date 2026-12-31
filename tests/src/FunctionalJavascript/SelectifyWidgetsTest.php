@@ -210,6 +210,11 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
       $this->assertChosen($field, ['mango']);
       // The chosen option leaves the list, and focus moves to the next one.
       $this->assertFocus($field, 'orange');
+      // An open list covers the next field.
+      if ($field === 'field_search') {
+        $this->press(Key::ESCAPE);
+        $this->waitUntilClosed($field);
+      }
     }
   }
 
@@ -313,7 +318,11 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
     $selector = ".selectify-available-one-option[data-value='$value']";
     // WebDriver does not see that a bar can cover a row, so scroll as a
     // visitor would.
-    $this->getSession()->executeScript("document.querySelector(\".selectify-select[data-field-name='$id'] $selector\").scrollIntoView({ block: 'nearest' });");
+    $widget = "document.querySelector(\".selectify-select[data-field-name='$id']\")";
+    $this->getSession()->executeScript("$widget.querySelector(\"$selector\").scrollIntoView({ block: 'nearest' });");
+    // The rows of the dual list slide to their new place. A click before they
+    // stop lands on another row.
+    $this->assertJsCondition("$widget.getAnimations({ subtree: true }).every((animation) => animation.playState !== 'running')", 10000, "The options of $field stop moving.");
     return $this->assertSession()->elementExists('css', $selector, $this->widget($field));
   }
 
@@ -411,9 +420,10 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
   protected function press(string $keys): void {
     /** @var \Behat\Mink\Driver\Selenium2Driver $driver */
     $driver = $this->getSession()->getDriver();
+    // Drupal 10 is tested with the older protocol, which takes a list.
     $driver->getWebDriverSession()
       ->execute(['script' => 'return document.activeElement;', 'args' => []])
-      ->postValue(['text' => $keys]);
+      ->postValue($driver->isW3C() ? ['text' => $keys] : ['value' => [$keys]]);
   }
 
   /**
