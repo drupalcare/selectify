@@ -74,20 +74,6 @@
     if (options.initFn) {
       options.initFn(selectifySelect, nativeSelect);
     }
-    // The label belongs to the hidden select. Left alone, a click on it goes
-    // there and the browser can open its own list next to the widget.
-    Array.from(nativeSelect.labels || []).forEach((label) => {
-      label.addEventListener('click', (event) => {
-        if (event.target.closest('a, button')) {
-          return;
-        }
-        event.preventDefault();
-        const focusTarget =
-          selectifySelect.querySelector('.dual-search-filter') ||
-          selectifySelect;
-        focusTarget.focus();
-      });
-    });
     let maxSelections = selectifySelect.getAttribute('data-max-selections');
     maxSelections =
       maxSelections === 'null' ? null : parseInt(maxSelections, 10);
@@ -110,6 +96,28 @@
       }
     }
     Drupal.selectify.injectAriaLabelledBy();
+    // The label belongs to the hidden select, or on content forms to nothing
+    // at all. Left alone, a click on it does nothing, or the browser can open
+    // its own list next to the widget.
+    const nameElement = document.getElementById(
+      selectifySelect.getAttribute('aria-labelledby'),
+    );
+    const labels = new Set(nativeSelect.labels);
+    if (nameElement?.tagName === 'LABEL') {
+      labels.add(nameElement);
+    }
+    labels.forEach((label) => {
+      label.addEventListener('click', (event) => {
+        if (event.target.closest('a, button')) {
+          return;
+        }
+        event.preventDefault();
+        const focusTarget =
+          selectifySelect.querySelector('.dual-search-filter') ||
+          selectifySelect;
+        focusTarget.focus();
+      });
+    });
   };
   /**
    * Shared "Clear All" handler: clear to "All" or deselect all, update UI, dispatch events, focus.

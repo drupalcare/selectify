@@ -516,7 +516,7 @@ class SelectifyHelper implements SelectifyHelperInterface {
 
     // Check hardcoded internal blocklist first.
     foreach ($this->getInternalBlockedFormPatterns() as $pattern) {
-      // phpcs:ignore Drupal.Functions.DiscouragedFunctions.Discouraged -- @phpstan-ignore discouragedFunctions.discouragedFunctionCalled
+      // phpcs:ignore Drupal.Functions.DiscouragedFunctions.Discouraged -- @phpstan-ignore-next-line
       if (fnmatch($pattern, $form_id)) {
         return TRUE;
       }
@@ -524,7 +524,7 @@ class SelectifyHelper implements SelectifyHelperInterface {
 
     // Check user-defined exclusions.
     foreach ($user_excluded as $pattern) {
-      // phpcs:ignore Drupal.Functions.DiscouragedFunctions.Discouraged -- @phpstan-ignore discouragedFunctions.discouragedFunctionCalled
+      // phpcs:ignore Drupal.Functions.DiscouragedFunctions.Discouraged -- @phpstan-ignore-next-line
       if (fnmatch($pattern, $form_id)) {
         return TRUE;
       }

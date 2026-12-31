@@ -159,6 +159,8 @@ class SelectifyViewsMaxSelectionsTest extends KernelTestBase {
    *
    * @param array $row
    *   The submitted values of the "people" default display.
+   *
+   * @phpstan-param array<mixed> $row
    */
   protected function submit(array $row): void {
     $form_state = new FormState();
@@ -174,6 +176,8 @@ class SelectifyViewsMaxSelectionsTest extends KernelTestBase {
    *
    * @return array
    *   The form after the preprocess.
+   *
+   * @phpstan-return array<mixed>
    */
   protected function preprocess(): array {
     // The helper keeps its configuration for the request, so start clean.

@@ -141,6 +141,15 @@
   position: relative;
 }
 
+/* Keep the focused option clear of the sticky search field and Clear All. */
+.selectify-select-dropdowns .selectify-available-display {
+  scroll-padding-block-end: 56px;
+}
+
+.selectify-dropdown-searchable-widget .selectify-available-display {
+  scroll-padding-block-start: 64px;
+}
+
 .selectify-select-dropdowns .options-inner .selectify-select-footer {
   position: sticky;
   inset-block-end: 0;

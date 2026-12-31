@@ -104,6 +104,8 @@
       const index = getVisibleOptions(list).indexOf(option);
       option.click();
       if (option.offsetWidth > 0) {
+        // The first choice adds the Clear All bar, which can cover this row.
+        option.scrollIntoView({ block: 'nearest' });
         return;
       }
       const remaining = getVisibleOptions(list);
@@ -278,7 +280,9 @@
         label.setAttribute('id', labelId);
       }
 
-      if (!widget.hasAttribute('aria-labelledby')) {
+      // The dual list template can name an id that the form did not print.
+      const currentId = widget.getAttribute('aria-labelledby');
+      if (!currentId || !document.getElementById(currentId)) {
         widget.setAttribute('aria-labelledby', labelId);
       }
     });

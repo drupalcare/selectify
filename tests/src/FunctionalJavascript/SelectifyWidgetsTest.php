@@ -136,6 +136,9 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
         ->click();
       $this->assertFocus($field, $field === 'field_dual' ? 'search' : 'widget');
       $this->assertFalse($this->isOpen($field), $field);
+      // The label also names the widget for screen readers.
+      $name_id = $this->widget($field)->getAttribute('aria-labelledby');
+      $this->assertSame('Label ' . $field, $this->assertSession()->elementExists('css', '#' . $name_id)->getText());
     }
   }
 
@@ -250,6 +253,22 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
   }
 
   /**
+   * Tests that the Clear All bar does not cover the option that has focus.
+   */
+  public function testFocusIsNotCovered(): void {
+    $this->visitForm('node/add/page');
+    $field = 'field_dropdown';
+    $this->focusWidget($field);
+    $this->press(Key::ENTER);
+    $this->waitUntilOpen($field);
+    $this->pressDownTo($field, 'orange');
+    // The bar appears with the first choice.
+    $this->press(Key::ENTER);
+    $this->assertChosen($field, ['orange']);
+    $this->assertJsCondition("(() => { const box = document.activeElement.getBoundingClientRect(); return document.elementFromPoint(box.left + box.width / 2, box.bottom - 4) === document.activeElement || document.activeElement.contains(document.elementFromPoint(box.left + box.width / 2, box.bottom - 4)); })()", 5000, 'The focused option is visible.');
+  }
+
+  /**
    * Opens a form and waits until every widget is ready.
    *
    * @param string $path
@@ -260,7 +279,7 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
     // Each widget starts after a short delay, in the order of the page.
     $this->getSession()->wait(1000, 'false');
     foreach (array_keys(self::WIDGETS) as $field) {
-      $this->assertNotNull($this->widget($field), "$field renders its widget");
+      $this->widget($field);
     }
   }
 
@@ -290,7 +309,12 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
    *   The option.
    */
   protected function option(string $field, string $value): NodeElement {
-    return $this->assertSession()->elementExists('css', ".selectify-available-one-option[data-value='$value']", $this->widget($field));
+    $id = str_replace('_', '-', $field);
+    $selector = ".selectify-available-one-option[data-value='$value']";
+    // WebDriver does not see that a bar can cover a row, so scroll as a
+    // visitor would.
+    $this->getSession()->executeScript("document.querySelector(\".selectify-select[data-field-name='$id'] $selector\").scrollIntoView({ block: 'nearest' });");
+    return $this->assertSession()->elementExists('css', $selector, $this->widget($field));
   }
 
   /**
@@ -387,7 +411,9 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
   protected function press(string $keys): void {
     /** @var \Behat\Mink\Driver\Selenium2Driver $driver */
     $driver = $this->getSession()->getDriver();
-    $driver->getWebDriverSession()->activeElement()->postValue(['text' => $keys]);
+    $driver->getWebDriverSession()
+      ->execute(['script' => 'return document.activeElement;', 'args' => []])
+      ->postValue(['text' => $keys]);
   }
 
   /**

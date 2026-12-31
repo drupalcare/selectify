@@ -35,6 +35,11 @@
   flex-direction: column;
 }
 
+/* Keep the focused option clear of the sticky search field. */
+.dual-available {
+  scroll-padding-block-start: 64px;
+}
+
 .dual-search-input {
   position: sticky;
   z-index: 1;
