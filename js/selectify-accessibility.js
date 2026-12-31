@@ -15,6 +15,20 @@
 ((Drupal, once) => {
   Drupal.selectify = Drupal.selectify || {};
 
+  const optionSelector =
+    '.selectify-available-one-option, .selectify-selected-one-option';
+
+  /**
+   * Gets the options a visitor can see, without filtered and chosen ones.
+   *
+   * @param {HTMLElement} list - The list that holds the options.
+   * @return {HTMLElement[]} - The visible options, in order.
+   */
+  const getVisibleOptions = (list) =>
+    Array.from(list.querySelectorAll(optionSelector)).filter(
+      (option) => option.offsetWidth > 0,
+    );
+
   /**
    * Handles keyboard navigation for multi-select components.
    *
@@ -29,106 +43,160 @@
     selectedDisplay,
     type,
   ) => {
+    const isDual = type === 'dual';
+    const searchInput = selectifySelect.querySelector(
+      '.multi-search-input, .dual-search-filter',
+    );
+
+    /**
+     * Moves keyboard focus to an option, and selects nothing.
+     *
+     * @param {HTMLElement} option - The option to focus.
+     */
+    const focusOption = (option) => {
+      option
+        .closest('[role="listbox"]')
+        .querySelectorAll(optionSelector)
+        .forEach((item) => item.setAttribute('tabindex', '-1'));
+      option.setAttribute('tabindex', '0');
+      option.focus();
+      if (option.id) {
+        selectifySelect.setAttribute('aria-activedescendant', option.id);
+      } else {
+        selectifySelect.removeAttribute('aria-activedescendant');
+      }
+    };
+
+    /**
+     * Opens the list and moves focus into it.
+     */
+    const openWithKeyboard = () => {
+      Drupal.selectify.adjustDropdownHeight(selectifySelect, dropdownMenu);
+      Drupal.selectify.openDropdown(dropdownMenu, selectedDisplay);
+      setTimeout(() => {
+        if (!dropdownMenu.classList.contains('toggled')) {
+          return;
+        }
+        if (searchInput) {
+          searchInput.focus();
+          return;
+        }
+        const options = getVisibleOptions(dropdownMenu);
+        const start =
+          options.find((option) => option.classList.contains('s-selected')) ||
+          options[0];
+        if (start) {
+          focusOption(start);
+        }
+      }, 50);
+    };
+
+    /**
+     * Clicks the focused option and keeps focus in the list.
+     *
+     * Some widgets hide or rebuild an option once it is chosen, which would
+     * drop focus to the page body.
+     *
+     * @param {HTMLElement} option - The focused option.
+     */
+    const activateOption = (option) => {
+      const list = option.closest('[role="listbox"]');
+      const index = getVisibleOptions(list).indexOf(option);
+      option.click();
+      if (option.offsetWidth > 0) {
+        return;
+      }
+      const remaining = getVisibleOptions(list);
+      if (remaining.length > 0) {
+        focusOption(remaining[Math.min(index, remaining.length - 1)]);
+      } else {
+        (searchInput || selectifySelect).focus();
+      }
+    };
+
+    /**
+     * Moves focus to the next or previous visible option, and wraps around.
+     *
+     * @param {HTMLElement} target - The element that has focus.
+     * @param {number} step - 1 for the next option, -1 for the previous one.
+     */
+    const moveFocus = (target, step) => {
+      const list =
+        isDual && selectedDisplay.contains(target)
+          ? selectedDisplay
+          : dropdownMenu;
+      const options = getVisibleOptions(list);
+      if (options.length === 0) {
+        return;
+      }
+      const current = options.indexOf(target.closest(optionSelector));
+      const next = current === -1 && step === -1 ? -1 : current + step;
+      focusOption(options[(next + options.length) % options.length]);
+    };
+
+    /**
+     * Keeps Tab inside an open list.
+     *
+     * @param {boolean} backwards - Whether Shift is held.
+     */
+    const cycleFocus = (backwards) => {
+      const elements = Array.from(
+        dropdownMenu.querySelectorAll(
+          'input:not([aria-hidden="true"]), button:not([aria-hidden="true"]), .selectify-available-one-option[tabindex="0"]',
+        ),
+      ).filter((element) => element.offsetWidth > 0);
+      if (elements.length === 0) {
+        return;
+      }
+      const current = elements.indexOf(document.activeElement);
+      let next = current + (backwards ? -1 : 1);
+      if (next < 0) {
+        next = elements.length - 1;
+      }
+      elements[next % elements.length].focus();
+    };
+
     once('selectifyMultiSelectKeyboard', selectifySelect).forEach(() => {
       selectifySelect.addEventListener('keydown', (event) => {
-        const { key } = event;
-        const isOpen = dropdownMenu.classList.contains('toggled');
-        const options = dropdownMenu.querySelectorAll(
-          '.selectify-available-one-option',
-        );
-        if ((key === 'Enter' || key === ' ') && !isOpen) {
-          event.preventDefault();
-          Drupal.selectify.openDropdown(dropdownMenu, selectedDisplay);
+        const { key, target } = event;
+        const isOpen = isDual || dropdownMenu.classList.contains('toggled');
 
-          setTimeout(() => {
-            const firstOption = options[0];
-            if (firstOption) {
-              options.forEach((opt) => opt.setAttribute('tabindex', '-1'));
-              firstOption.setAttribute('tabindex', '0');
-              firstOption.focus();
-              selectifySelect.setAttribute(
-                'aria-activedescendant',
-                firstOption.id,
-              );
-              Drupal.selectify.updateOptionState(firstOption, true, type);
+        if (key === 'Enter' || key === ' ') {
+          // Buttons and links act on their own.
+          if (target.closest('button, a')) {
+            return;
+          }
+          if (target === searchInput) {
+            // Space is part of the search. Enter must not submit the form.
+            if (key === 'Enter') {
+              event.preventDefault();
             }
-          }, 50);
-        } else if (key === 'Escape' && isOpen) {
-          Drupal.selectify.closeDropdown(dropdownMenu, selectedDisplay);
-        } else if ((key === 'Enter' || key === ' ') && isOpen) {
+            return;
+          }
           event.preventDefault();
-          const currentFocused = document.activeElement.closest(
-            '.selectify-available-one-option',
-          );
-          if (currentFocused) {
-            currentFocused.click();
+          const option = target.closest(optionSelector);
+          if (!isOpen) {
+            openWithKeyboard();
+          } else if (option) {
+            activateOption(option);
+          } else {
+            moveFocus(target, 1);
           }
         } else if (key === 'ArrowDown' || key === 'ArrowUp') {
           event.preventDefault();
-          const currentFocused = document.activeElement.closest(
-            '.selectify-available-one-option',
-          );
-          let newIndex = -1;
-          if (!currentFocused) {
-            newIndex = key === 'ArrowDown' ? 0 : options.length - 1;
+          if (isOpen) {
+            moveFocus(target, key === 'ArrowDown' ? 1 : -1);
           } else {
-            const currentIndex = Array.from(options).indexOf(currentFocused);
-            newIndex =
-              key === 'ArrowDown' ? currentIndex + 1 : currentIndex - 1;
+            openWithKeyboard();
           }
-          if (newIndex >= 0 && newIndex < options.length) {
-            const newFocusedOption = options[newIndex];
-            options.forEach((opt) => opt.setAttribute('tabindex', '-1'));
-            newFocusedOption.setAttribute('tabindex', '0');
-            newFocusedOption.focus();
-            selectifySelect.setAttribute(
-              'aria-activedescendant',
-              newFocusedOption.id,
-            );
-            options.forEach((option, index) => {
-              Drupal.selectify.updateOptionState(
-                option,
-                index === newIndex,
-                type,
-              );
-            });
-          }
-        } else if (key === 'Tab' && isOpen) {
+        } else if (key === 'Escape' && isOpen && !isDual) {
+          // Only the list closes, not a dialog or menu around the widget.
           event.preventDefault();
-          const focusableElements = dropdownMenu.querySelectorAll(
-            'input:not([aria-hidden="true"]), button:not([aria-hidden="true"]), .selectify-available-one-option[tabindex="0"]',
-          );
-          if (focusableElements.length === 0) return;
-
-          const currentIndex = Array.from(focusableElements).indexOf(
-            document.activeElement,
-          );
-          let nextIndex;
-
-          if (event.shiftKey) {
-            nextIndex =
-              currentIndex <= 0
-                ? focusableElements.length - 1
-                : currentIndex - 1;
-          } else {
-            nextIndex =
-              currentIndex >= focusableElements.length - 1
-                ? 0
-                : currentIndex + 1;
-          }
-
-          focusableElements[nextIndex].focus();
-
-          if (
-            focusableElements[nextIndex].classList.contains(
-              'selectify-available-one-option',
-            )
-          ) {
-            selectifySelect.setAttribute(
-              'aria-activedescendant',
-              focusableElements[nextIndex].id,
-            );
-          }
+          event.stopPropagation();
+          Drupal.selectify.closeDropdown(dropdownMenu);
+        } else if (key === 'Tab' && isOpen && !isDual) {
+          event.preventDefault();
+          cycleFocus(event.shiftKey);
         }
       });
     });

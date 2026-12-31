@@ -15,6 +15,8 @@ use Drupal\selectify_test\Hook\SelectifyTestHooks;
 
 /**
  * Implements hook_selectify_widget_alter().
+ *
+ * @phpstan-param array<mixed> $context
  */
 #[LegacyHook]
 function selectify_test_selectify_widget_alter(string &$widget, array $context): void {
@@ -23,6 +25,9 @@ function selectify_test_selectify_widget_alter(string &$widget, array $context):
 
 /**
  * Implements hook_selectify_element_alter().
+ *
+ * @phpstan-param array<mixed> $element
+ * @phpstan-param array<mixed> $context
  */
 #[LegacyHook]
 function selectify_test_selectify_element_alter(array &$element, array $context): void {
@@ -31,6 +36,8 @@ function selectify_test_selectify_element_alter(array &$element, array $context)
 
 /**
  * Implements hook_selectify_is_applicable_alter().
+ *
+ * @phpstan-param array<mixed> $context
  */
 #[LegacyHook]
 function selectify_test_selectify_is_applicable_alter(bool &$applicable, array $context): void {

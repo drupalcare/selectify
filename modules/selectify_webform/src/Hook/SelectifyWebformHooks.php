@@ -55,6 +55,9 @@ class SelectifyWebformHooks implements ContainerInjectionInterface {
    *
    * Intercepts each Webform element render array and applies Selectify styling
    * to select elements and composite elements containing selects.
+   *
+   * @phpstan-param array<mixed> $element
+   * @phpstan-param array<mixed> $context
    */
   #[Hook('webform_element_alter')]
   public function webformElementAlter(array &$element, FormStateInterface $form_state, array $context): void {
@@ -139,6 +142,8 @@ class SelectifyWebformHooks implements ContainerInjectionInterface {
    * Safety net: catches any webform selects that hook_webform_element_alter
    * couldn't reach (e.g. dynamically added elements). Skips elements already
    * styled.
+   *
+   * @phpstan-param array<mixed> $form
    */
   #[Hook('form_alter')]
   public function formAlter(array &$form, FormStateInterface $form_state, string $form_id): void {

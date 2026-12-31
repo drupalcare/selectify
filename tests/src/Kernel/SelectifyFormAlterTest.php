@@ -556,6 +556,8 @@ class SelectifyFormAlterTest extends KernelTestBase {
    *
    * @return array
    *   A form render array.
+   *
+   * @phpstan-return array<mixed>
    */
   protected function buildTestForm(): array {
     return [

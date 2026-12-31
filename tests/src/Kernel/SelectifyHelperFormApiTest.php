@@ -73,7 +73,6 @@ class SelectifyHelperFormApiTest extends KernelTestBase {
     $helper = $this->container->get('selectify.helper');
     $patterns = $helper->getInternalBlockedFormPatterns();
 
-    $this->assertIsArray($patterns);
     $this->assertNotEmpty($patterns);
 
     // Verify critical forms are in the blocklist.

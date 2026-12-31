@@ -48,7 +48,7 @@
       event.preventDefault();
       event.stopPropagation();
       if (dropdownMenu.classList.contains('toggled')) {
-        Drupal.selectify.closeDropdown(dropdownMenu, selectedDisplay);
+        Drupal.selectify.closeDropdown(dropdownMenu);
       } else {
         Drupal.selectify.adjustDropdownHeight(selectifySelect, dropdownMenu);
         Drupal.selectify.openDropdown(dropdownMenu, selectedDisplay);
@@ -115,7 +115,7 @@
                   );
                 Drupal.selectify.resetSearchFilter(menu, searchInput);
               },
-              focusTarget: () => selectedDisplay,
+              focusTarget: () => selectifySelect,
             },
           );
         });

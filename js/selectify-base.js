@@ -56,7 +56,6 @@
   const slideUp = (target, duration) => {
     const constants = Drupal.selectify?.constants || {};
     const animDuration = duration || constants.ANIMATION_DURATION || 300;
-    const trigger = target.previousElementSibling;
     target.style.transitionProperty = 'height, margin, padding';
     target.style.transitionDuration = `${animDuration}ms`;
     target.style.transitionTimingFunction = 'ease-in-out';
@@ -68,11 +67,6 @@
     const combobox = target.closest('[role="combobox"]');
     if (combobox) {
       combobox.setAttribute('aria-expanded', 'false');
-    }
-    if (trigger) {
-      // Focus returns after the close animation, so the page has its final
-      // colors when focus lands (contrast checkers read the end state).
-      setTimeout(() => trigger.focus(), animDuration);
     }
     Object.keys(cssStyles).forEach((style) => {
       target.style[style] = cssStyles[style];

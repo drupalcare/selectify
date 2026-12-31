@@ -21,6 +21,8 @@ interface SelectifyStyleServiceInterface {
    *
    * @return array
    *   Associative array of CSS variable names and values.
+   *
+   * @phpstan-return array<string, string>
    */
   public function getRadioVariables(string $style, string $shape, string $size): array;
 
@@ -36,6 +38,8 @@ interface SelectifyStyleServiceInterface {
    *
    * @return array
    *   Associative array of CSS variable names and values.
+   *
+   * @phpstan-return array<string, string>
    */
   public function getCheckboxVariables(string $style, string $shape, string $size): array;
 
@@ -49,6 +53,9 @@ interface SelectifyStyleServiceInterface {
    *
    * @return string
    *   CSS string with scoped selectors and variables.
+   *
+   * @phpstan-param array<string, string> $radioVars
+   * @phpstan-param array<string, string> $checkboxVars
    */
   public function generateInlineCss(array $radioVars, array $checkboxVars): string;
 
@@ -65,6 +72,8 @@ interface SelectifyStyleServiceInterface {
    *
    * @return array
    *   Associative array of data attribute names and values.
+   *
+   * @phpstan-return array<string, string>
    */
   public function getBodyDataAttributes(): array;
 

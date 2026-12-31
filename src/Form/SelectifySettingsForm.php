@@ -18,6 +18,8 @@ use Drupal\views\Views;
 
 /**
  * Configure settings for Selectify Radio/Checkbox & Views Filters.
+ *
+ * @phpstan-consistent-constructor
  */
 class SelectifySettingsForm extends ConfigFormBase {
 
@@ -68,6 +70,8 @@ class SelectifySettingsForm extends ConfigFormBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-return string[]
    */
   protected function getEditableConfigNames(): array {
     return ['selectify.settings'];
@@ -85,6 +89,8 @@ class SelectifySettingsForm extends ConfigFormBase {
    *
    * @return array
    *   Associative array of widget machine name => translated label.
+   *
+   * @phpstan-return array<string, \Drupal\Core\StringTranslation\TranslatableMarkup>
    */
   protected function getSelectifyWidgetOptions(): array {
     return [
@@ -367,6 +373,8 @@ class SelectifySettingsForm extends ConfigFormBase {
    *
    * @return array
    *   Associative array of color key => translated label.
+   *
+   * @phpstan-return array<string, \Drupal\Core\StringTranslation\TranslatableMarkup>
    */
   protected function getAccentColorOptions(): array {
     return [
@@ -382,6 +390,9 @@ class SelectifySettingsForm extends ConfigFormBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param array<mixed> $form
+   * @phpstan-return array<mixed>
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $config = $this->config('selectify.settings');
@@ -1180,6 +1191,11 @@ class SelectifySettingsForm extends ConfigFormBase {
    *
    * @return array
    *   The table cell.
+   *
+   * @phpstan-param array<mixed> $filters
+   * @phpstan-param array<mixed> $stored
+   * @phpstan-param array<mixed> $parents
+   * @phpstan-return array<mixed>
    */
   protected function buildMaxSelectionsCell(array $filters, array $stored, array $parents): array {
     if (!$filters) {
@@ -1212,6 +1228,9 @@ class SelectifySettingsForm extends ConfigFormBase {
    *
    * @return array
    *   The modified form element with data attributes added.
+   *
+   * @phpstan-param array<mixed> $element
+   * @phpstan-return array<mixed>
    */
   public static function addDataAccent(array $element): array {
     if (empty($element['#options']) || !is_array($element['#options'])) {
@@ -1239,12 +1258,12 @@ class SelectifySettingsForm extends ConfigFormBase {
    *
    * @return array
    *   Structured configuration entries.
+   *
+   * @phpstan-param array<mixed> $values
+   * @phpstan-return array<array<string, string>>
    */
   protected function buildFormApiWidgetMapConfig(array $values): array {
     $result = [];
-    if (!is_array($values)) {
-      return $result;
-    }
     foreach ($values as $form_id => $row) {
       // Ensure form_id is a valid string and row is an array.
       if (!is_string($form_id) || !is_array($row)) {
@@ -1269,12 +1288,12 @@ class SelectifySettingsForm extends ConfigFormBase {
    *
    * @return array
    *   Structured configuration entries.
+   *
+   * @phpstan-param array<mixed> $values
+   * @phpstan-return array<array<string, string>>
    */
   protected function buildCssSelectorRulesConfig(array $values): array {
     $result = [];
-    if (!is_array($values)) {
-      return $result;
-    }
     foreach ($values as $row) {
       if (!is_array($row)) {
         continue;
@@ -1306,6 +1325,8 @@ class SelectifySettingsForm extends ConfigFormBase {
    *
    * @return array
    *   An array of webform_id => label.
+   *
+   * @phpstan-return array<mixed>
    */
   protected function getWebformsWithSelects(): array {
     if (!class_exists(Webform::class)) {
@@ -1317,9 +1338,6 @@ class SelectifySettingsForm extends ConfigFormBase {
     }
     $result = [];
     foreach ($storage as $webform) {
-      if (!$webform || !method_exists($webform, 'getElementsDecoded')) {
-        continue;
-      }
       $webform_id = $webform->id();
       if (empty($webform_id)) {
         continue;
@@ -1345,6 +1363,8 @@ class SelectifySettingsForm extends ConfigFormBase {
    *
    * @return bool
    *   TRUE if any element is a select or a supported composite type.
+   *
+   * @phpstan-param array<mixed> $elements
    */
   protected function webformHasSelect(array $elements): bool {
     foreach ($elements as $element) {
@@ -1379,6 +1399,8 @@ class SelectifySettingsForm extends ConfigFormBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param array<mixed> $form
    */
   public function validateForm(array &$form, FormStateInterface $form_state): void {
     parent::validateForm($form, $form_state);
@@ -1445,8 +1467,10 @@ class SelectifySettingsForm extends ConfigFormBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param array<mixed> $form
    */
-  public function submitForm(array &$form, FormStateInterface $form_state) {
+  public function submitForm(array &$form, FormStateInterface $form_state): void {
     $config = $this->configFactory()->getEditable('selectify.settings');
 
     // Preserve existing settings while updating necessary ones.
@@ -1584,12 +1608,12 @@ class SelectifySettingsForm extends ConfigFormBase {
    *
    * @return array
    *   Structured configuration entries.
+   *
+   * @phpstan-param array<mixed> $values
+   * @phpstan-return array<array<string, string>>
    */
   protected function buildWebformWidgetConfig(array $values): array {
     $result = [];
-    if (!is_array($values)) {
-      return $result;
-    }
     foreach ($values as $webform_id => $row) {
       // Validate webform_id is a valid string and row is an array.
       if (!is_string($webform_id) || empty($webform_id) || !is_array($row)) {
@@ -1616,6 +1640,8 @@ class SelectifySettingsForm extends ConfigFormBase {
    *
    * @return array
    *   An associative array of Views widget settings.
+   *
+   * @phpstan-return array<mixed>
    */
   private function processViewsWidgetSettings(FormStateInterface $form_state, Config $config): array {
 
@@ -1676,6 +1702,8 @@ class SelectifySettingsForm extends ConfigFormBase {
    * @return array
    *   An array of exposed forms grouped by View & Display, only including
    *   displays that have at least one exposed select/dropdown filter.
+   *
+   * @phpstan-return array<mixed>
    */
   protected function getExposedFilters(): array {
     $filters = [];
@@ -1686,9 +1714,6 @@ class SelectifySettingsForm extends ConfigFormBase {
     }
 
     foreach ($views as $view) {
-      if (!$view || !method_exists($view, 'id')) {
-        continue;
-      }
       $view_machine_name = $view->id();
       $view_human_name = $view->label() ?? $view_machine_name;
 
@@ -1779,6 +1804,10 @@ class SelectifySettingsForm extends ConfigFormBase {
    *
    * @return array
    *   The resolved filters for the display.
+   *
+   * @phpstan-param array<mixed> $display
+   * @phpstan-param array<mixed> $default_filters
+   * @phpstan-return array<mixed>
    */
   protected function resolveDisplayFilters(array $display, array $default_filters): array {
     // Get display options with safe fallback.
@@ -1821,13 +1850,10 @@ class SelectifySettingsForm extends ConfigFormBase {
    *
    * @return string
    *   The widget type (e.g., 'select', 'radios', 'textfield').
+   *
+   * @phpstan-param array<mixed> $filter
    */
   protected function getFilterWidget(array $filter): string {
-    // Validate filter structure.
-    if (!is_array($filter)) {
-      return 'select';
-    }
-
     // Check for explicitly set widget in expose configuration.
     if (isset($filter['expose']['widget']) && is_string($filter['expose']['widget'])) {
       return $filter['expose']['widget'];

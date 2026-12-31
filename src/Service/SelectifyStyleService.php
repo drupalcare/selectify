@@ -43,6 +43,8 @@ class SelectifyStyleService implements SelectifyStyleServiceInterface {
    *
    * @return array
    *   Associative array of CSS variable names and values.
+   *
+   * @phpstan-return array<string, string>
    */
   public function getRadioVariables(string $style, string $shape, string $size): array {
     $variables = [];
@@ -74,6 +76,8 @@ class SelectifyStyleService implements SelectifyStyleServiceInterface {
    *
    * @return array
    *   Associative array of CSS variable names and values.
+   *
+   * @phpstan-return array<string, string>
    */
   public function getCheckboxVariables(string $style, string $shape, string $size): array {
     $variables = [];
@@ -105,6 +109,8 @@ class SelectifyStyleService implements SelectifyStyleServiceInterface {
    *
    * @return array
    *   Associative array of dimension variables.
+   *
+   * @phpstan-return array<string, string>
    */
   protected function getDimensions(string $elementType, string $style, string $size): array {
     $prefix = "--selectify-{$elementType}";
@@ -185,6 +191,8 @@ class SelectifyStyleService implements SelectifyStyleServiceInterface {
    *
    * @return array
    *   Associative array of shape variables.
+   *
+   * @phpstan-return array<string, string>
    */
   protected function getShapeVariables(string $elementType, string $shape, string $style, string $size): array {
     $prefix = "--selectify-{$elementType}";
@@ -247,6 +255,8 @@ class SelectifyStyleService implements SelectifyStyleServiceInterface {
    *
    * @return array
    *   Associative array of animation variables.
+   *
+   * @phpstan-return array<string, string>
    */
   protected function getAnimationVariables(string $elementType, string $style, string $size): array {
     $prefix = "--selectify-{$elementType}";
@@ -307,6 +317,9 @@ class SelectifyStyleService implements SelectifyStyleServiceInterface {
    *
    * @return string
    *   CSS string with :root selector and variables.
+   *
+   * @phpstan-param array<string, string> $radioVars
+   * @phpstan-param array<string, string> $checkboxVars
    */
   public function generateInlineCss(array $radioVars, array $checkboxVars): string {
     $parts = [];
@@ -369,6 +382,8 @@ class SelectifyStyleService implements SelectifyStyleServiceInterface {
    *
    * @return array
    *   Associative array of data attribute names and values.
+   *
+   * @phpstan-return array<string, string>
    */
   public function getBodyDataAttributes(): array {
     $config = $this->configFactory->get('selectify.settings');

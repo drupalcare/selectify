@@ -21,9 +21,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Dropdown with checkbox, limited number of values: the "You can only select up to" message shows when someone tries to pick one more, as in the other widgets. It showed on the last allowed choice, and then not at all. The limit also applies as soon as a saved form opens, and Clear All lifts it fully.
 - The widget templates no longer use the Twig `spaceless` filter, which is deprecated since Twig 3.12. The HTML does not change.
 - Settings: setting a view display back to "None" is saved. The old widget stayed before.
+- Keyboard: the search fields accept a space, so "New York" can be found.
+- Keyboard: the arrow keys move through the options that a search leaves in the list. They stopped at hidden options before.
+- Keyboard: moving through a list no longer announces the focused option to screen readers as selected.
+- Keyboard: Escape closes the list and keeps focus on the field. It no longer collapses Drupal's admin sidebar or closes a dialog around the field at the same time.
+- Keyboard: after an option is chosen or a tag is removed, focus stays in the widget. The arrow keys also open a closed list, and both sides of the dual list work without a mouse.
 - The search icon is centered in the search field at every field height.
 - When a search finds nothing, the message is text only. The second, crossed search icon is gone.
 - Views exposed filters: the dropdown, tags, checkbox and searchable widgets no longer print `class` and `data-drupal-selector` twice on the widget, which is invalid HTML. Browsers already used only the first copy, so nothing changes on the page.
+
+### Changed
+
+- `Drupal.selectify.closeDropdown()` takes one argument, the list. The second one, the element to focus, is ignored: focus returns to the widget, and only when it was inside the list.
+- Browser tests cover the five widgets on a content form, with a mouse and with a keyboard.
 
 ## [2.1.1] — 2026-11-27
 

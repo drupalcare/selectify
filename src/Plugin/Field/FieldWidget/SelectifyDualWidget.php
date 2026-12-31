@@ -70,6 +70,8 @@ class SelectifyDualWidget extends SelectifyWidgetBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param array<mixed> $element
    */
   protected function alterElement(array &$element, string $max_selected): void {
     $element['#wrapper_attributes']['class'][] = $max_selected === '1' ? 'selectify-single' : 'selectify-multi';

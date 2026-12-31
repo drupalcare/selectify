@@ -406,9 +406,8 @@
    * Closes the dropdown using the existing `slideUp` function.
    *
    * @param {HTMLElement} dropdown - The dropdown menu to close.
-   * @param {HTMLElement|null} triggerElement - The element that triggered the dropdown closing.
    */
-  Drupal.selectify.closeDropdown = (dropdown, triggerElement = null) => {
+  Drupal.selectify.closeDropdown = (dropdown) => {
     if (!dropdown) return;
 
     if (typeof Drupal.selectify.slideUp === 'function') {
@@ -419,13 +418,13 @@
     if (combobox) {
       combobox.setAttribute('aria-expanded', 'false');
     }
-    const trigger = triggerElement || dropdown.previousElementSibling;
-    if (trigger && typeof trigger.focus === 'function') {
-      trigger.focus();
-    }
-
     const parentSelect = dropdown.closest('.selectify-select');
     if (parentSelect) {
+      // Hiding the list would drop focus to the page body. Leave focus alone
+      // when the visitor has already moved on to something else.
+      if (dropdown.contains(document.activeElement)) {
+        parentSelect.focus({ preventScroll: true });
+      }
       parentSelect.classList.remove('selectify-opened');
       // Remove direction classes from parent only
       parentSelect.classList.remove('opens-up', 'opens-down');
@@ -603,6 +602,7 @@
       option.selected = false;
     }
     const wrapper = selectedDisplay.closest('.selectify-select');
+    const hadFocus = tagElement.contains(document.activeElement);
     const dropdownMenu = wrapper
       ? wrapper.querySelector('.selectify-available-display')
       : null;
@@ -635,6 +635,9 @@
       clearAllButton,
     );
     tagElement.remove();
+    if (hadFocus) {
+      wrapper.focus({ preventScroll: true });
+    }
   };
   /**
    * Retrieves selected values from a hidden `<select>`.

@@ -299,6 +299,8 @@ class SelectifyWebformElementAlterTest extends KernelTestBase {
    *
    * @return array
    *   A context array with a mock webform object.
+   *
+   * @phpstan-return array<mixed>
    */
   protected function createMockContext(string $webform_id): array {
     $webform = $this->createMock(WebformInterface::class);

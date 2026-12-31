@@ -21,6 +21,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * Provides the shared constructor, dependency injection, and formElement()
  * logic. Subclasses only need to provide their annotation and override
  * the three abstract methods that define per-widget differences.
+ *
+ * @phpstan-consistent-constructor
  */
 abstract class SelectifyWidgetBase extends OptionsSelectWidget {
 
@@ -77,6 +79,9 @@ abstract class SelectifyWidgetBase extends OptionsSelectWidget {
    *   The admin context service.
    * @param \Drupal\selectify\Service\SelectifyHelperInterface $selectify_helper
    *   The Selectify helper service.
+   *
+   * @phpstan-param array<mixed> $settings
+   * @phpstan-param array<mixed> $third_party_settings
    */
   public function __construct(
     $plugin_id,
@@ -96,6 +101,8 @@ abstract class SelectifyWidgetBase extends OptionsSelectWidget {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param array<mixed> $configuration
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(
@@ -180,6 +187,8 @@ abstract class SelectifyWidgetBase extends OptionsSelectWidget {
    *   The form element.
    * @param string $max_selected
    *   The max selections value.
+   *
+   * @phpstan-param array<mixed> $element
    */
   protected function alterElement(array &$element, string $max_selected): void {
     // No-op by default. Subclasses can override.
@@ -187,6 +196,11 @@ abstract class SelectifyWidgetBase extends OptionsSelectWidget {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param \Drupal\Core\Field\FieldItemListInterface<\Drupal\Core\Field\FieldItemInterface> $items
+   * @phpstan-param array<mixed> $element
+   * @phpstan-param array<mixed> $form
+   * @phpstan-return array<mixed>
    */
   public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
     $element = parent::formElement($items, $delta, $element, $form, $form_state);
@@ -259,7 +273,7 @@ abstract class SelectifyWidgetBase extends OptionsSelectWidget {
       ? ($selectifySettings->get('admin_accent_color_mode') ?: 'light')
       : ($selectifySettings->get('accent_color_mode') ?: 'light');
 
-    if (!empty($accent) && $accent !== 'none' && $accent_color_mode !== 'none') {
+    if ($accent !== 'none' && $accent_color_mode !== 'none') {
       $element['#attached']['library'][] = "selectify/selectify-color-{$accent}-{$accent_color_mode}";
     }
 

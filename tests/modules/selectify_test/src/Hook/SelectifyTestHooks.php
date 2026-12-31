@@ -47,6 +47,8 @@ class SelectifyTestHooks implements ContainerInjectionInterface {
 
   /**
    * Implements hook_selectify_widget_alter().
+   *
+   * @phpstan-param array<mixed> $context
    */
   #[Hook('selectify_widget_alter')]
   public function selectifyWidgetAlter(string &$widget, array $context): void {
@@ -59,6 +61,9 @@ class SelectifyTestHooks implements ContainerInjectionInterface {
 
   /**
    * Implements hook_selectify_element_alter().
+   *
+   * @phpstan-param array<mixed> $element
+   * @phpstan-param array<mixed> $context
    */
   #[Hook('selectify_element_alter')]
   public function selectifyElementAlter(array &$element, array $context): void {
@@ -74,11 +79,13 @@ class SelectifyTestHooks implements ContainerInjectionInterface {
 
   /**
    * Implements hook_selectify_is_applicable_alter().
+   *
+   * @phpstan-param array<mixed> $context
    */
   #[Hook('selectify_is_applicable_alter')]
   public function selectifyIsApplicableAlter(bool &$applicable, array $context): void {
     $request = $this->requestStack->getCurrentRequest();
-    if ($request && $request->query && $request->query->get('disable_selectify') === '1') {
+    if ($request && $request->query->get('disable_selectify') === '1') {
       $applicable = FALSE;
     }
   }

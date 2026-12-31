@@ -20,6 +20,8 @@ use Drupal\Core\Template\Attribute;
 
 /**
  * Implements hook_preprocess_html().
+ *
+ * @phpstan-param array<mixed> $variables
  */
 #[LegacyHook]
 function selectify_preprocess_html(array &$variables): void {
@@ -45,7 +47,7 @@ function _selectify_render_readme(): string {
   $text = file_get_contents($readme_path);
 
   if ($text === FALSE) {
-    return t('README.md file not found.');
+    return (string) t('README.md file not found.');
   }
 
   if (!\Drupal::moduleHandler()->moduleExists('markdown')) {
@@ -60,6 +62,9 @@ function _selectify_render_readme(): string {
 
 /**
  * Implements hook_theme_suggestions_select_alter().
+ *
+ * @phpstan-param array<mixed> $suggestions
+ * @phpstan-param array<mixed> $variables
  */
 #[LegacyHook]
 function selectify_theme_suggestions_select_alter(array &$suggestions, array $variables): void {
@@ -68,6 +73,9 @@ function selectify_theme_suggestions_select_alter(array &$suggestions, array $va
 
 /**
  * Implements hook_theme().
+ *
+ * @phpstan-param array<mixed> $existing
+ * @phpstan-return array<mixed>
  */
 #[LegacyHook]
 function selectify_theme(array $existing, string $type, string $theme, string $path): array {
@@ -77,7 +85,7 @@ function selectify_theme(array $existing, string $type, string $theme, string $p
 /**
  * Preprocess function for Selectify form widgets.
  *
- * @phpstan-param array<string, mixed> $variables
+ * @phpstan-param array<mixed> $variables
  */
 function selectify_preprocess_select__selectify_dropdown(array &$variables): void {
   _selectify_preprocess_widget($variables);
@@ -85,6 +93,8 @@ function selectify_preprocess_select__selectify_dropdown(array &$variables): voi
 
 /**
  * Preprocess function for Selectify form widgets.
+ *
+ * @phpstan-param array<mixed> $variables
  */
 function selectify_preprocess_select__selectify_dropdown_checkbox(array &$variables): void {
   _selectify_preprocess_widget($variables);
@@ -93,7 +103,7 @@ function selectify_preprocess_select__selectify_dropdown_checkbox(array &$variab
 /**
  * Preprocess function for Selectify form widgets.
  *
- * @phpstan-param array<string, mixed> $variables
+ * @phpstan-param array<mixed> $variables
  */
 function selectify_preprocess_select__selectify_dropdown_searchable(array &$variables): void {
   _selectify_preprocess_widget($variables);
@@ -101,6 +111,8 @@ function selectify_preprocess_select__selectify_dropdown_searchable(array &$vari
 
 /**
  * Preprocess function for Selectify form widgets.
+ *
+ * @phpstan-param array<mixed> $variables
  */
 function selectify_preprocess_select__selectify_dropdown_tags(array &$variables): void {
   _selectify_preprocess_widget($variables);
@@ -109,7 +121,7 @@ function selectify_preprocess_select__selectify_dropdown_tags(array &$variables)
 /**
  * Preprocess function for Selectify form widgets.
  *
- * @phpstan-param array<string, mixed> $variables
+ * @phpstan-param array<mixed> $variables
  */
 function selectify_preprocess_select__selectify_dual(array &$variables): void {
   _selectify_preprocess_widget($variables);
@@ -126,6 +138,9 @@ function selectify_preprocess_select__selectify_dual(array &$variables): void {
  *
  * @return array
  *   List of option value keys.
+ *
+ * @phpstan-param array<mixed> $options
+ * @phpstan-return array<int|string>
  */
 function _selectify_flatten_option_keys(array $options): array {
   $keys = [];
@@ -142,8 +157,10 @@ function _selectify_flatten_option_keys(array $options): array {
 
 /**
  * Common preprocessing logic for all Selectify widgets.
+ *
+ * @phpstan-param array<mixed> $variables
  */
-function _selectify_preprocess_widget(array &$variables) {
+function _selectify_preprocess_widget(array &$variables): void {
   if (!isset($variables['element'])) {
     return;
   }
@@ -250,6 +267,8 @@ function _selectify_preprocess_widget(array &$variables) {
 
 /**
  * Implements hook_preprocess_form_element() for Selectify.
+ *
+ * @phpstan-param array<mixed> $variables
  */
 #[LegacyHook]
 function selectify_preprocess_form_element(array &$variables): void {
@@ -258,6 +277,8 @@ function selectify_preprocess_form_element(array &$variables): void {
 
 /**
  * Implements hook_preprocess_input() for Selectify.
+ *
+ * @phpstan-param array<mixed> $variables
  */
 #[LegacyHook]
 function selectify_preprocess_input(array &$variables): void {
@@ -266,6 +287,8 @@ function selectify_preprocess_input(array &$variables): void {
 
 /**
  * Implements hook_page_attachments() for Selectify.
+ *
+ * @phpstan-param array<mixed> $attachments
  */
 #[LegacyHook]
 function selectify_page_attachments(array &$attachments): void {
@@ -274,6 +297,8 @@ function selectify_page_attachments(array &$attachments): void {
 
 /**
  * Implements hook_page_attachments_alter().
+ *
+ * @phpstan-param array<mixed> $attachments
  */
 #[LegacyHook]
 function selectify_page_attachments_alter(array &$attachments): void {
@@ -282,6 +307,8 @@ function selectify_page_attachments_alter(array &$attachments): void {
 
 /**
  * Implements hook_preprocess_container().
+ *
+ * @phpstan-param array<mixed> $variables
  */
 #[LegacyHook]
 function selectify_preprocess_container(array &$variables): void {
@@ -290,6 +317,8 @@ function selectify_preprocess_container(array &$variables): void {
 
 /**
  * Implements hook_preprocess_views_exposed_form() for Selectify.
+ *
+ * @phpstan-param array<mixed> $variables
  */
 #[LegacyHook]
 function selectify_preprocess_views_exposed_form(array &$variables): void {
@@ -302,6 +331,8 @@ function selectify_preprocess_views_exposed_form(array &$variables): void {
  * Applies Selectify widgets to plain Form API <select> elements.
  * Skips Views exposed forms (handled by hook_preprocess_views_exposed_form)
  * and elements already styled by field widgets.
+ *
+ * @phpstan-param array<mixed> $form
  */
 #[LegacyHook]
 function selectify_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
@@ -324,6 +355,8 @@ function selectify_form_alter(array &$form, FormStateInterface $form_state, stri
  *
  * @return bool
  *   TRUE if the form contains an eligible select, FALSE otherwise.
+ *
+ * @phpstan-param array<mixed> $elements
  */
 function _selectify_form_api_has_eligible_select(array $elements, int $depth = 0): bool {
   // Prevent infinite recursion on malformed forms (max depth: 50 levels).
@@ -418,6 +451,9 @@ function _selectify_form_api_record_discovered_form(string $form_id): void {
  *   Optional accent colour library to attach.
  * @param int $depth
  *   Current recursion depth (internal use).
+ *
+ * @phpstan-param array<mixed> $elements
+ * @phpstan-param array<array<string, string>> $rules
  */
 function _selectify_apply_css_selector_rules(array &$elements, $helper, array $rules, ?string $accent_library, int $depth = 0): void {
   if ($depth > 50) {
@@ -494,6 +530,8 @@ function _selectify_apply_css_selector_rules(array &$elements, $helper, array $r
  *   Optional accent colour library to attach.
  * @param int $depth
  *   Current recursion depth (internal use).
+ *
+ * @phpstan-param array<mixed> $elements
  */
 function _selectify_apply_to_form_selects(
   array &$elements,

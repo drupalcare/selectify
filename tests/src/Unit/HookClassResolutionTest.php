@@ -203,11 +203,12 @@ class HookClassResolutionTest extends TestCase {
 
     $offenders = [];
     foreach ($classes as $class) {
-      $constructor = (new \ReflectionClass($class))->getConstructor();
+      $reflection = new \ReflectionClass($class);
+      $constructor = $reflection->getConstructor();
       if ($constructor === NULL || $constructor->getNumberOfRequiredParameters() === 0) {
         continue;
       }
-      if (!is_subclass_of($class, ContainerInjectionInterface::class)) {
+      if (!$reflection->implementsInterface(ContainerInjectionInterface::class)) {
         $offenders[] = $class;
       }
     }
@@ -221,7 +222,7 @@ class HookClassResolutionTest extends TestCase {
     $container = $this->preUpdateContainer();
     foreach (self::HOOK_CLASSES as $class) {
       $this->assertTrue(method_exists($class, 'create'), $class . ' has no create() method.');
-      $this->assertInstanceOf($class, $class::create($container), $class . '::create() did not return an instance.');
+      $this->assertSame($class, get_class($class::create($container)), $class . '::create() did not return an instance.');
     }
   }
 

@@ -80,7 +80,7 @@
       event.preventDefault();
       event.stopPropagation();
       if (dropdownMenu.classList.contains('toggled')) {
-        Drupal.selectify.closeDropdown(dropdownMenu, selectedDisplay);
+        Drupal.selectify.closeDropdown(dropdownMenu);
       } else {
         Drupal.selectify.adjustDropdownHeight(selectifySelect, dropdownMenu);
         Drupal.selectify.openDropdown(dropdownMenu, selectedDisplay);
@@ -156,7 +156,7 @@
                   opt.disabled = false;
                 });
               },
-              focusTarget: () => selectedDisplay,
+              focusTarget: () => selectifySelect,
             },
           );
           // A single-value filter clears to "- Any -" and skips

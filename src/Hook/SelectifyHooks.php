@@ -73,9 +73,11 @@ class SelectifyHooks implements ContainerInjectionInterface {
 
   /**
    * Implements hook_preprocess_html().
+   *
+   * @phpstan-param array<mixed> $variables
    */
   #[Hook('preprocess_html')]
-  public function preprocessHtml(&$variables) {
+  public function preprocessHtml(array &$variables): void {
     /** @var \Drupal\selectify\Service\SelectifyHelper $helper */
     $helper = $this->helper;
     // Check if current page is in the disabled pages list.
@@ -108,7 +110,7 @@ class SelectifyHooks implements ContainerInjectionInterface {
    * Implements hook_help().
    */
   #[Hook('help')]
-  public function help($route_name, RouteMatchInterface $route_match): ?string {
+  public function help(string $route_name, RouteMatchInterface $route_match): ?string {
     if ($route_name === 'help.page.selectify') {
       return _selectify_render_readme();
     }
@@ -117,9 +119,12 @@ class SelectifyHooks implements ContainerInjectionInterface {
 
   /**
    * Implements hook_theme_suggestions_select_alter().
+   *
+   * @phpstan-param array<mixed> $suggestions
+   * @phpstan-param array<mixed> $variables
    */
   #[Hook('theme_suggestions_select_alter')]
-  public function themeSuggestionsSelectAlter(array &$suggestions, array $variables) {
+  public function themeSuggestionsSelectAlter(array &$suggestions, array $variables): void {
     if (empty($variables['element']['#attributes']['class'])) {
       return;
     }
@@ -145,9 +150,12 @@ class SelectifyHooks implements ContainerInjectionInterface {
 
   /**
    * Implements hook_theme().
+   *
+   * @phpstan-param array<mixed> $existing
+   * @phpstan-return array<mixed>
    */
   #[Hook('theme')]
-  public function theme($existing, $type, $theme, $path) {
+  public function theme(array $existing, string $type, string $theme, string $path): array {
     return [
       'select__selectify_dropdown' => [
         'base hook' => 'select',
@@ -179,6 +187,8 @@ class SelectifyHooks implements ContainerInjectionInterface {
 
   /**
    * Implements hook_preprocess_form_element() for Selectify.
+   *
+   * @phpstan-param array<mixed> $variables
    */
   #[Hook('preprocess_form_element')]
   public function preprocessFormElement(array &$variables): void {
@@ -206,6 +216,8 @@ class SelectifyHooks implements ContainerInjectionInterface {
 
   /**
    * Implements hook_preprocess_input() for Selectify.
+   *
+   * @phpstan-param array<mixed> $variables
    */
   #[Hook('preprocess_input')]
   public function preprocessInput(array &$variables): void {
@@ -233,9 +245,11 @@ class SelectifyHooks implements ContainerInjectionInterface {
 
   /**
    * Implements hook_page_attachments() for Selectify.
+   *
+   * @phpstan-param array<mixed> $attachments
    */
   #[Hook('page_attachments')]
-  public function pageAttachments(array &$attachments) {
+  public function pageAttachments(array &$attachments): void {
     /** @var \Drupal\selectify\Service\SelectifyHelper $helper */
     $helper = $this->helper;
     $config = $helper->getRadioCheckboxConfig();
@@ -257,6 +271,8 @@ class SelectifyHooks implements ContainerInjectionInterface {
 
   /**
    * Implements hook_page_attachments_alter().
+   *
+   * @phpstan-param array<mixed> $attachments
    */
   #[Hook('page_attachments_alter')]
   public function pageAttachmentsAlter(array &$attachments): void {
@@ -339,6 +355,8 @@ class SelectifyHooks implements ContainerInjectionInterface {
 
   /**
    * Implements hook_preprocess_container().
+   *
+   * @phpstan-param array<mixed> $variables
    */
   #[Hook('preprocess_container')]
   public function preprocessContainer(array &$variables): void {
@@ -386,9 +404,11 @@ class SelectifyHooks implements ContainerInjectionInterface {
 
   /**
    * Implements hook_preprocess_views_exposed_form() for Selectify.
+   *
+   * @phpstan-param array<mixed> $variables
    */
   #[Hook('preprocess_views_exposed_form')]
-  public function preprocessViewsExposedForm(&$variables) {
+  public function preprocessViewsExposedForm(array &$variables): void {
     $form =& $variables['form'];
     /** @var \Drupal\selectify\Service\SelectifyHelper $helper */
     $helper = $this->helper;
@@ -469,6 +489,8 @@ class SelectifyHooks implements ContainerInjectionInterface {
    * Applies Selectify widgets to plain Form API <select> elements.
    * Skips Views exposed forms (handled by hook_preprocess_views_exposed_form)
    * and elements already styled by field widgets.
+   *
+   * @phpstan-param array<mixed> $form
    */
   #[Hook('form_alter')]
   public function formAlter(array &$form, FormStateInterface $form_state, string $form_id): void {
@@ -524,7 +546,7 @@ class SelectifyHooks implements ContainerInjectionInterface {
     $accent = $isAdmin ? $selectifyConfig->get('admin_accent_color') ?: 'neutral' : ($selectifyConfig->get('accent_color') ?: 'neutral');
     $accent_mode = $isAdmin ? $selectifyConfig->get('admin_accent_color_mode') ?: 'light' : ($selectifyConfig->get('accent_color_mode') ?: 'light');
     $accent_library = NULL;
-    if (!empty($accent) && $accent !== 'none' && $accent_mode !== 'none') {
+    if ($accent !== 'none' && $accent_mode !== 'none') {
       $accent_library = "selectify/selectify-color-{$accent}-{$accent_mode}";
     }
     // CSS selector rules: apply per-element targeting first. Matched selects

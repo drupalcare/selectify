@@ -16,6 +16,8 @@ use Drupal\Core\Render\Element;
 
 /**
  * Known Webform composite element types that contain select sub-elements.
+ *
+ * @phpstan-return string[]
  */
 function _selectify_webform_composite_types(): array {
   return [
@@ -41,6 +43,8 @@ function _selectify_webform_composite_types(): array {
  *
  * @return array|false
  *   Configuration array or FALSE if disabled.
+ *
+ * @phpstan-return array<string, mixed>|false
  */
 function _selectify_webform_get_config(bool $reset = FALSE): array|false {
   static $cache = NULL;
@@ -108,6 +112,9 @@ function _selectify_webform_get_config(bool $reset = FALSE): array|false {
  *
  * Intercepts each Webform element render array and applies Selectify styling
  * to select elements and composite elements containing selects.
+ *
+ * @phpstan-param array<mixed> $element
+ * @phpstan-param array<mixed> $context
  */
 #[LegacyHook]
 function selectify_webform_webform_element_alter(array &$element, FormStateInterface $form_state, array $context): void {
@@ -120,6 +127,8 @@ function selectify_webform_webform_element_alter(array &$element, FormStateInter
  * Safety net: catches any webform selects that hook_webform_element_alter
  * couldn't reach (e.g. dynamically added elements). Skips elements already
  * styled.
+ *
+ * @phpstan-param array<mixed> $form
  */
 #[LegacyHook]
 function selectify_webform_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
@@ -135,6 +144,8 @@ function selectify_webform_form_alter(array &$form, FormStateInterface $form_sta
  *   The selectify helper service.
  * @param string $widget
  *   The widget machine name.
+ *
+ * @phpstan-param array<mixed> $element
  */
 function _selectify_webform_style_select(array &$element, $helper, string $widget): void {
   $widget_classes = $helper->getWidgetClasses();
@@ -172,7 +183,7 @@ function _selectify_webform_style_select(array &$element, $helper, string $widge
   $accent_mode = $isAdmin
     ? ($selectifyConfig->get('admin_accent_color_mode') ?: 'light')
     : ($selectifyConfig->get('accent_color_mode') ?: 'light');
-  if (!empty($accent) && $accent !== 'none' && $accent_mode !== 'none') {
+  if ($accent !== 'none' && $accent_mode !== 'none') {
     $element['#attached']['library'][] = "selectify/selectify-color-{$accent}-{$accent_mode}";
   }
 }
@@ -188,6 +199,8 @@ function _selectify_webform_style_select(array &$element, $helper, string $widge
  *
  * @return bool
  *   TRUE if this is a date-related select, FALSE otherwise.
+ *
+ * @phpstan-param array<mixed> $element
  */
 function _selectify_webform_is_date_select(array $element): bool {
   // Check element attributes for date-related classes.
@@ -247,6 +260,8 @@ function _selectify_webform_is_date_select(array $element): bool {
  *   The selectify helper service.
  * @param string $widget
  *   The widget machine name.
+ *
+ * @phpstan-param array<mixed> $elements
  */
 function _selectify_webform_walk_composites(array &$elements, $helper, string $widget): void {
   foreach (Element::children($elements) as $key) {

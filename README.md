@@ -552,21 +552,22 @@ Full keyboard support for power users and assistive technology:
 
 **Global Keys:**
 - Enter / Space – Opens closed dropdown or selects focused option
-- Escape – Closes open dropdown and returns focus to trigger
-- Tab – Cycles through focusable elements within dropdown
+- Escape – Closes open dropdown and returns focus to the field
+- Tab – Cycles through focusable elements within an open dropdown
 - Shift + Tab – Reverse Tab navigation
 
 **Option Navigation:**
 - Arrow Down – Move focus to next option
 - Arrow Up – Move focus to previous option
+- On a closed dropdown, either arrow opens the list
+- Options hidden by a search are skipped, and moving focus selects nothing
 - Roving tabindex – Only focused option has `tabindex="0"`, others use
   `tabindex="-1"`
 - Circular Navigation – Arrows wrap around at list boundaries
 
 **Tag Removal:**
 - Enter / Space – Removes focused tag in taggable/searchable widgets
-- Focus Management – Returns focus to search input or dropdown trigger after
-  removal
+- Focus Management – Returns focus to the field after removal
 
 **Skip Links:**
 - Dual-List Widget – Includes visually hidden skip link for keyboard users

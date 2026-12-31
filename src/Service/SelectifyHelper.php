@@ -40,6 +40,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
    * Cached result for radio/checkbox config.
    *
    * @var array|false|null
+   *
+   * @phpstan-var array<string, mixed>|false|null
    */
   protected $radioCheckboxConfig = NULL;
 
@@ -94,6 +96,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
    *
    * @return array|false
    *   Array of settings if Selectify should be applied, FALSE otherwise.
+   *
+   * @phpstan-return array<string, mixed>|false
    */
   public function getRadioCheckboxConfig(): array|false {
     if ($this->radioCheckboxConfig !== NULL) {
@@ -128,6 +132,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
    *
    * @return array
    *   An associative array containing Views widget settings.
+   *
+   * @phpstan-return array<string, mixed>
    */
   public function getViewsConfig(): array {
     $config = $this->getConfig();
@@ -272,6 +278,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
    *
    * @return array
    *   An associative array mapping widget names to their library arrays.
+   *
+   * @phpstan-return array<string, string[]>
    */
   public function getWidgetLibraries(): array {
     return [
@@ -312,6 +320,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
    *
    * @return array
    *   An associative array mapping widget names to their CSS classes.
+   *
+   * @phpstan-return array<string, string>
    */
   public function getWidgetClasses(): array {
     return [
@@ -331,6 +341,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
    *
    * @return string
    *   The normalized form ID.
+   *
+   * @phpstan-param array<mixed> $form
    */
   public function normalizeFormId(array $form): string {
     $form_id = $form['#id'] ?? '';
@@ -354,6 +366,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-return array<string, mixed>|false
    */
   public function getFormApiConfig(): array|false {
     $config = $this->getConfig();
@@ -496,22 +510,22 @@ class SelectifyHelper implements SelectifyHelperInterface {
    * {@inheritdoc}
    */
   public function isFormExcluded(string $form_id, array $user_excluded = []): bool {
-    if (empty($form_id) || !is_string($form_id)) {
+    if (empty($form_id)) {
       return FALSE;
     }
 
     // Check hardcoded internal blocklist first.
     foreach ($this->getInternalBlockedFormPatterns() as $pattern) {
-      // phpcs:ignore Drupal.Functions.DiscouragedFunctions.Discouraged
-      if (is_string($pattern) && fnmatch($pattern, $form_id)) {
+      // phpcs:ignore Drupal.Functions.DiscouragedFunctions.Discouraged -- @phpstan-ignore discouragedFunctions.discouragedFunctionCalled
+      if (fnmatch($pattern, $form_id)) {
         return TRUE;
       }
     }
 
     // Check user-defined exclusions.
     foreach ($user_excluded as $pattern) {
-      // phpcs:ignore Drupal.Functions.DiscouragedFunctions.Discouraged
-      if (is_string($pattern) && fnmatch($pattern, $form_id)) {
+      // phpcs:ignore Drupal.Functions.DiscouragedFunctions.Discouraged -- @phpstan-ignore discouragedFunctions.discouragedFunctionCalled
+      if (fnmatch($pattern, $form_id)) {
         return TRUE;
       }
     }
@@ -521,6 +535,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function hasThirdPartySelectLibrary(array $element): bool {
     $attributes = $element['#attributes'] ?? [];
@@ -563,6 +579,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function isSelectHiddenOrDisabled(array $element): bool {
     if (isset($element['#access']) && $element['#access'] === FALSE) {
@@ -579,6 +597,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function isSelectInExcludedContext(array $element): bool {
     $context_classes = [
@@ -607,6 +627,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function shouldSkipSelectElement(array $element): bool {
     return $this->hasThirdPartySelectLibrary($element)
@@ -621,6 +643,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
    *   The Views exposed form array.
    * @param string $widget_name
    *   The widget type name (e.g. 'selectify_dropdown').
+   *
+   * @phpstan-param array<mixed> $form
    */
   public function applyWidgetToForm(array &$form, string $widget_name): void {
     $widget_libraries = $this->getWidgetLibraries();
@@ -647,6 +671,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function isSelectEligibleForStyling(array $element): bool {
     // Skip selects with AJAX callbacks — replacing these breaks
@@ -679,6 +705,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function applyWidgetStyling(array &$element, string $widget, ?string $accent_library): bool {
     $widget_classes = $this->getWidgetClasses();
@@ -707,6 +735,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-return array<array<string, string>>
    */
   public function getCssSelectorRules(): array {
     $config = $this->getConfig();
@@ -740,6 +770,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function elementMatchesCssSelector(array $element, string $key, string $selector): bool {
     // Strip leading "select" tag name if present.
@@ -815,6 +847,8 @@ class SelectifyHelper implements SelectifyHelperInterface {
    *
    * @return string
    *   The resolved attribute value.
+   *
+   * @phpstan-param array<mixed> $element
    */
   private function resolveElementAttribute(array $element, string $attr_name, string $key): string {
     switch ($attr_name) {
@@ -825,7 +859,7 @@ class SelectifyHelper implements SelectifyHelperInterface {
         if (!empty($element['#id']) && is_string($element['#id'])) {
           return $element['#id'];
         }
-        if (is_string($key) && $key !== '') {
+        if ($key !== '') {
           return 'edit-' . str_replace('_', '-', $key);
         }
         return '';
@@ -837,7 +871,7 @@ class SelectifyHelper implements SelectifyHelperInterface {
         if (!empty($element['#name']) && is_string($element['#name'])) {
           return $element['#name'];
         }
-        if (is_string($key) && $key !== '') {
+        if ($key !== '') {
           return $key;
         }
         return '';

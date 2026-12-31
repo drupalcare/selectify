@@ -228,7 +228,7 @@
                   .forEach((opt) => opt.classList.remove('s-hidden'));
                 Drupal.selectify.resetSearchFilter(menu, searchInput);
               },
-              focusTarget: (widget) => widget.querySelector('.dual-available'),
+              focusTarget: () => selectifySelect,
             },
           );
         });

@@ -24,6 +24,8 @@ interface SelectifyHelperInterface {
    *
    * @return array|false
    *   Array of settings if Selectify should be applied, FALSE otherwise.
+   *
+   * @phpstan-return array<string, mixed>|false
    */
   public function getRadioCheckboxConfig(): array|false;
 
@@ -32,6 +34,8 @@ interface SelectifyHelperInterface {
    *
    * @return array
    *   An associative array containing Views widget settings.
+   *
+   * @phpstan-return array<string, mixed>
    */
   public function getViewsConfig(): array;
 
@@ -105,6 +109,8 @@ interface SelectifyHelperInterface {
    *
    * @return array
    *   An associative array mapping widget names to their library arrays.
+   *
+   * @phpstan-return array<string, string[]>
    */
   public function getWidgetLibraries(): array;
 
@@ -113,6 +119,8 @@ interface SelectifyHelperInterface {
    *
    * @return array
    *   An associative array mapping widget names to their CSS classes.
+   *
+   * @phpstan-return array<string, string>
    */
   public function getWidgetClasses(): array;
 
@@ -124,6 +132,8 @@ interface SelectifyHelperInterface {
    *
    * @return string
    *   The normalized form ID.
+   *
+   * @phpstan-param array<mixed> $form
    */
   public function normalizeFormId(array $form): string;
 
@@ -134,6 +144,8 @@ interface SelectifyHelperInterface {
    *   The Views exposed form array.
    * @param string $widget_name
    *   The widget type name (e.g. 'selectify_dropdown').
+   *
+   * @phpstan-param array<mixed> $form
    */
   public function applyWidgetToForm(array &$form, string $widget_name): void;
 
@@ -142,6 +154,8 @@ interface SelectifyHelperInterface {
    *
    * @return array|false
    *   Array of settings if Form API selects are enabled, FALSE otherwise.
+   *
+   * @phpstan-return array<string, mixed>|false
    */
   public function getFormApiConfig(): array|false;
 
@@ -180,6 +194,8 @@ interface SelectifyHelperInterface {
    *
    * @return bool
    *   TRUE if a third-party select library is detected.
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function hasThirdPartySelectLibrary(array $element): bool;
 
@@ -191,6 +207,8 @@ interface SelectifyHelperInterface {
    *
    * @return bool
    *   TRUE if the element should not receive Selectify (hidden/disabled).
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function isSelectHiddenOrDisabled(array $element): bool;
 
@@ -202,6 +220,8 @@ interface SelectifyHelperInterface {
    *
    * @return bool
    *   TRUE if the element is in a context where Selectify should be skipped.
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function isSelectInExcludedContext(array $element): bool;
 
@@ -216,6 +236,8 @@ interface SelectifyHelperInterface {
    *
    * @return bool
    *   TRUE if Selectify should skip this select.
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function shouldSkipSelectElement(array $element): bool;
 
@@ -232,6 +254,8 @@ interface SelectifyHelperInterface {
    *
    * @return bool
    *   TRUE if the select can be styled, FALSE if it should be skipped.
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function isSelectEligibleForStyling(array $element): bool;
 
@@ -251,6 +275,8 @@ interface SelectifyHelperInterface {
    *
    * @return bool
    *   TRUE if styling was applied, FALSE if the widget is invalid.
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function applyWidgetStyling(array &$element, string $widget, ?string $accent_library): bool;
 
@@ -261,6 +287,8 @@ interface SelectifyHelperInterface {
    *
    * @return array
    *   Array of rules, each with 'selector' and 'widget' keys.
+   *
+   * @phpstan-return array<array<string, string>>
    */
   public function getCssSelectorRules(): array;
 
@@ -281,6 +309,8 @@ interface SelectifyHelperInterface {
    *
    * @return bool
    *   TRUE if the element matches the selector.
+   *
+   * @phpstan-param array<mixed> $element
    */
   public function elementMatchesCssSelector(array $element, string $key, string $selector): bool;
 

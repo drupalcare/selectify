@@ -377,6 +377,13 @@
           const itemDiv = document.createElement('div');
           itemDiv.className = 'selectify-selected-one-option dual-item';
           itemDiv.setAttribute('data-value', value);
+          itemDiv.setAttribute('role', 'option');
+          itemDiv.setAttribute('aria-selected', 'true');
+          // Tab reaches the first row; the arrow keys move from there.
+          itemDiv.setAttribute(
+            'tabindex',
+            wrapper.childElementCount ? '-1' : '0',
+          );
 
           const optionLabel = document.createElement('span');
           optionLabel.className = 'option-label';
