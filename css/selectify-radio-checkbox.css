@@ -35,6 +35,7 @@
    ============================================ */
 input.selectify-radio[type="radio"],
 input.selectify-checkbox[type="checkbox"] {
+  all: unset;
   position: relative !important;
   display: inline-block !important;
   overflow: visible !important;
@@ -52,7 +53,6 @@ input.selectify-checkbox[type="checkbox"] {
   vertical-align: middle;
   background: var(--selectify-checkbox-bg) !important;
   box-shadow: inset 0 0 0 0 color-mix(in sRGB, var(--selectify-checkbox-checked-border-color, currentcolor) 16%, transparent) !important;
-  all: unset;
   appearance: none !important;
   -webkit-tap-highlight-color: transparent;
 }

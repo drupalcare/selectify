@@ -70,6 +70,7 @@
 }
 
 .selectify-select {
+  all: unset;
   cursor: pointer;
   transition:
     background 0.2s ease-in-out,
@@ -78,7 +79,6 @@
   box-shadow: none;
   font-size: var(--selectify-ui-font-size, 1em);
   line-height: 1.6;
-  all: unset;
 }
 
 .selectify-radio,

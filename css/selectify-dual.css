@@ -4,12 +4,12 @@
 }
 
 .selectify-select-dual-list {
+  all: unset;
   position: relative;
   display: flex;
   flex-direction: column;
   padding: 12px;
   border-radius: 8px;
-  all: unset;
   inline-size: 100%;
 }
 
