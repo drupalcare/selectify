@@ -330,6 +330,8 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
     $this->widget($field)->find('css', '.remove-tag')->click();
     $this->assertChosen($field, []);
     $this->assertEvents($field, 1);
+    // "- None -" is no choice, so it has no remove button.
+    $this->assertNull($this->widget($field)->find('css', '.remove-tag'));
   }
 
   /**

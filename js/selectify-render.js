@@ -253,7 +253,10 @@
           svg.appendChild(path);
           removeBtn.appendChild(svg);
           itemDiv.appendChild(span);
-          itemDiv.appendChild(removeBtn);
+          // "- Any -" and "- None -" mean no choice: there is nothing to remove.
+          if (!['', 'All', '_none'].includes(value)) {
+            itemDiv.appendChild(removeBtn);
+          }
           wrapper.appendChild(itemDiv);
         }
       });

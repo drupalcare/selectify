@@ -342,6 +342,10 @@
 
             // For single-value fields (maxSelections=1), deselect all other options first
             if (maxSelections === 1 && !isMultiple) {
+              // The same choice again changes nothing: send no change event.
+              if (option.selected) {
+                return;
+              }
               nativeSelect.querySelectorAll('option').forEach((opt) => {
                 if (opt !== option) {
                   opt.selected = false;
@@ -567,6 +571,10 @@
     // For single-value fields (maxSelections=1 or !multiple), deselect all other options first
     const isMultiple = nativeSelect.hasAttribute('multiple');
     if (!isMultiple) {
+      // The same choice again changes nothing, so no change event is sent.
+      if (option.selected) {
+        return;
+      }
       // Deselect all other options
       nativeSelect.querySelectorAll('option').forEach((opt) => {
         if (opt !== option) {
