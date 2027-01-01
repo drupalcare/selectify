@@ -21,7 +21,7 @@
   --selectify-select-focus-border: #1976d2;
   --selectify-select-disabled-bg: #f1f3f5;
   --selectify-select-arrow-color: #607d8b;
-  --selectify-dropdown-shadow: 0 10px 28px -12px rgb(16 24 40 / 18%);
+  --selectify-dropdown-shadow: 0 10px 28px -12px rgb(16, 24, 40, 0.18);
   --selectify-option-hover-bg: #eef4fb;
   --selectify-option-active-bg: #dbe8f7;
 }
@@ -34,8 +34,8 @@ body .wrapper-selectify {
 
 body .selectify-select,
 body .selectify-select * {
-  border-color: var(--selectify-select-border-color, var(--r-border, var(--r-br)));
   color: var(--selectify-select-color, var(--r-text, var(--r-tx)));
+  border-color: var(--selectify-select-border-color, var(--r-border, var(--r-br)));
 }
 
 body .selectify-select .selectify-selected-one-option {
@@ -55,28 +55,28 @@ body .selectify-select .selectify-available-display {
 
 body .selectify-clear-all,
 body .selectify-select .selectify-selected-display {
-  border: 1px solid color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
+  border: 1px solid color-mix(in sRGB, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
 }
 
 body .selectify-select .search-input input {
   margin: 0;
-  border: 1px solid color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
-  border-radius: var(--selectify-select-border-radius, 0.25rem);
-  box-shadow: none !important;
-  background: var(--selectify-select-bg, var(--r-background, var(--r-bg)));
-  color: var(--selectify-select-color, var(--r-text, var(--r-tx)));
-  font-size: 0.875rem;
-  line-height: 1.3;
   transition:
     border-color 120ms ease,
     box-shadow 160ms ease;
+  color: var(--selectify-select-color, var(--r-text, var(--r-tx)));
+  border: 1px solid color-mix(in sRGB, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
+  border-radius: var(--selectify-select-border-radius, 0.25rem);
+  background: var(--selectify-select-bg, var(--r-background, var(--r-bg)));
+  box-shadow: none !important;
+  font-size: 0.875rem;
+  line-height: 1.3;
   padding-block: var(--selectify-search-padding-block-start, 6px) var(--selectify-search-padding-block-end, 6px);
   padding-inline: var(--selectify-search-padding-inline-start, 36px) var(--selectify-search-padding-inline-end, 10px);
 }
 
 body .dual-available,
 body .dual-selected {
-  border: 1px solid color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
+  border: 1px solid color-mix(in sRGB, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
   background: var(--selectify-select-bg, var(--r-background, var(--r-bg)));
 }
 
@@ -86,12 +86,12 @@ body .selectify-select .selectify-available-display {
 }
 
 body .selectify-select .search-input + .selectify-selected-one-option {
-  border-block-start: 1px solid color-mix(in srgb, color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor)) 40%, transparent);
+  border-block-start: 1px solid color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor)) 40%, transparent);
 }
 
 /* Focus (Rail & Halo): ring outside the widget, inset ring inside the menu. */
 body .selectify-select:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  outline: 2px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   outline-offset: 2px;
 }
 
@@ -101,38 +101,38 @@ body .selectify-select:focus:not(:focus-visible) {
 
 body .selectify-select .search-input input:focus,
 body .selectify-select .search-input input:focus-visible {
-  border-color: color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
-  outline: 2px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  border-color: color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  outline: 2px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   outline-offset: 0;
-  box-shadow: 0 0 0 5px color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent) !important;
+  box-shadow: 0 0 0 5px color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent) !important;
 }
 
 body .selectify-select .selectify-available-display *:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  outline: 2px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   outline-offset: -2px;
 }
 
 body .selectify-select:disabled {
+  cursor: not-allowed;
   border-color: var(--selectify-select-border-color, var(--r-border, var(--r-br)));
   background: var(--selectify-select-disabled-bg, var(--r-background, var(--r-bg)));
-  cursor: not-allowed;
 }
 
 body .selectify-available-one-option {
-  background: var(--selectify-select-bg, var(--r-background, var(--r-bg)));
   color: var(--selectify-select-color, var(--r-text, var(--r-tx)));
   border-block-end: 0;
+  background: var(--selectify-select-bg, var(--r-background, var(--r-bg)));
 }
 
 body .selectify-selected-display:hover {
-  border-color: color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  border-color: color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   background: var(--selectify-select-hover-bg, var(--r-background, var(--r-bg)));
 }
 
 body .selectify-clear-all:hover,
 body .selectify-available-one-option:hover,
 body .selectify-selected-one-option.dual-item:hover {
-  border-color: color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  border-color: color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   background: var(--selectify-select-hover-bg, var(--r-background, var(--r-bg)));
 }
 
@@ -151,18 +151,18 @@ body .selectify-available-one-option.s-selected * {
 }
 
 .selectify-select:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  outline: 2px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   outline-offset: 2px;
 }
 
 .selectify-available-one-option:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  outline: 2px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   outline-offset: -2px;
   background: var(--selectify-option-hover-bg);
 }
 
 .selectify-selected-display:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  outline: 2px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   outline-offset: 2px;
 }
 
@@ -177,7 +177,7 @@ body .selectify svg {
   /* The first line is the fallback for browsers without color-mix(). */
   /* stylelint-disable-next-line declaration-block-no-duplicate-properties */
   fill: var(--selectify-select-arrow-color);
-  fill: color-mix(in srgb, var(--selectify-select-arrow-color, currentColor) 70%, var(--selectify-select-color, currentColor));
+  fill: color-mix(in sRGB, var(--selectify-select-arrow-color, currentColor) 70%, var(--selectify-select-color, currentColor));
 }
 
 /* ============================================

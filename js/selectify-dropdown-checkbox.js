@@ -97,6 +97,12 @@
         checkbox.click();
       }
     });
+    // The checkboxes only draw the choice; see the change listener below.
+    dropdownMenu.addEventListener('input', (event) => {
+      if (event.target.matches('input[type="checkbox"]')) {
+        event.stopPropagation();
+      }
+    });
     // Handle checkbox selection within the dropdown.
     dropdownMenu.addEventListener('change', (event) => {
       if (
@@ -104,6 +110,9 @@
           '.selectify-available-one-option input[type="checkbox"]',
         )
       ) {
+        // The select announces the choice. A filter that submits itself would
+        // take the checkbox's own event as a second one.
+        event.stopPropagation();
         const optionValue = event.target.value;
         const correspondingOption = nativeSelect.querySelector(
           `option[value="${optionValue}"]`,
@@ -135,7 +144,6 @@
           selectedDisplay,
           clearAllButton,
         );
-        nativeSelect.dispatchEvent(new Event('change'));
       }
     });
     // Handle "Clear All" functionality.

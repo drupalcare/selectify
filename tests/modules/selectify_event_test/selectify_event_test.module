@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * @file
+ * Hook implementations for the Selectify event fixture module.
+ */
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * @phpstan-param array<mixed> $attachments
+ */
+function selectify_event_test_page_attachments(array &$attachments): void {
+  $attachments['#attached']['library'][] = 'selectify_event_test/counter';
+}

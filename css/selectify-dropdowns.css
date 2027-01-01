@@ -2,13 +2,13 @@
 .selectify-select-dropdowns {
   position: relative;
   display: flex;
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  text-align: start;
   align-items: center;
   justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  text-align: start;
+  border: none;
+  border-radius: 0;
   inline-size: auto;
   min-inline-size: 230px;
   max-inline-size: fit-content;
@@ -17,21 +17,21 @@
 /* Selected Options Display */
 .selectify-select-dropdowns .selectify-selected-display {
   display: flex;
-  min-inline-size: 230px;
-  min-block-size: var(--selectify-ui-field-height, 2.75em);
-  padding: var(--selectify-select-padding);
   flex-grow: 0;
   align-items: center;
   justify-content: end;
+  padding: var(--selectify-select-padding);
+  min-inline-size: 230px;
+  min-block-size: var(--selectify-ui-field-height, 2.75em);
   gap: 0.5rem;
 }
 
 /* Selected Option Item */
 .selectify-select-dropdowns .selectify-selected-options {
   display: flex;
-  inline-size: calc(100% - 30px);
-  flex-grow: 1;
   flex-wrap: wrap;
+  flex-grow: 1;
+  inline-size: calc(100% - 30px);
   gap: 0.375rem;
   margin-inline: 0 26px;
 }
@@ -39,37 +39,37 @@
 /* Individual Selected Item */
 .selectify-select-dropdowns .selectify-selected-one-option {
   display: flex;
+  align-items: center;
   padding: 0.125em 0.75em;
   padding-inline-end: 8px;
+  vertical-align: 0.125em;
   border: 1px solid var(--selectify-select-border-color, var(--r-border, var(--r-br)));
   border-radius: 0.75rem;
   font-size: 0.75rem;
   font-weight: 525;
-  font-variation-settings: initial;
   line-height: 1.2;
-  vertical-align: 0.125em;
-  align-items: center;
+  font-variation-settings: initial;
   gap: 0.125rem;
 }
 
 /* Remove Tag Button */
 .selectify-select-dropdowns .remove-tag {
   display: flex;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-  transition: background-color 120ms ease;
   align-items: center;
   justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+  border: none;
+  background: none;
 }
 
 /* Dropdown Arrow */
 .selectify-select-dropdowns .selectify-dorpdown-arrow {
   display: inline-flex;
-  inline-size: 26px;
-  cursor: pointer;
   align-items: center;
+  cursor: pointer;
+  inline-size: 26px;
 }
 
 .selectify-select-dropdowns .selectify-dorpdown-arrow svg {
@@ -113,15 +113,15 @@
 /* Available Option Item */
 .selectify-select-dropdowns .selectify-available-one-option {
   display: flex;
+  align-items: center;
   padding: 0.5rem 0.75rem;
-  font-size: var(--selectify-ui-font-size, 1em);
-  font-weight: normal;
-  line-height: 1;
   cursor: pointer;
   transition:
     background-color 120ms ease,
     box-shadow 120ms ease;
-  align-items: center;
+  font-size: var(--selectify-ui-font-size, 1em);
+  font-weight: normal;
+  line-height: 1;
 }
 
 .checkbox.selectify-select-dropdowns .selectify-available-one-option {
@@ -174,13 +174,13 @@ html[dir="rtl"] .selectify-select-dropdowns .selectify-dorpdown-arrow {
 
 /* Field. */
 body .selectify-select.selectify-select-dropdowns .selectify-selected-display {
-  min-block-size: var(--selectify-ui-field-height, 2.75em);
-  border: 1px solid color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--selectify-select-color, currentColor) 4%, transparent);
   transition:
     border-color 120ms ease,
     box-shadow 160ms ease,
     background-color 120ms ease;
+  border: 1px solid color-mix(in sRGB, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
+  box-shadow: inset 0 1px 0 color-mix(in sRGB, var(--selectify-select-color, currentColor) 4%, transparent);
+  min-block-size: var(--selectify-ui-field-height, 2.75em);
   gap: 0.5rem;
 }
 
@@ -189,7 +189,7 @@ body .selectify-select.selectify-select-dropdowns .selectify-selected-options {
 }
 
 body .selectify-select.selectify-select-dropdowns .selectify-selected-display:hover {
-  border-color: color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  border-color: color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
 }
 
 /* Keyboard focus: the field wears the ring and halo; the combobox draws nothing. */
@@ -200,23 +200,23 @@ body .selectify-select.selectify-select-dropdowns:focus-visible {
 }
 
 body .selectify-select.selectify-select-dropdowns:focus-visible .selectify-selected-display {
-  outline: 2px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  outline: 2px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   outline-offset: 2px;
-  box-shadow: 0 0 0 6px color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent);
 }
 
 /* Open: field and menu read as one sheet, with the same halo as focus. */
 body .selectify-select.selectify-select-dropdowns.selectify-opened .selectify-selected-display {
-  border-color: color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
-  box-shadow: 0 0 0 6px color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent);
+  border-color: color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  box-shadow: 0 0 0 6px color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent);
 }
 
 body .selectify-select.selectify-select-dropdowns.selectify-opened.opens-down .selectify-selected-display {
-  border-block-end-color: color-mix(in srgb, color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor)) 40%, transparent);
+  border-block-end-color: color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor)) 40%, transparent);
 }
 
 body .selectify-select.selectify-select-dropdowns.selectify-opened.opens-up .selectify-selected-display {
-  border-block-start-color: color-mix(in srgb, color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor)) 40%, transparent);
+  border-block-start-color: color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor)) 40%, transparent);
 }
 
 /* Single value: plain text, never a chip. */
@@ -259,12 +259,12 @@ body .selectify-select.selectify-select-dropdowns[aria-disabled="true"] {
 
 body .selectify-select.selectify-select-dropdowns.selectify-disabled .selectify-selected-display,
 body .selectify-select.selectify-select-dropdowns[aria-disabled="true"] .selectify-selected-display {
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
-  box-shadow: none;
-  background: var(--selectify-select-disabled-bg, var(--r-background, var(--r-bg)));
-  color: color-mix(in srgb, var(--selectify-select-color, currentColor) 60%, transparent);
   cursor: not-allowed;
+  color: color-mix(in sRGB, var(--selectify-select-color, currentColor) 60%, transparent);
+  border-style: dashed;
+  border-color: color-mix(in sRGB, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
+  background: var(--selectify-select-disabled-bg, var(--r-background, var(--r-bg)));
+  box-shadow: none;
 }
 
 /* Error: a stronger line plus a glyph, so the state is not color alone. */
@@ -277,9 +277,9 @@ body .form-item--error .selectify-select.selectify-select-dropdowns .selectify-s
 body .selectify-select.selectify-select-dropdowns[aria-invalid="true"] .selectify-selected-display::before,
 body .wrapper-selectify.error > .selectify-select.selectify-select-dropdowns .selectify-selected-display::before,
 body .form-item--error .selectify-select.selectify-select-dropdowns .selectify-selected-display::before {
-  background: var(--selectify-checkbox-invalid-border-color, currentColor);
   flex: none;
   content: "";
+  background: var(--selectify-checkbox-invalid-border-color, currentColor);
   inline-size: 16px;
   block-size: 16px;
   mask: url("../icons/error.svg") center / contain no-repeat;
@@ -288,12 +288,12 @@ body .form-item--error .selectify-select.selectify-select-dropdowns .selectify-s
 /* Menu sheet, fused to the field (one border, one shadow). */
 body .selectify-select.selectify-select-dropdowns .selectify-available-display {
   padding: 4px;
-  border: 1px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  border: 1px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   box-shadow:
     var(--selectify-dropdown-shadow, 0 0 transparent),
-    0 6px 0 0 color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent),
-    6px 0 0 0 color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent),
-    -6px 0 0 0 color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent);
+    0 6px 0 0 color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent),
+    6px 0 0 0 color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent),
+    -6px 0 0 0 color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent);
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
@@ -306,9 +306,9 @@ body .selectify-select.selectify-select-dropdowns.opens-up .selectify-available-
   border-block-end-width: 0;
   box-shadow:
     var(--selectify-dropdown-shadow, 0 0 transparent),
-    0 -6px 0 0 color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent),
-    6px 0 0 0 color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent),
-    -6px 0 0 0 color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent);
+    0 -6px 0 0 color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent),
+    6px 0 0 0 color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent),
+    -6px 0 0 0 color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 22%, transparent);
 }
 
 /* Menu enter: fade, 4px slide and a slight scale from the field edge. */
@@ -342,46 +342,46 @@ body .selectify-select.selectify-select-dropdowns.opens-up .selectify-available-
    single-choice lists override below), no separators, rounded and inset by the
    sheet padding. */
 body .selectify-select.selectify-select-dropdowns .selectify-available-one-option {
-  min-block-size: var(--selectify-ui-row-height-check, 2.25em);
-  padding-block: 0.5rem;
-  padding-inline: var(--selectify-ui-pad-inline, 0.75em);
-  border: 0;
-  border-radius: var(--selectify-ui-radius, calc(var(--selectify-select-border-radius, 0.25rem) * 1.5));
-  line-height: 1.3;
   transition:
     background-color 120ms ease,
     box-shadow 120ms ease,
     color 120ms ease;
+  border: 0;
+  border-radius: var(--selectify-ui-radius, calc(var(--selectify-select-border-radius, 0.25rem) * 1.5));
+  line-height: 1.3;
+  min-block-size: var(--selectify-ui-row-height-check, 2.25em);
+  padding-block: 0.5rem;
+  padding-inline: var(--selectify-ui-pad-inline, 0.75em);
   gap: var(--selectify-ui-gap, 0.625em);
 }
 
 /* Hover and keyboard: hover fill plus a half-strength rail. */
 body .selectify-select.selectify-select-dropdowns .selectify-available-one-option:hover,
 body .selectify-select.selectify-select-dropdowns .selectify-available-one-option:focus-visible {
-  box-shadow: inset 3px 0 0 color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 50%, transparent);
   background: var(--selectify-option-hover-bg, var(--r-background, var(--r-bg)));
+  box-shadow: inset 3px 0 0 color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 50%, transparent);
 }
 
 html[dir="rtl"] body .selectify-select.selectify-select-dropdowns .selectify-available-one-option:hover,
 html[dir="rtl"] body .selectify-select.selectify-select-dropdowns .selectify-available-one-option:focus-visible {
-  box-shadow: inset -3px 0 0 color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 50%, transparent);
+  box-shadow: inset -3px 0 0 color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 50%, transparent);
 }
 
 body .selectify-select.selectify-select-dropdowns .selectify-available-one-option:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  outline: 2px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   outline-offset: -2px;
 }
 
 /* Selected: full rail, active fill, weight 600 (shape cue, not color alone). */
 body .selectify-select.selectify-select-dropdowns .selectify-available-one-option.s-selected,
 body .selectify-select.selectify-select-dropdowns .selectify-available-one-option[aria-selected="true"] {
-  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   background: var(--selectify-option-active-bg, var(--r-background, var(--r-bg)));
+  box-shadow: inset 3px 0 0 color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
 }
 
 html[dir="rtl"] body .selectify-select.selectify-select-dropdowns .selectify-available-one-option.s-selected,
 html[dir="rtl"] body .selectify-select.selectify-select-dropdowns .selectify-available-one-option[aria-selected="true"] {
-  box-shadow: inset -3px 0 0 color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  box-shadow: inset -3px 0 0 color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
 }
 
 body .selectify-select.selectify-select-dropdowns .selectify-available-one-option.s-selected,
@@ -413,18 +413,18 @@ body .selectify-select.selectify-dropdown-searchable-widget .selectify-available
 body .selectify-select.selectify-dropdown-widget .selectify-available-one-option.s-selected::after,
 body .selectify-select.selectify-dropdown-searchable-widget .selectify-available-one-option.s-selected::after,
 body .selectify-select.selectify-dropdown-tags-widget .selectify-available-one-option.s-selected::after {
-  background: color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   flex: none;
+  margin-inline-start: auto;
   content: "";
+  background: color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   inline-size: 18px;
   block-size: 18px;
-  margin-inline-start: auto;
   mask: url("../icons/check.svg") center / contain no-repeat;
 }
 
 /* Rows the dropdown checkbox disables at the selection limit. */
 body .selectify-select.selectify-dropdown-checkbox-widget .selectify-available-one-option[aria-disabled="true"] {
-  color: color-mix(in srgb, var(--selectify-select-color, currentColor) 60%, transparent);
+  color: color-mix(in sRGB, var(--selectify-select-color, currentColor) 60%, transparent);
 }
 
 /* Search field: first in the sheet, sticky, divided from the options. */
@@ -434,7 +434,7 @@ body .selectify-select.selectify-select-dropdowns .selectify-available-display .
   z-index: 1;
   margin-block-end: 4px;
   padding-block-end: 4px;
-  border-block-end: 1px solid color-mix(in srgb, color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor)) 40%, transparent);
+  border-block-end: 1px solid color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor)) 40%, transparent);
   background: var(--selectify-select-bg, var(--r-background, var(--r-bg)));
 }
 
@@ -467,27 +467,27 @@ body .selectify-select.selectify-select-dropdowns .search-input > .manage-search
 
 /* Footer: sticky at the bottom of the sheet on a hairline. */
 body .selectify-select.selectify-select-dropdowns .options-inner .selectify-select-footer {
-  inset-block-end: -4px;
   z-index: 1;
-  margin-block-start: 4px;
-  padding-block: 6px 2px;
-  border-block-start: 1px solid color-mix(in srgb, color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor)) 40%, transparent);
   justify-content: flex-end;
+  margin-block-start: 4px;
+  border-block-start: 1px solid color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor)) 40%, transparent);
+  inset-block-end: -4px;
+  padding-block: 6px 2px;
 }
 
 /* Tags: 28px pills tinted from the ring (not the dropdown checkbox summary). */
 body .selectify-select.selectify-select-dropdowns[data-multiple="true"]:not(.selectify-dropdown-checkbox-widget) .selectify-selected-options .selectify-selected-one-option {
-  min-block-size: 28px;
-  padding-block: 0;
-  padding-inline: 10px 2px;
-  border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 35%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 14%, transparent);
+  animation: selectify-chip-in 120ms ease;
   color: var(--selectify-select-color, currentColor);
+  border: 1px solid color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 14%, transparent);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.25;
-  animation: selectify-chip-in 120ms ease;
+  min-block-size: 28px;
+  padding-block: 0;
+  padding-inline: 10px 2px;
   gap: 2px;
 }
 
@@ -503,9 +503,9 @@ body .selectify-select.selectify-select-dropdowns[data-multiple="true"]:not(.sel
 
 /* Remove button: a 24px round target, icon in the chip text color. */
 body .selectify-select.selectify-select-dropdowns .remove-tag {
-  border-radius: 50%;
-  color: inherit;
   flex: none;
+  color: inherit;
+  border-radius: 50%;
   inline-size: 24px;
   block-size: 24px;
   margin-block: -2px;
@@ -514,21 +514,21 @@ body .selectify-select.selectify-select-dropdowns .remove-tag {
 body .selectify-select.selectify-select-dropdowns .remove-tag svg {
   inline-size: 14px;
   block-size: 14px;
-  fill: currentcolor;
+  fill: currentColor;
 }
 
 body .selectify-select.selectify-select-dropdowns .remove-tag:hover {
-  background: color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 18%, transparent);
+  background: color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 18%, transparent);
 }
 
 body .selectify-select.selectify-select-dropdowns .remove-tag:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  outline: 2px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   outline-offset: 1px;
-  background: color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 18%, transparent);
+  background: color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 18%, transparent);
 }
 
 /* 390px: the field takes the full width and the sheet stays inside the screen. */
-@media (width <= 36rem) {
+@media (max-width: 36rem) {
   body .wrapper-selectify:not(.views-exposed-form__item):has(> .selectify-select-dropdowns) {
     display: block;
   }

@@ -4,13 +4,13 @@
 }
 
 .selectify-select-dual-list {
-  all: unset;
   position: relative;
   display: flex;
-  inline-size: 100%;
+  flex-direction: column;
   padding: 12px;
   border-radius: 8px;
-  flex-direction: column;
+  all: unset;
+  inline-size: 100%;
 }
 
 .dual-container {
@@ -25,14 +25,14 @@
 .dual-selected {
   display: flex;
   overflow-y: auto;
+  flex: 1;
+  flex-direction: column;
+  padding: 12px;
+  transition: border-color 0.2s ease-in-out;
+  border-radius: 0.25rem;
   min-inline-size: 180px;
   min-block-size: 15rem;
   max-block-size: 500px;
-  padding: 12px;
-  border-radius: 0.25rem;
-  transition: border-color 0.2s ease-in-out;
-  flex: 1;
-  flex-direction: column;
 }
 
 /* Keep the focused option clear of the sticky search field. */
@@ -44,12 +44,12 @@
   position: sticky;
   z-index: 1;
   display: flex;
+  align-items: center;
   margin: 0 auto;
   padding: 0;
-  background: transparent !important;
-  align-items: center;
-  inset-block-start: 0;
   padding-block-end: 12px;
+  background: transparent !important;
+  inset-block-start: 0;
   inline-size: 100%;
 }
 
@@ -58,10 +58,9 @@
 }
 
 body .selectify-select .dual-search-input input {
-  width: 100%;
-
   --selectify-search-padding-inline-start: 32px;
 
+  width: 100%;
   margin: 0;
 }
 
@@ -76,15 +75,15 @@ body .selectify-select .dual-search-input input {
 
 .dual-item {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: 4px 8px;
-  font-size: 0.875rem;
-  line-height: 1.2;
   cursor: pointer;
   transition:
     background-color 120ms ease,
     border-color 120ms ease;
-  align-items: center;
-  justify-content: space-between;
+  font-size: 0.875rem;
+  line-height: 1.2;
 }
 
 .dual-item > * {
@@ -107,14 +106,14 @@ body .dual-available-arrow {
 }
 
 .selectify-selected-one-option.dual-item {
+  flex-direction: row-reverse;
   margin-block-end: 2px;
   border: 1px solid var(--selectify-select-border-color, transparent);
+  border-inline-start: none;
   border-start-start-radius: var(--selectify-dual-selected-radius-start-start, 24px);
   border-start-end-radius: var(--selectify-dual-selected-radius-start-end, 0);
   border-end-end-radius: var(--selectify-dual-selected-radius-end-end, 0);
   border-end-start-radius: var(--selectify-dual-selected-radius-end-start, 24px);
-  flex-direction: row-reverse;
-  border-inline-start: none;
 }
 
 /* RTL: swap pill radii so selected is rounded on the other side */
@@ -139,21 +138,21 @@ html[dir="rtl"] .dual-available-option .dual-available-arrow {
   transform: rotate(180deg);
 }
 
-@media (width >=62rem) {
+@media (min-width: 62rem) {
   .dual-available,
   .dual-selected {
     min-inline-size: 220px;
   }
 }
 
-@media (width >=75rem) {
+@media (min-width: 75rem) {
   .dual-available,
   .dual-selected {
     min-inline-size: 330px;
   }
 }
 
-@media (width <=47.9988rem) {
+@media (max-width: 47.9988rem) {
   .dual-container .dual-available .dual-available-arrow,
   .dual-container .dual-selected .dual-selected-arrow {
     transform: rotate(90deg);
@@ -190,19 +189,19 @@ body .selectify-select.selectify-select-dual-list .dual-container {
 
 body .selectify-select.selectify-select-dual-list .dual-available,
 body .selectify-select.selectify-select-dual-list .dual-selected {
-  min-block-size: 15rem;
   padding: 6px;
-  border: 1px solid color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
-  box-shadow: none;
+  border: 1px solid color-mix(in sRGB, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
   background: var(--selectify-select-bg, var(--r-background, var(--r-bg)));
+  box-shadow: none;
+  min-block-size: 15rem;
 }
 
 body .selectify-select.selectify-select-dual-list .dual-selected {
-  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  box-shadow: inset 3px 0 0 color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
 }
 
 html[dir="rtl"] body .selectify-select.selectify-select-dual-list .dual-selected {
-  box-shadow: inset -3px 0 0 color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  box-shadow: inset -3px 0 0 color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
 }
 
 /* Search. */
@@ -243,12 +242,12 @@ body .selectify-select.selectify-select-dual-list .dual-item {
 }
 
 body .selectify-select.selectify-select-dual-list .dual-item:hover {
-  border-color: color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  border-color: color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   background: var(--selectify-select-hover-bg, var(--r-background, var(--r-bg)));
 }
 
 body .selectify-select.selectify-select-dual-list .dual-item:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  outline: 2px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   outline-offset: -2px;
 }
 
@@ -259,14 +258,14 @@ body .selectify-select.selectify-select-dual-list .dual-item .option-label {
 /* Move arrow: a 24px round button look, quiet at rest. */
 body .selectify-select.selectify-select-dual-list .dual-available-arrow,
 body .selectify-select.selectify-select-dual-list .dual-selected-arrow {
-  border-radius: 50%;
-  opacity: 0.4;
-  transition:
-    opacity 120ms ease,
-    background-color 120ms ease;
   flex: none;
   align-items: center;
   justify-content: center;
+  transition:
+    opacity 120ms ease,
+    background-color 120ms ease;
+  opacity: 0.4;
+  border-radius: 50%;
   inline-size: 24px;
   block-size: 24px;
 }
@@ -282,12 +281,12 @@ body .selectify-select.selectify-select-dual-list .dual-item:hover .dual-availab
 body .selectify-select.selectify-select-dual-list .dual-item:hover .dual-selected-arrow,
 body .selectify-select.selectify-select-dual-list .dual-item:focus-visible .dual-available-arrow,
 body .selectify-select.selectify-select-dual-list .dual-item:focus-visible .dual-selected-arrow {
-  background: color-mix(in srgb, color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 14%, transparent);
   opacity: 1;
+  background: color-mix(in sRGB, color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor)) 14%, transparent);
 }
 
 /* The arrow nudges toward the other list (side by side only). */
-@media (width >= 48rem) {
+@media (min-width: 48rem) {
   body .selectify-select.selectify-select-dual-list .dual-item:hover .dual-available-arrow svg {
     translate: 2px 0;
   }

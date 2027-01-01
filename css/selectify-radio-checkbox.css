@@ -35,25 +35,25 @@
    ============================================ */
 input.selectify-radio[type="radio"],
 input.selectify-checkbox[type="checkbox"] {
-  all: unset;
   position: relative !important;
   display: inline-block !important;
   overflow: visible !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  box-shadow: inset 0 0 0 0 color-mix(in srgb, var(--selectify-checkbox-checked-border-color, currentcolor) 16%, transparent) !important;
+  flex: none !important;
   box-sizing: border-box !important;
-  background: var(--selectify-checkbox-bg) !important;
-  vertical-align: middle;
+  margin: 0 !important;
+  margin-inline-end: 8px !important;
+  padding: 0 !important;
   cursor: pointer;
   transition:
     border-color 200ms ease,
     box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
     scale 120ms ease,
     opacity 200ms ease !important;
-  flex: none !important;
+  vertical-align: middle;
+  background: var(--selectify-checkbox-bg) !important;
+  box-shadow: inset 0 0 0 0 color-mix(in sRGB, var(--selectify-checkbox-checked-border-color, currentcolor) 16%, transparent) !important;
+  all: unset;
   appearance: none !important;
-  margin-inline-end: 8px !important;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -82,22 +82,22 @@ input.selectify-checkbox[type="checkbox"] {
 /* Checked: the accent floods in from the edges. */
 input.selectify-radio[type="radio"]:checked,
 input.selectify-checkbox[type="checkbox"]:checked {
-  border-color: color-mix(in srgb, var(--selectify-checkbox-checked-border-color, currentcolor) 70%, currentcolor) !important;
-  box-shadow: inset 0 0 0 2rem color-mix(in srgb, var(--selectify-checkbox-checked-border-color, currentcolor) 16%, transparent) !important;
+  border-color: color-mix(in sRGB, var(--selectify-checkbox-checked-border-color, currentcolor) 70%, currentColor) !important;
   background: var(--selectify-checkbox-checked-bg) !important;
+  box-shadow: inset 0 0 0 2rem color-mix(in sRGB, var(--selectify-checkbox-checked-border-color, currentcolor) 16%, transparent) !important;
 }
 
 /* Hover: the line firms up. No movement. */
 input.selectify-radio[type="radio"]:hover:not(:checked, :disabled, [aria-invalid="true"]),
 input.selectify-checkbox[type="checkbox"]:hover:not(:checked, :disabled, [aria-invalid="true"]) {
-  border-color: color-mix(in srgb, var(--selectify-checkbox-hover-border-color) 60%, currentcolor) !important;
+  border-color: color-mix(in sRGB, var(--selectify-checkbox-hover-border-color) 60%, currentColor) !important;
   background: var(--selectify-checkbox-hover-bg) !important;
 }
 
 /* Pressed while unchecked. */
 input.selectify-radio[type="radio"]:active:not(:checked, :disabled, [aria-invalid="true"]),
 input.selectify-checkbox[type="checkbox"]:active:not(:checked, :disabled, [aria-invalid="true"]) {
-  border-color: color-mix(in srgb, var(--selectify-checkbox-active-border-color) 70%, currentcolor) !important;
+  border-color: color-mix(in sRGB, var(--selectify-checkbox-active-border-color) 70%, currentColor) !important;
   background: var(--selectify-checkbox-active-bg) !important;
 }
 
@@ -109,48 +109,48 @@ input.selectify-checkbox[type="checkbox"]::before {
   position: absolute !important;
   z-index: 1;
   display: block !important;
-  border: none !important;
-  box-shadow: 0 1px 2px color-mix(in srgb, currentcolor 30%, transparent) !important;
-  background: color-mix(in srgb, var(--selectify-checkbox-border-color) 45%, currentcolor) !important;
-  transform: none !important;
-  clip-path: none !important;
   content: "" !important;
+  transform: none !important;
+  transform-origin: left center !important;
+  border: none !important;
+  background: color-mix(in sRGB, var(--selectify-checkbox-border-color) 45%, currentColor) !important;
+  box-shadow: 0 1px 2px color-mix(in sRGB, currentColor 30%, transparent) !important;
+  clip-path: none !important;
   mask-image: none !important;
   inset-block: 0 auto !important;
   inset-inline: 0 auto !important;
-  transform-origin: left center !important;
   scale: 1 1 !important;
   will-change: translate, scale;
 }
 
 input.selectify-radio[type="radio"]::before {
   margin: var(--selectify-radio-circle-margin) !important;
-  inline-size: var(--selectify-radio-circle-size) !important;
-  block-size: var(--selectify-radio-circle-size) !important;
-  border-radius: var(--selectify-radio-circle-radius) !important;
-  translate: var(--selectify-radio-circle-translate-unchecked) 0 !important;
   transition:
     translate var(--selectify-radio-transition-speed) cubic-bezier(0.22, 1, 0.36, 1),
     scale var(--selectify-radio-transition-speed) cubic-bezier(0.22, 1, 0.36, 1),
     background-color 200ms ease !important;
+  border-radius: var(--selectify-radio-circle-radius) !important;
+  inline-size: var(--selectify-radio-circle-size) !important;
+  block-size: var(--selectify-radio-circle-size) !important;
+  translate: var(--selectify-radio-circle-translate-unchecked) 0 !important;
 }
 
 input.selectify-checkbox[type="checkbox"]::before {
   margin: var(--selectify-checkbox-circle-margin) !important;
-  inline-size: var(--selectify-checkbox-circle-size) !important;
-  block-size: var(--selectify-checkbox-circle-size) !important;
-  border-radius: var(--selectify-checkbox-circle-radius) !important;
-  translate: var(--selectify-checkbox-circle-translate-unchecked) 0 !important;
   transition:
     translate var(--selectify-checkbox-transition-speed) cubic-bezier(0.22, 1, 0.36, 1),
     scale var(--selectify-checkbox-transition-speed) cubic-bezier(0.22, 1, 0.36, 1),
     background-color 200ms ease !important;
+  border-radius: var(--selectify-checkbox-circle-radius) !important;
+  inline-size: var(--selectify-checkbox-circle-size) !important;
+  block-size: var(--selectify-checkbox-circle-size) !important;
+  translate: var(--selectify-checkbox-circle-translate-unchecked) 0 !important;
 }
 
 input.selectify-radio[type="radio"]:checked::before,
 input.selectify-checkbox[type="checkbox"]:checked::before {
-  background: color-mix(in srgb, var(--selectify-checkbox-checked-border-color, currentcolor) 70%, currentcolor) !important;
   transform-origin: right center !important;
+  background: color-mix(in sRGB, var(--selectify-checkbox-checked-border-color, currentcolor) 70%, currentColor) !important;
 }
 
 input.selectify-radio[type="radio"]:checked::before {
@@ -206,11 +206,11 @@ input.selectify-checkbox[type="checkbox"]::after {
   position: absolute !important;
   z-index: 2;
   display: block !important;
-  background: var(--selectify-checkbox-bg) !important;
-  opacity: 0 !important;
+  content: "" !important;
   transform: none !important;
   pointer-events: none;
-  content: "" !important;
+  opacity: 0 !important;
+  background: var(--selectify-checkbox-bg) !important;
   inset-block-start: 50% !important;
   inset-inline-end: auto !important;
   scale: 1 !important;
@@ -311,15 +311,15 @@ input.selectify-checkbox[type="checkbox"]:focus-visible {
   outline: 2px solid var(--selectify-checkbox-focus, color-mix(in srgb, var(--selectify-checkbox-checked-border-color, currentcolor) 65%, currentColor)) !important;
   outline-offset: 2px !important;
   box-shadow:
-    inset 0 0 0 0 color-mix(in srgb, var(--selectify-checkbox-checked-border-color, currentcolor) 16%, transparent),
-    0 0 0 6px color-mix(in srgb, var(--selectify-checkbox-focus, color-mix(in srgb, var(--selectify-checkbox-checked-border-color, currentcolor) 65%, currentColor)) 22%, transparent) !important;
+    inset 0 0 0 0 color-mix(in sRGB, var(--selectify-checkbox-checked-border-color, currentcolor) 16%, transparent),
+    0 0 0 6px color-mix(in sRGB, var(--selectify-checkbox-focus, color-mix(in srgb, var(--selectify-checkbox-checked-border-color, currentcolor) 65%, currentColor)) 22%, transparent) !important;
 }
 
 input.selectify-radio[type="radio"]:checked:focus-visible,
 input.selectify-checkbox[type="checkbox"]:checked:focus-visible {
   box-shadow:
-    inset 0 0 0 2rem color-mix(in srgb, var(--selectify-checkbox-checked-border-color, currentcolor) 16%, transparent),
-    0 0 0 6px color-mix(in srgb, var(--selectify-checkbox-focus, color-mix(in srgb, var(--selectify-checkbox-checked-border-color, currentcolor) 65%, currentColor)) 22%, transparent) !important;
+    inset 0 0 0 2rem color-mix(in sRGB, var(--selectify-checkbox-checked-border-color, currentcolor) 16%, transparent),
+    0 0 0 6px color-mix(in sRGB, var(--selectify-checkbox-focus, color-mix(in srgb, var(--selectify-checkbox-checked-border-color, currentcolor) 65%, currentColor)) 22%, transparent) !important;
 }
 
 /* ============================================
@@ -327,17 +327,17 @@ input.selectify-checkbox[type="checkbox"]:checked:focus-visible {
    ============================================ */
 input.selectify-radio[type="radio"]:disabled,
 input.selectify-checkbox[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5 !important;
   border-style: dashed !important;
   border-color: var(--selectify-checkbox-disabled-border-color) !important;
   background: var(--selectify-checkbox-disabled-bg) !important;
-  cursor: not-allowed;
-  opacity: 0.5 !important;
 }
 
 input.selectify-radio[type="radio"]:disabled::before,
 input.selectify-checkbox[type="checkbox"]:disabled::before {
-  box-shadow: none !important;
   background: var(--selectify-checkbox-disabled-circle) !important;
+  box-shadow: none !important;
 }
 
 input.selectify-radio[type="radio"]:disabled:active::before,
@@ -355,11 +355,11 @@ input.selectify-checkbox[type="checkbox"]:indeterminate::before {
 }
 
 input.selectify-checkbox.selectify-checkbox.selectify-checkbox[type="checkbox"]:indeterminate::after {
+  opacity: 1 !important;
+  border-radius: 2px !important;
+  background: color-mix(in sRGB, var(--selectify-checkbox-indeterminate-bar) 60%, currentColor) !important;
   inline-size: 50% !important;
   block-size: 2px !important;
-  border-radius: 2px !important;
-  background: color-mix(in srgb, var(--selectify-checkbox-indeterminate-bar) 60%, currentcolor) !important;
-  opacity: 1 !important;
   clip-path: none !important;
   mask: none !important;
   inset-inline-start: 50% !important;
@@ -417,12 +417,12 @@ input.selectify-checkbox[type="checkbox"][aria-invalid="true"]:not(:focus-visibl
 .selectify-checkbox-checkbox-square-small input.selectify-checkbox[type="checkbox"]::after,
 .selectify-checkbox-checkbox-square-medium input.selectify-checkbox[type="checkbox"]::after,
 .selectify-checkbox-checkbox-square-large input.selectify-checkbox[type="checkbox"]::after {
-  background: color-mix(in srgb, var(--selectify-checkbox-checked-border-color, currentcolor) 30%, currentcolor) !important;
-  inset-inline-start: 50% !important;
-  translate: -50% -50% !important;
   transition:
     opacity 90ms ease,
     clip-path 0s linear 90ms !important;
+  background: color-mix(in sRGB, var(--selectify-checkbox-checked-border-color, currentcolor) 30%, currentColor) !important;
+  inset-inline-start: 50% !important;
+  translate: -50% -50% !important;
 }
 
 .selectify-radio-checkbox-circle-small input.selectify-radio[type="radio"]:checked::after,
@@ -497,8 +497,8 @@ html[dir="rtl"] .selectify-checkbox-checkbox-square-large input.selectify-checkb
   input.selectify-radio[type="radio"],
   input.selectify-checkbox[type="checkbox"] {
     border-color: CanvasText !important;
-    box-shadow: none !important;
     background: Canvas !important;
+    box-shadow: none !important;
     forced-color-adjust: none;
   }
 
@@ -540,8 +540,8 @@ html[dir="rtl"] .selectify-checkbox-checkbox-square-large input.selectify-checkb
   input.selectify-checkbox[type="checkbox"]:checked::before,
   input.selectify-radio[type="radio"]:disabled::before,
   input.selectify-checkbox[type="checkbox"]:disabled::before {
-    box-shadow: none !important;
     background: CanvasText !important;
+    box-shadow: none !important;
   }
 
   input.selectify-radio.selectify-radio[type="radio"]:checked::after,
@@ -595,8 +595,8 @@ html[dir="rtl"] .selectify-checkbox-checkbox-square-large input.selectify-checkb
   .selectify-checkbox-checkbox-square-small input.selectify-checkbox[type="checkbox"]:checked::after,
   .selectify-checkbox-checkbox-square-medium input.selectify-checkbox[type="checkbox"]:checked::after,
   .selectify-checkbox-checkbox-square-large input.selectify-checkbox[type="checkbox"]:checked::after {
-    transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
   }
 
   input.selectify-radio[type="radio"]:active::before,

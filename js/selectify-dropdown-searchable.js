@@ -179,7 +179,7 @@
       type,
     );
     const selectedValues = Drupal.selectify.getSelectedValues(nativeSelect);
-    Drupal.selectify.syncHiddenSelect(nativeSelect, selectedValues);
+    Drupal.selectify.setHiddenSelect(nativeSelect, selectedValues);
     Drupal.selectify.updateSelectedDisplay(
       type,
       nativeSelect,

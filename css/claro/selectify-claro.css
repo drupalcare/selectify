@@ -23,9 +23,9 @@
 
 /* Claro theme adjustments */
 .wrapper-selectify {
+  color: var(--olivero-text);
   border: none;
   border-radius: var(--details-border-size-radius);
-  color: var(--olivero-text);
 }
 
 .wrapper-selectify > * {
@@ -52,9 +52,9 @@ body .selectify-selected-display {
 .selectify-available-display,
 .selectify-selected-display,
 .selectify-select-dropdowns .options-inner .selectify-select-footer {
+  color: var(--selectify-select-color, var(--input-fg-color));
   border-color: var(--selectify-select-border-color, var(--input-border-color));
   background: var(--selectify-select-bg, var(--color-gray-050));
-  color: var(--selectify-select-color, var(--input-fg-color));
 }
 
 .views-exposed-form label + .wrapper-selectify {
@@ -63,8 +63,8 @@ body .selectify-selected-display {
 
 input.selectify-radio[type="radio"],
 input.selectify-checkbox[type="checkbox"] {
-  border-color: var(--selectify-select-border-color, var(--input-border-color));
   color: var(--selectify-select-color, var(--input-fg-color));
+  border-color: var(--selectify-select-border-color, var(--input-border-color));
 }
 
 .selectify-select-dropdowns .selectify-selected-one-option {

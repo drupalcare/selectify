@@ -1,0 +1,4 @@
+counter:
+  header: true
+  js:
+    js/counter.js: {}

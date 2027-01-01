@@ -199,7 +199,6 @@
             clearAllButton,
           );
         });
-        nativeSelect.dispatchEvent(new Event('change'));
       }
     });
     // "Clear All" Button Logic (dual-specific: remove selected items from right panel, reset available panel, reset search).
@@ -241,7 +240,7 @@
       type,
     );
     const selectedValues = Drupal.selectify.getSelectedValues(nativeSelect);
-    Drupal.selectify.syncHiddenSelect(nativeSelect, selectedValues);
+    Drupal.selectify.setHiddenSelect(nativeSelect, selectedValues);
     Drupal.selectify.updateSelectedDisplay(
       type,
       nativeSelect,

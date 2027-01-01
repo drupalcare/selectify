@@ -21,9 +21,9 @@ body .selectify-select * {
 }
 
 body .selectify-select.selectify-select-dropdowns .selectify-selected-display {
+  color: var(--admin-color-text);
   border-color: var(--admin-color-border-input);
   background: var(--admin-color-bg-input);
-  color: var(--admin-color-text);
 }
 
 body .selectify-select.selectify-select-dropdowns .selectify-selected-display:hover {

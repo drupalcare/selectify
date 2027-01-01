@@ -44,7 +44,7 @@
   --selectify-select-focus-border-color: #4f8ad6;
   --selectify-select-disabled-bg: #242628;
   --selectify-select-arrow-color: #4f8ad6;
-  --selectify-dropdown-shadow: 0 12px 32px -12px rgb(0 0 0 / 55%);
+  --selectify-dropdown-shadow: 0 12px 32px -12px rgb(0, 0, 0, 0.55);
   --selectify-option-hover-bg: #1d2735;
   --selectify-option-active-bg: #243142;
 }

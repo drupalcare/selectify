@@ -120,7 +120,7 @@
     });
   };
   /**
-   * Shared "Clear All" handler: clear to "All" or deselect all, update UI, dispatch events, focus.
+   * Shared "Clear All" handler: clear to "All" or deselect all, update UI, announce the change once, focus.
    * Dual and dropdown widgets pass their own onDeselectAll and focusTarget so behavior stays correct.
    *
    * @param {string} type - Widget type: 'dropdown'|'tags'|'searchable'|'checkbox'|'dual'.
@@ -170,16 +170,16 @@
       selectedDisplay,
       clearAllButton,
     );
-    setTimeout(() => {
-      nativeSelect.dispatchEvent(new Event('change', { bubbles: true }));
-      nativeSelect.dispatchEvent(new Event('input', { bubbles: true }));
-    }, 0);
     const constants = Drupal.selectify?.constants || {};
     const focusDelay = constants.FOCUS_DELAY || 100;
     if (options.focusTarget) {
       const el = options.focusTarget(selectifySelect);
       if (el && typeof el.focus === 'function') {
-        setTimeout(() => el.focus(), focusDelay);
+        setTimeout(() => {
+          // Focus leaves the options, so none of them is the active one.
+          selectifySelect.removeAttribute('aria-activedescendant');
+          el.focus();
+        }, focusDelay);
       }
     }
   };
@@ -276,7 +276,7 @@
       applyLimitState();
       nativeSelect.addEventListener('change', applyLimitState);
       once('selectifyCheckboxLimit', checkboxItems).forEach((item) => {
-        item.addEventListener('change', function enforceCheckboxLimit() {
+        item.addEventListener('change', function enforceCheckboxLimit(event) {
           // For maxSelections=1, uncheck all other checkboxes when checking a new one (click-to-switch, like other widgets)
           if (maxSelections === 1 && this.checked) {
             checkboxItems.forEach((i) => {
@@ -301,17 +301,16 @@
           ) {
             this.checked = false;
             showMaxSelectionMessage();
+            // Nothing changed, so the widget must not announce a choice.
+            event.stopPropagation();
             return;
           }
-          const selectedValues = selectedItems.map((i) => i.value);
           applyLimitState();
-          // Sync hidden select field & update display
-          Drupal.selectify.syncHiddenSelect(nativeSelect, selectedValues);
-          Drupal.selectify.updateSelectedDisplay(
-            type,
+          // The widget's own listener on the list runs next. It updates the
+          // display and announces the choice.
+          Drupal.selectify.setHiddenSelect(
             nativeSelect,
-            selectedDisplay,
-            clearAllButton,
+            selectedItems.map((i) => i.value),
           );
         });
       });
@@ -365,19 +364,6 @@
             selectedDisplay,
             clearAllButton,
           );
-          // Ensure the select field updates before dispatching the event.
-          setTimeout(() => {
-            nativeSelect.dispatchEvent(
-              new Event('change', {
-                bubbles: true,
-              }),
-            );
-            nativeSelect.dispatchEvent(
-              new Event('input', {
-                bubbles: true,
-              }),
-            );
-          }, 0);
         });
       });
     }
@@ -438,18 +424,22 @@
       combobox.setAttribute('aria-expanded', 'false');
     }
     if (parentSelect) {
+      parentSelect.removeAttribute('aria-activedescendant');
       parentSelect.classList.remove('selectify-opened');
       // Remove direction classes from parent only
       parentSelect.classList.remove('opens-up', 'opens-down');
     }
   };
   /**
-   * Synchronizes the hidden <select> field with the selected values.
+   * Sets the options of the hidden <select> without announcing a change.
+   *
+   * For the set-up of a widget: the visitor chose nothing yet, and an event
+   * would make a filter that submits itself reload the page.
    *
    * @param {HTMLElement} nativeSelect - The hidden select element.
    * @param {string[]} selectedValues - The selected option values.
    */
-  Drupal.selectify.syncHiddenSelect = (nativeSelect, selectedValues) => {
+  Drupal.selectify.setHiddenSelect = (nativeSelect, selectedValues) => {
     if (!nativeSelect) return;
     const noneOption = nativeSelect.querySelector('option[value="_none"]');
     nativeSelect.querySelectorAll('option').forEach((option) => {
@@ -469,6 +459,20 @@
         option.removeAttribute('class');
       }
     });
+  };
+  /**
+   * Sets the options of the hidden <select> and announces the choice.
+   *
+   * The one place that sends events: one choice is one change and one input
+   * event. They are native and bubble, so listeners added with jQuery, on the
+   * select or on its form, hear them too.
+   *
+   * @param {HTMLElement} nativeSelect - The hidden select element.
+   * @param {string[]} selectedValues - The selected option values.
+   */
+  Drupal.selectify.syncHiddenSelect = (nativeSelect, selectedValues) => {
+    if (!nativeSelect) return;
+    Drupal.selectify.setHiddenSelect(nativeSelect, selectedValues);
     nativeSelect.dispatchEvent(
       new Event('change', {
         bubbles: true,

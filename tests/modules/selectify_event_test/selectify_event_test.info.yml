@@ -1,0 +1,5 @@
+name: 'Selectify Event Test'
+type: module
+description: 'Counts the change and input events of select elements, from before the widgets start.'
+core_version_requirement: ^10 || ^11 || ^12
+package: Testing

@@ -4,10 +4,10 @@
 
 /* The widget sits on the page like Olivero's own fields: no gray box. */
 .wrapper-selectify {
+  color: var(--olivero-text);
   border: 0;
   border-radius: var(--details-border-size-radius);
   background-color: transparent;
-  color: var(--olivero-text);
 }
 
 .field--widget-selectify-dual .wrapper-selectify {
@@ -27,22 +27,22 @@
 .dual-selected,
 input.selectify-radio[type="radio"],
 input.selectify-checkbox[type="checkbox"] {
-  border-color: var(--selectify-select-border-color, var(--color--gray-60));
   color: var(--selectify-select-color, var(--color--gray-60));
+  border-color: var(--selectify-select-border-color, var(--color--gray-60));
 }
 
 .selectify-select-dropdowns .selectify-selected-display {
+  color: var(--selectify-select-color, var(--color--gray-60));
+  border-color: var(--selectify-select-border-color, var(--color--gray-60));
+  border-radius: var(--border-radius);
+  background-color: var(--color--white);
+  background-image: none;
+  font-family: inherit;
+  font-size: inherit;
   max-inline-size: 100%;
   block-size: auto;
   min-block-size: var(--sp3);
-  border-radius: var(--border-radius);
-  border-color: var(--selectify-select-border-color, var(--color--gray-60));
-  background-color: var(--color--white);
-  background-image: none;
-  color: var(--selectify-select-color, var(--color--gray-60));
-  font-size: inherit;
   appearance: none;
-  font-family: inherit;
 }
 
 .selectify-select-dropdowns .options-inner .selectify-select-footer {

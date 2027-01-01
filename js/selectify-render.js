@@ -104,16 +104,11 @@
       });
     }
     if (selectWidget) {
-      const hasRealSelections =
-        selectedValues.filter((v) => v !== '_none' && v !== 'All' && v !== '')
-          .length > 0;
-      selectWidget.classList.toggle('has-selections', hasRealSelections);
-    }
-    if (selectWidget) {
-      Drupal.selectify.announceSelectionChange(
-        selectWidget,
-        selectedValues.length,
-      );
+      const realSelections = selectedValues.filter(
+        (v) => v !== '_none' && v !== 'All' && v !== '',
+      ).length;
+      selectWidget.classList.toggle('has-selections', realSelections > 0);
+      Drupal.selectify.announceSelectionChange(selectWidget, realSelections);
       selectWidget.setAttribute('aria-busy', 'false');
     }
   };

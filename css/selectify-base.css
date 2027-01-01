@@ -16,12 +16,12 @@
 
   /* Soft defaults: a faint track, a light tint when checked. Themes and the
      accent palettes set their own colors on top of these. */
-  --selectify-checkbox-bg: color-mix(in srgb, currentcolor 4%, transparent);
-  --selectify-checkbox-checked-bg: color-mix(in srgb, currentcolor 12%, transparent);
-  --selectify-checkbox-check-circle: color-mix(in srgb, currentcolor 55%, transparent);
-  --selectify-checkbox-checked-circle: color-mix(in srgb, currentcolor 75%, transparent);
-  --selectify-checkbox-disabled-bg: color-mix(in srgb, currentcolor 5%, transparent);
-  --selectify-checkbox-disabled-circle: color-mix(in srgb, currentcolor 22%, transparent);
+  --selectify-checkbox-bg: color-mix(in sRGB, currentColor 4%, transparent);
+  --selectify-checkbox-checked-bg: color-mix(in sRGB, currentColor 12%, transparent);
+  --selectify-checkbox-check-circle: color-mix(in sRGB, currentColor 55%, transparent);
+  --selectify-checkbox-checked-circle: color-mix(in sRGB, currentColor 75%, transparent);
+  --selectify-checkbox-disabled-bg: color-mix(in sRGB, currentColor 5%, transparent);
+  --selectify-checkbox-disabled-circle: color-mix(in sRGB, currentColor 22%, transparent);
   --selectify-error-bg: #ffebee;
   --selectify-error-color: #d32f2f;
   --selectify-error-border-color: #d32f2f;
@@ -53,32 +53,32 @@
 .selectify-visually-hidden {
   position: absolute !important;
   overflow: hidden !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  border: 0 !important;
   inline-size: 1px !important;
   block-size: 1px !important;
   margin-block: 0 !important;
   margin-inline: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  white-space: nowrap !important;
   clip-path: inset(50%) !important;
 }
 
 .selectify-disabled {
   cursor: not-allowed;
-  opacity: 0.5;
   pointer-events: none;
+  opacity: 0.5;
 }
 
 .selectify-select {
-  all: unset;
-  box-shadow: none;
-  font-size: var(--selectify-ui-font-size, 1em);
-  line-height: 1.6;
   cursor: pointer;
   transition:
     background 0.2s ease-in-out,
     border 0.2s ease-in-out,
     box-shadow 0.2s ease-in-out;
+  box-shadow: none;
+  font-size: var(--selectify-ui-font-size, 1em);
+  line-height: 1.6;
+  all: unset;
 }
 
 .selectify-radio,
@@ -86,22 +86,22 @@
   padding: var(--selectify-radio-padding, inherit);
   border: none;
   border-radius: var(--selectify-radio-border-radius, inherit);
-  box-shadow: none;
   background: var(--selectify-checkbox-bg, inherit);
+  box-shadow: none;
 }
 
 .dual-available,
 .dual-selected,
 .selectify-available-display,
 .selectify-selected-display {
-  border: 2px solid var(--r-border, var(--r-br, #999));
-  border-radius: 8px;
-  background: var(--r-background, var(--r-bg, #f1f1f1));
-  color: var(--r-text, var(--r-tx, currentColor));
   transition:
     border-color 120ms ease,
     background-color 120ms ease,
     box-shadow 160ms ease;
+  color: var(--r-text, var(--r-tx, currentColor));
+  border: 2px solid var(--r-border, var(--r-br, #999));
+  border-radius: 8px;
+  background: var(--r-background, var(--r-bg, #f1f1f1));
 }
 
 .dual-list-option button,
@@ -118,10 +118,10 @@
 }
 
 .wrapper-selectify > label {
+  cursor: default;
   border: 0;
   background: transparent;
   background-image: none !important;
-  cursor: default;
 }
 
 .wrapper-selectify {
@@ -140,30 +140,30 @@
 
 .selectify-select-footer {
   display: none;
+  align-items: center;
+  justify-content: center;
   min-height: 40px;
   margin: 0;
   padding: 0;
   border: none;
-  align-items: center;
-  justify-content: center;
 }
 
 .selectify-select .selectify-select-footer button.selectify-clear-all {
   display: flex;
+  align-items: center;
+  justify-content: center;
   margin: 0;
   padding: 4px 8px;
-  border: 1px solid var(--r-border, var(--r-br, var(--solo-border-default, var(--r-br-b, #999))));
-  border-radius: 999px;
-  background-color: var(--r-button-background, var(--r-bg-bt, var(--r-background, var(--r-bg, #f8f8f8))));
-  color: var(--r-button-text, var(--r-tx-bt, var(--r-text, var(--r-tx, currentColor))));
-  font-size: 0.75rem;
-  line-height: 1.2;
   cursor: pointer;
   transition:
     background-color 120ms ease,
     border-color 120ms ease;
-  align-items: center;
-  justify-content: center;
+  color: var(--r-button-text, var(--r-tx-bt, var(--r-text, var(--r-tx, currentColor))));
+  border: 1px solid var(--r-border, var(--r-br, var(--solo-border-default, var(--r-br-b, #999))));
+  border-radius: 999px;
+  background-color: var(--r-button-background, var(--r-bg-bt, var(--r-background, var(--r-bg, #f8f8f8))));
+  font-size: 0.75rem;
+  line-height: 1.2;
   gap: 6px;
 }
 
@@ -200,52 +200,52 @@
 }
 
 .selectify-clear-all svg {
+  vertical-align: middle;
+  line-height: 0.9;
   inline-size: 20px;
   block-size: 20px;
-  line-height: 0.9;
-  vertical-align: middle;
 }
 
 .selectify-max-selection-message {
   position: absolute;
-  inset-block-start: -40px;
-  inset-inline-start: 50%;
   z-index: 10;
   display: flex;
   visibility: hidden;
+  align-items: center;
+  justify-content: center;
   padding: 8px 14px;
-  border: 2px solid var(--selectify-error-border-color) !important;
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
-  background: var(--selectify-error-bg) !important;
-  color: var(--selectify-error-color) !important;
-  font-size: 14px !important;
-  font-weight: 600;
-  line-height: 1.2 !important;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateX(-50%) translateY(-10px);
   transition:
     opacity 0.3s ease,
     transform 0.3s ease,
     visibility 0.3s;
-  align-items: center;
-  justify-content: center;
+  transform: translateX(-50%) translateY(-10px);
+  white-space: nowrap;
+  opacity: 0;
+  color: var(--selectify-error-color) !important;
+  border: 2px solid var(--selectify-error-border-color) !important;
+  border-radius: 6px;
+  background: var(--selectify-error-bg) !important;
+  box-shadow: 0 4px 12px rgb(0, 0, 0, 0.15);
+  font-size: 14px !important;
+  font-weight: 600;
+  line-height: 1.2 !important;
+  inset-block-start: -40px;
+  inset-inline-start: 50%;
 }
 
 /* Show animation */
 .selectify-max-selection-message.show {
   z-index: 7000;
   visibility: visible;
-  opacity: 1;
   transform: translateX(-50%) translateY(0);
+  opacity: 1;
 }
 
 /* Hide animation */
 .selectify-max-selection-message.hide {
   visibility: hidden;
-  opacity: 0;
   transform: translateX(-50%) translateY(-10px);
+  opacity: 0;
 }
 
 .selectify select:disabled {
@@ -271,22 +271,22 @@ body .selectify-clear-all span.icon {
 /* Search icon: fixed px, no translateY (avoids theme conflicts). */
 .selectify-select-dropdowns .search-input .manage-search {
   position: absolute;
+  pointer-events: none;
+  opacity: 0.7;
   inset-block-start: 10px;
   inset-inline-start: 16px;
   inline-size: 24px;
   block-size: 24px;
-  opacity: 0.7;
-  pointer-events: none;
 }
 
 .dual-search-input .manage-search {
   position: absolute;
+  pointer-events: none;
+  opacity: 0.7;
   inset-block-start: 8px;
   inset-inline-start: 12px;
   inline-size: 22px;
   block-size: 22px;
-  opacity: 0.7;
-  pointer-events: none;
 }
 
 .selectify-selected-one-option label,
@@ -294,11 +294,11 @@ body .selectify-clear-all span.icon {
 .selectify-available-one-option label,
 .selectify-available-one-option .option-label {
   padding: 0 !important;
-  line-height: 1.2;
   pointer-events: none;
+  line-height: 1.2;
 }
 
-@media (width >= 36rem) {
+@media (min-width: 36rem) {
   .selectify-selected-one-option label,
   .selectify-selected-one-option .option-label,
   .selectify-available-one-option label,
@@ -319,33 +319,33 @@ body .selectify-clear-all span.icon {
 
 .skip-to-selected.visually-hidden-focusable:focus {
   position: static;
-  inset-inline-start: auto;
   z-index: 1000;
   display: inline-block;
   overflow: visible;
-  inline-size: auto;
-  block-size: auto;
   margin-block-end: 0.5rem;
-  padding-block: 0.5rem;
-  padding-inline: 1rem;
+  text-decoration: none;
+  color: var(--selectify-skip-link-color);
   border-radius: 4px;
   background: var(--selectify-skip-link-bg);
-  color: var(--selectify-skip-link-color);
-  text-decoration: none;
+  inset-inline-start: auto;
+  inline-size: auto;
+  block-size: auto;
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
 }
 
 .selectify-no-results {
   padding: 12px 16px;
+  text-align: center;
   color: var(--selectify-placeholder-color, #666);
   font-size: 14px;
   font-style: italic;
-  text-align: center;
 }
 
 .selectify-placeholder-option {
   cursor: default;
-  opacity: 0.7;
   pointer-events: none;
+  opacity: 0.7;
 }
 
 .selectify-placeholder-option .selectify-placeholder-label {
@@ -382,24 +382,24 @@ body .selectify-select.selectify-select-dropdowns .search-input input {
 
 /* Clear All: a 32px ghost pill. */
 body .selectify-select .selectify-select-footer button.selectify-clear-all {
+  color: var(--selectify-select-color, currentColor);
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
   min-block-size: 32px;
   padding-block: 0;
   padding-inline: 12px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--selectify-select-color, currentColor);
-  font-size: 0.875rem;
-  font-weight: 500;
   gap: 6px;
 }
 
 body .selectify-select .selectify-select-footer button.selectify-clear-all:hover {
-  border-color: color-mix(in srgb, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
+  border-color: color-mix(in sRGB, var(--selectify-select-border-color, var(--r-border, var(--r-br, transparent))) 45%, var(--selectify-select-color, currentColor));
   background: var(--selectify-select-hover-bg, var(--r-background, var(--r-bg)));
 }
 
 body .selectify-select .selectify-select-footer button.selectify-clear-all:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  outline: 2px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   outline-offset: 2px;
 }
 
@@ -412,13 +412,13 @@ body .selectify-select .selectify-clear-all span.icon svg {
 /* No results: centered, muted text. */
 body .selectify-select .selectify-no-results {
   display: flex;
-  min-block-size: 40px;
-  padding-block: 0;
-  color: color-mix(in srgb, var(--selectify-select-color, currentColor) 70%, transparent);
-  font-size: 0.875rem;
-  font-style: normal;
   align-items: center;
   justify-content: center;
+  color: color-mix(in sRGB, var(--selectify-select-color, currentColor) 70%, transparent);
+  font-size: 0.875rem;
+  font-style: normal;
+  min-block-size: 40px;
+  padding-block: 0;
 }
 
 /* Max-selection notice: same radius family as the fields, an info glyph;
@@ -432,9 +432,9 @@ body .selectify-max-selection-message {
 }
 
 body .selectify-max-selection-message::before {
-  background: currentcolor;
   flex: none;
   content: "";
+  background: currentColor;
   inline-size: 16px;
   block-size: 16px;
   mask: url("../icons/info.svg") center / contain no-repeat;
@@ -443,7 +443,7 @@ body .selectify-max-selection-message::before {
 /* Skip link (dual list): a pill with the ring. */
 body .skip-to-selected.visually-hidden-focusable:focus {
   border-radius: 999px;
-  outline: 2px solid color-mix(in srgb, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
+  outline: 2px solid color-mix(in sRGB, var(--selectify-select-focus-border-color, var(--selectify-select-focus-border, currentColor)) 65%, var(--selectify-select-color, currentColor));
   outline-offset: 2px;
 }
 
@@ -463,9 +463,9 @@ body .skip-to-selected.visually-hidden-focusable:focus {
   }
 
   body .selectify-select.selectify-select-dropdowns .selectify-available-one-option.s-selected {
+    color: HighlightText;
     border-inline-start-color: Highlight;
     background: Highlight;
-    color: HighlightText;
   }
 
   body .selectify-select.selectify-select-dual-list .dual-selected {
@@ -504,7 +504,7 @@ body .skip-to-selected.visually-hidden-focusable:focus {
   .selectify *,
   .selectify *::before,
   .selectify *::after {
-    animation: none !important;
     transition-duration: 0.01ms !important;
+    animation: none !important;
   }
 }

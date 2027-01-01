@@ -50,7 +50,7 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
   /**
    * {@inheritdoc}
    */
-  protected static $modules = ['node', 'options', 'selectify'];
+  protected static $modules = ['node', 'options', 'selectify', 'selectify_event_test'];
 
   /**
    * {@inheritdoc}
@@ -112,6 +112,8 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
       $this->option($field, 'apple')->click();
       $this->assertChosen($field, ['apple']);
       $this->closeWithMouse($field);
+      // A closed list has no active option.
+      $this->assertFalse($this->widget($field)->hasAttribute('aria-activedescendant'), $field);
     }
 
     $this->getSession()->getPage()->fillField('Title', 'Saved values');
@@ -271,6 +273,87 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
     $this->press(Key::ENTER);
     $this->assertChosen($field, ['orange']);
     $this->assertJsCondition("(() => { const box = document.activeElement.getBoundingClientRect(); return document.elementFromPoint(box.left + box.width / 2, box.bottom - 4) === document.activeElement || document.activeElement.contains(document.elementFromPoint(box.left + box.width / 2, box.bottom - 4)); })()", 5000, 'The focused option is visible.');
+  }
+
+  /**
+   * Tests that opening a form announces no change, and a choice only one.
+   *
+   * A Views filter that submits itself, an Ajax select and a #states
+   * dependency all react to these events.
+   */
+  public function testLoadSendsNoChange(): void {
+    $this->visitForm('node/add/page');
+    $this->assertSame([], (array) $this->getSession()->evaluateScript('window.selectifyEvents'), 'Events while the page opens.');
+
+    // A choice is announced once.
+    foreach (array_keys(self::WIDGETS) as $field) {
+      $this->openWithMouse($field);
+      $this->option($field, 'banana')->click();
+      $this->assertChosen($field, ['banana']);
+      foreach (['change', 'input'] as $type) {
+        $this->assertSame(1, $this->getSession()->evaluateScript("window.selectifyEvents['{$field}[] {$type}'] || 0"), "$field $type");
+      }
+      $this->closeWithMouse($field);
+    }
+  }
+
+  /**
+   * Tests the events of a refused choice, Clear All and a removed tag.
+   */
+  public function testEventsOfTheOtherActions(): void {
+    $this->visitForm('node/add/page');
+    foreach (array_keys(self::WIDGETS) as $field) {
+      $this->openWithMouse($field);
+      foreach (['banana', 'mango', 'orange'] as $value) {
+        $this->option($field, $value)->click();
+      }
+      $this->assertChosen($field, ['banana', 'mango', 'orange']);
+
+      // A fourth choice is refused, so nothing changed.
+      $this->resetEvents();
+      $this->option($field, 'cherry')->click();
+      $this->assertLimitMessage($field, TRUE);
+      $this->assertEvents($field, 0);
+
+      $this->widget($field)->find('css', '.selectify-clear-all')->click();
+      $this->assertChosen($field, []);
+      $this->assertEvents($field, 1);
+      $this->openWithMouse($field);
+      $this->closeWithMouse($field);
+    }
+
+    $field = 'field_tags';
+    $this->openWithMouse($field);
+    $this->option($field, 'banana')->click();
+    $this->closeWithMouse($field);
+    $this->resetEvents();
+    $this->widget($field)->find('css', '.remove-tag')->click();
+    $this->assertChosen($field, []);
+    $this->assertEvents($field, 1);
+  }
+
+  /**
+   * Starts counting the events again.
+   */
+  protected function resetEvents(): void {
+    // An event of the action before it could still be on its way.
+    $this->getSession()->wait(500, 'false');
+    $this->getSession()->executeScript('window.selectifyEvents = {};');
+  }
+
+  /**
+   * Asserts how many change and input events were sent since the last reset.
+   *
+   * @param string $field
+   *   The only field that may have sent events.
+   * @param int $count
+   *   The number of events of each type.
+   */
+  protected function assertEvents(string $field, int $count): void {
+    $this->getSession()->wait(500, 'false');
+    $events = (array) $this->getSession()->evaluateScript('window.selectifyEvents');
+    ksort($events);
+    $this->assertSame($count ? ["{$field}[] change" => $count, "{$field}[] input" => $count] : [], $events, "Events of $field");
   }
 
   /**

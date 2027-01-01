@@ -11,9 +11,7 @@ accessibility or functionality.
 
 This module transforms default form elements into custom-styled, interactive
 components that serve users effectively. Forms become more intuitive,
-selections become clearer, and the overall user experience improves
-dramatically while maintaining full WCAG 2.1 Level AA accessibility
-compliance.
+selections are easier to see, and keyboard and screen-reader support stays.
 
 The idea for Selectify originally started as a feature within the Solo theme
 (https://www.drupal.org/project/solo). By evolving it into a standalone
@@ -34,8 +32,7 @@ form usability challenges by providing:
   professionally styled components
 - **Improved usability** – Intuitive interactions that make complex
   selections simple and enjoyable
-- **Full Accessibility** – WCAG-compliant with comprehensive ARIA support
-  and keyboard navigation
+- **Accessibility** – ARIA roles and states, and keyboard navigation
 - **Zero jQuery Dependency** – Built with vanilla JavaScript for optimal
   performance and faster page loads
 - **Flexible Configuration** – Granular control from global settings to
@@ -141,13 +138,7 @@ Combines tagging with powerful search/filter capabilities:
 **Search Features:**
 - Real-time filtering as you type with instant visual feedback
 - Search input automatically focuses when dropdown opens
-- Intelligent multi-type detection and categorization:
-  - Text options – Alphabetically sorted for easy scanning
-  - Number options – Preserved in original order
-  - Email options – Auto-detected by @ and domain patterns
-  - Date options – Identified by date format (YYYY-MM-DD)
-  - Entity options – Recognized patterns (Node:, User:, Term:)
-- Smart sorting maintains logical order for different data types
+- Options keep the order of the field or filter
 - All features of Taggable Dropdown plus search functionality
 
 #### 4. Checkbox Dropdown
@@ -401,8 +392,11 @@ The `selectify_webform` submodule extends Selectify to work on Webform
 submission forms. Install it separately if you use the Webform module.
 
 **Installation:**
+
+The `drush` commands here need Drush 13. Without it, enable modules on the
+Extend page and clear caches at Configuration > Development > Performance.
+
 ```bash
-composer require drupal/selectify_webform
 drush en selectify_webform -y
 drush cr
 ```
@@ -499,10 +493,9 @@ core copies its `#attributes` to every option.
 - Respects admin route exclusion settings
 - Respects custom disabled page patterns
 
-## Accessibility & ARIA Compliance
+## Accessibility
 
-Selectify follows WAI-ARIA 1.2 best practices for custom select widgets,
-ensuring full WCAG 2.1 Level AA compliance:
+Selectify uses WAI-ARIA roles and states for its custom select widgets:
 
 ### 1. Semantic Structure and Roles
 
@@ -738,7 +731,9 @@ Comprehensive helper functions for custom integration:
 - `handleSelectionLimit()` – Enforces max selection rules
 - `toggleMultiSelectOption()` – Core selection toggling logic
 - `getSelectedValues()` – Retrieves current selections
-- `syncHiddenSelect()` – Synchronizes widget with hidden select
+- `syncHiddenSelect()` – Sets the options of the hidden select and sends one
+  `change` and one `input` event
+- `setHiddenSelect()` – Sets the options without sending events
 - `updateSelectedDisplay()` – Refreshes visual display of selections
 
 **Dropdown Control:**
@@ -750,7 +745,6 @@ Comprehensive helper functions for custom integration:
 
 **Tag Management:**
 - `removeTag()` – Handles individual tag removal
-- `createTag()` – Generates tag markup with proper attributes
 
 **Keyboard & Accessibility:**
 - `handleKeyboardNavigation()` – Complete keyboard support
@@ -764,7 +758,21 @@ Clean, extensible architecture:
 - Five separate field widget plugins extending `OptionsSelectWidget`
 - Proper dependency injection for configuration
 - Constructor typing and strict mode compliance
-- Compatible with list fields and entity reference fields
+- Compatible with list fields, and with entity reference fields that target
+  exactly one bundle
+
+## Change events
+
+Opening a page sends no events. One choice sends one `change` and one `input`
+event on the hidden select, also with Clear All, and a choice refused at the
+maximum sends none. The events bubble, so a script that listens on the select or
+on its form receives them. The checkboxes drawn inside a widget no longer send
+their own `change` and `input` events outside it.
+
+## Upgrading
+
+Clear the cache (`drush cr`). If your own script relied on an event at page load,
+or listened to the checkboxes inside a widget, listen for `change` on the select.
 
 ## Installation
 
@@ -785,8 +793,7 @@ drush cr
 
 ## Requirements
 
-- Drupal 10.2 or higher
-- Drupal 11.x fully supported
+- Drupal 10, 11 or 12
 - PHP 8.1+ with strict typing support
 - Modern browser with JavaScript enabled
 
@@ -851,25 +858,6 @@ Contributions welcome! Please:
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for a complete list of changes.
-
-### Recent changes
-
-**Version 2.0.2+ (Current Development):**
-- Form API integration with per-form configuration and automatic
-  discovery
-- Webform submodule with site-wide and per-Webform configuration
-- Views integration with improved per-View configuration UI
-- Comprehensive safety features including AJAX detection and built-in
-  blocklists
-- Runtime form discovery with state storage management
-- Improved defensive programming and error handling
-
-**Version 1.0.0:**
-- Initial release with five field widgets
-- Radio/checkbox styling with toggle and traditional styles
-- Views exposed filter integration
-- Seven accent color themes with light/dark modes
-- WCAG 2.1 Level AA accessibility compliance
 
 ## License
 

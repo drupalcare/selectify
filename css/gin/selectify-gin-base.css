@@ -30,8 +30,8 @@ body .selectify-selected-display {
 
 input.selectify-radio[type="radio"],
 input.selectify-checkbox[type="checkbox"] {
-  border-color: var(--selectify-checkbox-border-color, var(--gin-border-color-form-element)) !important;
   color: var(--selectify-select-color, var(--gin-color-text));
+  border-color: var(--selectify-checkbox-border-color, var(--gin-border-color-form-element)) !important;
 }
 
 /* Reset Gin .form-boolean checkbox/radio pseudo-element styles
@@ -57,13 +57,13 @@ input.selectify-radio.form-boolean[type="radio"]::after {
 }
 
 .selectify-selected-display {
-  min-block-size: calc(var(--input-padding-vertical) * 2 + var(--input-line-height));
+  color: var(--selectify-select-color, var(--gin-color-text));
   border: 1px solid var(--gin-border-color-form-element);
   border-radius: var(--gin-border-m);
   background-color: var(--gin-bg-input);
-  color: var(--selectify-select-color, var(--gin-color-text));
   font-size: var(--input-font-size);
   line-height: var(--input-line-height);
+  min-block-size: calc(var(--input-padding-vertical) * 2 + var(--input-line-height));
   padding-block: calc(var(--input-padding-vertical) - 1px);
   padding-inline: var(--input-padding-horizontal);
 }
@@ -87,9 +87,9 @@ body .selectify-select-dropdowns .selectify-selected-display {
 .selectify-available-display,
 .selectify-selected-display,
 .selectify-select-dropdowns .options-inner .selectify-select-footer {
+  color: var(--selectify-select-color, var(--gin-color-text));
   border-color: var(--selectify-select-border-color, var(--gin-border-color-form-element));
   background: var(--selectify-select-bg, var(--gin-bg-input));
-  color: var(--selectify-select-color, var(--gin-color-text));
 }
 
 body .selectify-clear-all,

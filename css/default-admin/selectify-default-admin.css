@@ -46,9 +46,9 @@ body .selectify-select.selectify-select-dropdowns .selectify-dorpdown-arrow svg 
 }
 
 body .selectify-select.selectify-select-dropdowns .selectify-dorpdown-arrow::before {
-  background: var(--selectify-select-arrow-color, currentColor);
-  transition: transform 160ms ease;
   content: "";
+  transition: transform 160ms ease;
+  background: var(--selectify-select-arrow-color, currentColor);
   inline-size: 14px;
   block-size: 9px;
   mask: url("../../icons/chevron_down.svg") center / contain no-repeat;
