@@ -620,6 +620,8 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
     $message = $this->widget($field)->find('css', '.selectify-max-selection-message.show');
     $this->assertSame($shown, $message !== NULL, "Limit message of $field");
     if ($message) {
+      // The message fades in, and it has no readable text before that.
+      $message->waitFor(5, fn() => $message->isVisible());
       $this->assertStringContainsString('You can only select up to 3 options.', $message->getText());
     }
   }
