@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - Opening a page no longer sends change events from the widgets. A Views filter that submits itself could reload the page without a choice. One choice now sends one `change` and one `input` event on the select, also with Clear All, and a choice refused at the maximum sends none. Before, some choices sent them two or three times.
-- Clear All and closing the list no longer leave the widget pointing at an option for screen readers. The announced number of selected options no longer counts "- Any -" or "- None -".
+- Clear All, closing the list and choosing an option that then leaves the list no longer leave the widget pointing at that option for screen readers. The announced number of selected options no longer counts "- Any -" or "- None -".
 
 ## [2.1.2] — 2026-12-31
 

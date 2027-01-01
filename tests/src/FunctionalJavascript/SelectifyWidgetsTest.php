@@ -112,7 +112,7 @@ class SelectifyWidgetsTest extends WebDriverTestBase {
       $this->option($field, 'apple')->click();
       $this->assertChosen($field, ['apple']);
       $this->closeWithMouse($field);
-      // A closed list has no active option.
+      // Neither a closed list nor an option that moved away is active.
       $this->assertFalse($this->widget($field)->hasAttribute('aria-activedescendant'), $field);
     }
 

@@ -261,6 +261,15 @@
       }
       if (type === 'searchable' || type === 'tags' || type === 'dual') {
         optionElement.classList.toggle('s-hidden', isSelected);
+        // A hidden option cannot be the active one.
+        const widget = optionElement.closest('.selectify-select');
+        if (
+          isSelected &&
+          optionElement.id &&
+          widget?.getAttribute('aria-activedescendant') === optionElement.id
+        ) {
+          widget.removeAttribute('aria-activedescendant');
+        }
       }
     }
   };
